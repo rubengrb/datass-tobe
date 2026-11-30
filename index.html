@@ -2317,14 +2317,14 @@ function showView(){chipSync();
 }
 /* ===== Módulo Offline (web): registros recibidos del aplicativo móvil ===== */
 function offE(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
-var OFFN=['Tablero','Registros recibidos','Carga operativa','Sincronizaciones','Visor de SAP','Dispositivos','Observaciones','Usuarios y perfiles','Auditoría'];
-var OXALL=[['Tablero','rep'],['Registros recibidos','dl'],['Carga operativa','ppl'],['Sincronizaciones','refresh'],['Dispositivos','phone'],['Usuarios y perfiles','usr'],['Auditoría','hist']];
+var OFFN=['Tablero','Registros recibidos','Reportes','Carga operativa','Sincronizaciones','Visor de SAP','Dispositivos','Observaciones','Usuarios y perfiles','Auditoría'];
+var OXALL=[['Tablero','rep'],['Registros recibidos','dl'],['Reportes','dash'],['Carga operativa','ppl'],['Sincronizaciones','refresh'],['Dispositivos','phone'],['Usuarios y perfiles','usr'],['Auditoría','hist']];
 function oxIt(a){return OXALL.filter(function(x){return a.indexOf(x[0])>-1})}
 var OFFPR={
- sup:{t:'Responsable del ATM (valida)',nom:'Rosa Huamán Cruz',cargo:'Responsable del ATM',rol:'Supervisor',perms:['Registrar','Validar','Consultar y exportar'],val:true,dep:['ANCASH','CAJAMARCA'],amb:'Áncash y Cajamarca',avisar:true,users:'atm',it:oxIt(['Tablero','Registros recibidos','Carga operativa','Sincronizaciones','Visor de SAP','Dispositivos','Observaciones','Usuarios y perfiles','Auditoría'])},
- jefe:{t:'Jefe inmediato del ATM (valida)',nom:'Luis Cárdenas',cargo:'Jefe inmediato del ATM',rol:'Supervisor',perms:['Validar','Consultar y exportar'],val:true,dep:['ANCASH','CAJAMARCA'],amb:'Áncash y Cajamarca',avisar:true,users:'',it:oxIt(['Tablero','Registros recibidos','Carga operativa','Sincronizaciones','Visor de SAP','Observaciones','Auditoría'])},
- pnsr:{t:'Especialista PNSR (consulta y registra)',nom:'Gladys Torres',cargo:'Especialista PNSR',rol:'Supervisor',perms:['Registrar','Consultar y exportar'],val:false,dep:null,amb:'Todos los departamentos',avisar:true,users:'',it:oxIt(['Tablero','Registros recibidos','Carga operativa','Sincronizaciones','Visor de SAP','Observaciones'])},
- ds:{t:'Funcionario DS (consulta)',nom:'Milagros Paredes',cargo:'Funcionario DS',rol:'Consulta',perms:['Consultar y exportar'],val:false,dep:null,amb:'Todos los departamentos',avisar:false,users:'',it:oxIt(['Tablero','Registros recibidos','Sincronizaciones','Visor de SAP'])},
+ sup:{t:'Responsable del ATM (valida)',nom:'Rosa Huamán Cruz',cargo:'Responsable del ATM',rol:'Supervisor',perms:['Registrar','Validar','Consultar y exportar'],val:true,dep:['ANCASH','CAJAMARCA'],amb:'Áncash y Cajamarca',avisar:true,users:'atm',it:oxIt(['Tablero','Registros recibidos','Reportes','Carga operativa','Sincronizaciones','Visor de SAP','Dispositivos','Observaciones','Usuarios y perfiles','Auditoría'])},
+ jefe:{t:'Jefe inmediato del ATM (valida)',nom:'Luis Cárdenas',cargo:'Jefe inmediato del ATM',rol:'Supervisor',perms:['Validar','Consultar y exportar'],val:true,dep:['ANCASH','CAJAMARCA'],amb:'Áncash y Cajamarca',avisar:true,users:'',it:oxIt(['Tablero','Registros recibidos','Reportes','Carga operativa','Sincronizaciones','Visor de SAP','Observaciones','Auditoría'])},
+ pnsr:{t:'Especialista PNSR (consulta y registra)',nom:'Gladys Torres',cargo:'Especialista PNSR',rol:'Supervisor',perms:['Registrar','Consultar y exportar'],val:false,dep:null,amb:'Todos los departamentos',avisar:true,users:'',it:oxIt(['Tablero','Registros recibidos','Reportes','Carga operativa','Sincronizaciones','Visor de SAP','Observaciones'])},
+ ds:{t:'Funcionario DS (consulta)',nom:'Milagros Paredes',cargo:'Funcionario DS',rol:'Consulta',perms:['Consultar y exportar'],val:false,dep:null,amb:'Todos los departamentos',avisar:false,users:'',it:oxIt(['Tablero','Registros recibidos','Reportes','Sincronizaciones','Visor de SAP'])},
  admin:{t:'Administrador DATASS (todo)',nom:'Administrador DATASS',cargo:'Administrador',rol:'Administrador',perms:['Todos los permisos'],val:true,dep:null,amb:'Todos los departamentos',avisar:true,users:'all',it:OXALL.slice()}};
 var OFFP=(function(){try{var v=localStorage.getItem('datass.offp');v=({atm:'sup',oc:'ds'})[v]||v;return OFFPR[v]?v:'sup'}catch(e){return'sup'}})();
 var OFF=null,OFFM=null;
@@ -2354,7 +2354,7 @@ function offInit(){if(OFF)return OFF;
  var H=[3,8,15,26,40,52,60,75,5,12,30,49,70,90,2,20,44,55,6,33,66,80,10,47],E=['pen','pen','val','pen','obs','pen','pen','val','pen','val','pen','pen','obs','pen','val','sub','pen','pen','val','pen','anu','obs','pen','val'];
  var BASE=[1.0,0.7,0.4,1.9,0.9,5.0,1.3,0.6],EQL=['Reservorio','Caseta de bombeo','Planta de tratamiento de agua potable','Captación','Línea de distribución'],TEC=['Clorador por goteo','Clorador de carga','Hipoclorador','Pastillas','Otros (clorinador en línea)'],COMP=['Captación','Línea de conducción','Reservorio','Redes','Planta de tratamiento'];
  var rows=[];
- [[31,12],[28,20],[36,60]].forEach(function(x){H[x[0]]=x[1];E[x[0]]='pen'});[4,12,20,7,23].forEach(function(k){E[k]='pen'});
+ [[31,12],[28,20],[36,60]].forEach(function(x){H[x[0]]=x[1];E[x[0]]='pen'});[4,12,20,7,23].forEach(function(k){E[k]='pen'});[[25,100],[26,118],[30,76],[35,90]].forEach(function(x){H[x[0]]=x[1];E[x[0]]='val'});[0,1,5,6,10,11,16,8,17].forEach(function(k){E[k]='val'});
  for(var i=0;i<39;i++){if(i>=24&&H[i]==null)continue;var s=S[i%8],mi=i%5,b=BASE[i%8];
   var pts=['Reservorio','Primera vivienda','Vivienda intermedia','Última vivienda'].map(function(n,k){var v=Math.min(5,Math.max(0,Math.round(b*[1,.85,.7,.6][k]*10)/10));return{n:n,v:v}});
   var pil=i%3===0?2:i%3===1?1:0,nuevo=i%6===2,fotos=[];
@@ -2417,6 +2417,7 @@ function offRender(){var O=offInit(),v=$('#vOff');if(!v)return;
  if(it==='Dispositivos'){var vw2=offVw(),dv=O.dev.map(function(d,k){var dias=Math.floor(d[5]/24),al=dias>3;return{d:d,op:offE(O.op[k]),al:al,dias:dias,st:al?'<span class="of-al fp">'+ic('warn')+dias+' días sin enviar</span>':'<span class="of-st val">Al día</span>',fl:d[4].toFixed(1)+' GB'+(d[4]<1?' · bajo':'')}}).filter(function(x){return offIn(OFFDEP[O.dev.indexOf(x.d)])});
   var bd=vw2==='t'?'<div class="atm-sc"><table class="atm-tb of-tb"><thead><tr><th>Dispositivo</th><th>Pantalla</th><th>Operador</th><th>Versión del app</th><th>Último envío</th><th>Espacio libre</th><th>Estado</th></tr></thead><tbody>'+dv.map(function(x){return'<tr><td><b>'+x.d[0]+'</b><br><small>'+x.d[1]+'</small></td><td>'+x.d[2]+'</td><td>'+x.op+'</td><td>'+x.d[3]+'</td><td>'+offFmt(x.d[5])+'</td><td>'+x.fl+'</td><td>'+x.st+'</td></tr>'}).join('')+'</tbody></table></div>':'<div class="atm-cg of-cg">'+dv.map(function(x,k){return'<div class="of-cd" style="--i:'+k+'"><div class="of-cdh"><b>'+x.d[0]+'</b>'+x.st+'</div><small>'+x.d[1]+' · pantalla '+x.d[2]+'</small><dl><div><dt>Operador</dt><dd>'+x.op+'</dd></div><div><dt>Versión del app</dt><dd>'+x.d[3]+'</dd></div><div><dt>Último envío</dt><dd>'+offFmt(x.d[5])+'</dd></div><div><dt>Espacio libre</dt><dd>'+x.fl+'</dd></div></dl></div>'}).join('')+'</div>';
   v.innerHTML=offHead('Dispositivos','Dispositivos','Equipos móviles de los operadores y su estado de sincronización.')+'<section class="panel of-pn"><div class="atm-bar"><div class="atm-t"><b class="atm-tt">Dispositivos registrados</b><span class="num">('+dv.length+')</span></div><div class="atm-tools">'+offVt()+'</div></div>'+bd+'</section>';return}
+ if(it==='Reportes'){oxRepor(v,O);return}
  if(it==='Carga operativa'){oxCarga(v,O);return}
  if(it==='Visor de SAP'){oxVisor(v,O);return}
  if(it==='Administración'){oxAdmin(v,O);return}
@@ -3153,6 +3154,38 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.syt=function(d){var
  prefsOpen=function(){_p.apply(this,arguments);var p=document.getElementById('prefs');if(!p||p.querySelector('[data-cd]'))return;var S=get(),tt=[].find.call(p.querySelectorAll('.pxt'),function(e){return/Datos de prueba/.test(e.textContent)});
   var w=document.createElement('div');w.innerHTML=html(S);if(tt)while(w.firstChild)p.insertBefore(w.firstChild,tt);else while(w.firstChild)p.appendChild(w.firstChild);refresh(p,S);
   p.addEventListener('click',function(e){var b=e.target.closest('[data-cd]');if(!b||b.disabled)return;var S2=get(),k=b.dataset.cd,v=b.dataset.v;if(k==='pre'){var q=PR[+v];S2={bg:q[1],sh:q[2],r:q[3],p:q[4]}}else S2[k]=v;save(S2);refresh(p,S2)})}
+})();
+
+/* ===== Offline · Reportes: indicadores y gráficos ===== */
+;(function(){
+ var TIPOS=[[0,'Monitoreo de agua'],[2,'Limpieza y desinfección'],[1,'Cloración'],[3,'O&M de agua'],[4,'O&M de alcantarillado']],PER=[[1,'Hoy'],[3,'Últimos 3 días'],[7,'Últimos 7 días'],[30,'Últimos 30 días'],[90,'Últimos 90 días']];
+ function st(O){return O.ox.rp||(O.ox.rp={m:0,d:90})}
+ function vh(r){var h=null;(r.hist||[]).forEach(function(x){if(/^Validado/.test(x[1]))h=x[0]});return h==null?Math.floor(r.hrs/2):h}
+ function pv(r){return r.pts.map(function(p){return p.v})}
+ function bars(a,max,cls){return a.map(function(x){return'<div class="rp-r"><span>'+offE(x[0])+'</span><i><u class="'+(x[2]||cls||'')+'" style="width:'+Math.max(2,Math.round(x[1]/max*100))+'%"></u></i><b class="num">'+(x[3]!=null?x[3]:x[1])+'</b></div>'}).join('')}
+ function cnt(rows,key){var m={};rows.forEach(function(r){var k=r[key];m[k]=(m[k]||0)+1});return Object.keys(m).map(function(k){return[k,m[k]]}).sort(function(a,b){return b[1]-a[1]||(a[0]<b[0]?-1:1)})}
+ function short(n){return String(n).replace(/^Sistema de agua /,'SAP ')}
+ oxRepor=function(v,O){var S=st(O),m=S.m,cl=m<2,SY=oxSys(),all=offRows().filter(function(r){return r.mod===m&&r.est==='val'}),rows=all.filter(function(r){return vh(r)<=S.d*24}),n=rows.length;
+  var inR=rows.filter(function(r){return!oxOut(pv(r))}).length,tt=rows.map(function(r){return Math.max(0,r.hrs-vh(r))}),avg=n?Math.round(tt.reduce(function(a,b){return a+b},0)/n):0,in48=n?Math.round(tt.filter(function(t){return t<=48}).length/n*100):0;
+  var k2=cl?['Cloro en rango',n?Math.round(inR/n*100)+' %':'—']:['Sistemas atendidos',n?cnt(rows,'sis').length:'—'];
+  var kp='<div class="rp-kp"><div class="rp-k"><span>Registros validados</span><b class="num">'+n+'</b></div><div class="rp-k"><span>'+k2[0]+'</span><b class="num">'+k2[1]+'</b></div><div class="rp-k"><span>Tiempo promedio hasta validar</span><b class="num">'+(n?avg+' h':'—')+'</b></div><div class="rp-k"><span>Validados dentro de las 48 h</span><b class="num">'+(n?in48+' %':'—')+'</b></div></div>';
+  var c1,c4;
+  if(cl){var last={};rows.slice().sort(function(a,b){return b.hrs-a.hrs}).forEach(function(r){last[r.sis]=r});var ls=SY.filter(function(s){return last[s.nom]}).map(function(s){var p=pv(last[s.nom]),w=oxWorst(p);return[short(s.nom),w,oxOut(p)?'no':'ok',oxN(w)]}),sin=SY.filter(function(s){return!last[s.nom]}).map(function(s){return short(s.nom)});
+   c1='<div class="rp-c"><h3>Cloro por sistema (último validado)</h3>'+(ls.length?bars(ls,Math.max(2.5,Math.max.apply(null,ls.map(function(x){return x[1]}))),'')+'<small>Rango ideal: 0,5 a 1,5 mg/L.'+(sin.length?' Sin monitoreo validado: '+offE(sin.join(', '))+'.':'')+'</small>':'<p class="rp-nada">Sin registros validados en este periodo.</p>')+'</div>';
+   var fr=cnt(rows.filter(function(r){return oxOut(pv(r))}),'sis').map(function(x){return[short(x[0]),x[1],'no']});
+   c4='<div class="rp-c"><h3>Registros fuera de rango</h3>'+(fr.length?bars(fr,Math.max.apply(null,fr.map(function(x){return x[1]}))*1,'no'):'<p class="rp-nada">Ningún registro validado fuera de rango.</p>')+'</div>'}
+  else{var bs=cnt(rows,'sis').map(function(x){return[short(x[0]),x[1]]});
+   c1='<div class="rp-c"><h3>Registros validados por sistema</h3>'+(bs.length?bars(bs,bs[0][1],''):'<p class="rp-nada">Sin registros validados en este periodo.</p>')+'</div>';
+   var ob=cnt(offRows().filter(function(r){return r.mod===m&&r.est==='obs'}),'op').map(function(x){return[x[0],x[1],'no']});
+   c4='<div class="rp-c"><h3>Observaciones pendientes por operador</h3>'+(ob.length?bars(ob,ob[0][1],'no'):'<p class="rp-nada">No hay observaciones pendientes.</p>')+'</div>'}
+  var dias=[0,0,0,0,0,0,0];all.forEach(function(r){var d=Math.floor(vh(r)/24);if(d<7)dias[d]++});var mx=Math.max(1,Math.max.apply(null,dias)),cols=[6,5,4,3,2,1,0].map(function(d){var lb=d===0?'Hoy':d===1?'Ayer':d+' d';return'<div><b class="num">'+dias[d]+'</b><u style="height:'+Math.max(3,Math.round(dias[d]/mx*130))+'px"></u>'+lb+'</div>'}).join('');
+  var c2='<div class="rp-c"><h3>Registros validados por día (últimos 7 días)</h3><div class="rp-cols">'+cols+'</div></div>';
+  var op=cnt(rows,'op').slice(0,6),c3='<div class="rp-c"><h3>Registros validados por operador</h3>'+(op.length?bars(op,op[0][1],''):'<p class="rp-nada">Sin registros validados en este periodo.</p>')+'</div>';
+  var chips='<div class="rp-chips" role="group" aria-label="Tipo de registro">'+TIPOS.map(function(t){return'<button type="button" data-oxa="rpm" data-k="'+t[0]+'" aria-pressed="'+(t[0]===m)+'">'+t[1]+'</button>'}).join('')+'</div>',
+   per='<label class="rp-per">Periodo <select id="rpPer" aria-label="Periodo">'+PER.map(function(p){return'<option value="'+p[0]+'"'+(p[0]===S.d?' selected':'')+'>'+p[1]+'</option>'}).join('')+'</select></label>';
+  v.innerHTML=offHead('Reportes','Reportes','Indicadores y gráficos con solo registros validados. Lo que sigue sin validar aún no cuenta.')+chips+per+kp+'<div class="rp-g">'+c1+c2+c3+c4+'</div>'+oxRepCard(O)};
+ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.rpm=function(d){st(offInit()).m=+d.k;offRender()}},0);
+ document.addEventListener('change',function(e){var t=e.target;if(t&&t.id==='rpPer'){st(offInit()).d=+t.value;offRender()}});
 })();
 function oxTablero(v,O,R){if(oxTv()!=='D')oxImOff();var D=oxTabData(O),tv=oxTv(),X=O.ox,body='',tb=X.tb||'res';
  if(tv==='A')body=oxAtt(D)+'<div class="ox-g2">'+oxEstado(D)+oxAvance(D)+'</div>'+oxCloroCard(D)+oxRepCard(O);
@@ -6602,4 +6635,35 @@ body:has(.moddd.msh) .oxbn{visibility:hidden}
 .pxcg button[disabled]{opacity:.4;cursor:not-allowed}
 .pxcg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
 .pxcl{font:600 12px var(--f-body);color:var(--muted);margin:2px 0 6px}
+
+/* ===== Offline · Reportes (indicadores y gráficos) ===== */
+.rp-chips{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.rp-chips button{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px;transition:background .18s,border-color .18s,color .18s}
+.rp-chips button:hover{border-color:var(--line2)}
+.rp-chips button[aria-pressed="true"]{background:var(--ox-bb);border-color:var(--ox-b);color:var(--ox-b);font-weight:600}
+:root[data-theme="dark"] .rp-chips button[aria-pressed="true"]{background:#1c3150;color:#8fb6f5;border-color:#5b8de0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rp-chips button[aria-pressed="true"]{background:#1c3150;color:#8fb6f5;border-color:#5b8de0}}
+.rp-per{display:inline-flex;align-items:center;gap:8px;margin:0 0 16px;font-size:13.5px;color:var(--muted)}
+.rp-per select{font:inherit;font-size:13.5px;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:99px;padding:7px 14px}
+.rp-kp{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:0 0 14px}
+.rp-k{background:color-mix(in srgb,var(--ink) 6%,var(--surface));border-radius:12px;padding:12px 14px;min-width:0}
+.rp-k span{display:block;color:var(--muted);font-size:13px}.rp-k b{display:block;font:600 26px/1.2 var(--f-head);margin-top:2px}
+.rp-g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin:0 0 14px}
+.rp-c{background:var(--surface);border:1px solid var(--line);border-radius:var(--card-r,16px);padding:16px;min-width:0}
+.rp-c h3{font:600 15.5px var(--f-head);margin:0 0 12px}
+.rp-c small{display:block;color:var(--muted);font-size:12.5px;margin-top:10px}
+.rp-r{display:grid;grid-template-columns:minmax(90px,150px) minmax(0,1fr) 34px;gap:12px;align-items:center;margin:9px 0;font-size:13.5px}
+.rp-r>span{min-width:0;overflow-wrap:anywhere}
+.rp-r i{display:block;height:8px;border-radius:99px;background:color-mix(in srgb,var(--ink) 9%,var(--surface));position:relative;overflow:hidden}
+.rp-r i u{position:absolute;inset:0 auto 0 0;border-radius:99px;background:var(--ox-b);transform-origin:left}
+.rp-r i u.ok{background:var(--good)}.rp-r i u.no{background:var(--ox-r)}
+.rp-r b{text-align:right}
+.rp-cols{display:flex;align-items:flex-end;justify-content:space-around;gap:4px;height:190px;padding-top:6px}
+.rp-cols>div{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:6px;height:100%;font-size:12.5px;color:var(--muted);min-width:0}
+.rp-cols b{color:var(--ink);font-size:12.5px}
+.rp-cols u{display:block;width:min(35px,9vw);background:var(--ox-b);border-radius:6px 6px 2px 2px;min-height:3px;transform-origin:bottom}
+.rp-nada{color:var(--muted);padding:6px 0}
+@media (prefers-reduced-motion:no-preference){.rp-r i u{animation:rpx .7s cubic-bezier(.2,.7,.2,1) both}.rp-cols u{animation:rpy .7s cubic-bezier(.2,.7,.2,1) both}}
+@keyframes rpx{from{transform:scaleX(0)}}@keyframes rpy{from{transform:scaleY(0)}}
+@media (max-width:820px){.rp-kp{grid-template-columns:repeat(2,minmax(0,1fr))}.rp-g{grid-template-columns:minmax(0,1fr)}}
 </style>

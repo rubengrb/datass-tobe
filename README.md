@@ -3,5 +3,5 @@
 Prototipo web de DATASS (HTML autocontenido, sin dependencias de compilación).
 
 - Abrir `index.html` en el navegador.
-- Incluye los módulos Diagnóstico, Conciliación, SIVICA, Telemetría IoT y Offline (Tablero, Registros recibidos, Carga operativa, Sincronizaciones, Visor de SAP, Dispositivos, Observaciones, Usuarios y perfiles, Auditoría).
+- Incluye los módulos Diagnóstico, Conciliación, SIVICA, Telemetría IoT y Offline (Tablero, Registros recibidos, Reportes, Carga operativa, Sincronizaciones, Dispositivos, Administración).
 - Los datos son de ejemplo y se guardan solo en el navegador.
