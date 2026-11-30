@@ -2264,7 +2264,7 @@ const MODS2=[
  {k:'Diagnóstico',d:'Encuestas e intervenciones',ic:'globes',it:[['Encuestas','survey'],['Intervenciones','goal'],['Gestión ATM','muni']]},
  {k:'Conciliación',d:'Cruce y homologación de datos',ic:'pin',it:[['Conciliaciones','cmp'],['Componentes','grid'],['Descargas','dl']]},
  {k:'SIVICA',d:'Integración a la vigilancia de la calidad del agua',ic:'drop',it:[['Calidad del agua','drop'],['Operativo','act']]},
- {k:'Offline',d:'Supervisión de registros del aplicativo móvil',ic:'phone',it:[['Registros recibidos','dl'],['Sincronizaciones','refresh'],['Dispositivos','phone'],['Observaciones','flag']]},
+ {k:'Offline',d:'Supervisión de registros del aplicativo móvil',ic:'phone',it:[['Registros recibidos','dl'],['Sincronizaciones','refresh'],['Dispositivos','phone']]},
  {k:'Telemetría IoT',d:'Sensores de calidad de agua',ic:'sensor',it:[['Sensores','pin'],['Mediciones','act'],['Parámetros','thermo'],['Incidencias','warn']]}];
 var LM=null,PILL=null,PT=0,PTK=0;
 var SGO=String(ls.get('datass.sgo','Encuestas')||''),SGN='',SGR=null;
@@ -2306,7 +2306,7 @@ function renderNav(){
   if(navReady)applyMini();
 }
 function showView(){chipSync();
-  const enc=curMod===0&&curItem==='Encuestas',reg=curMod===0&&curItem==='Registros',atm=curMod===0&&curItem==='Gestión ATM',off=curMod===3&&OFFN.includes(curItem),int=curMod===0&&curItem==='Intervenciones',hom=!enc&&!reg&&!atm&&!off&&!int&&['Inicio','Resumen','Dashboard','Reportes','Alertas'].includes(curItem),k=enc?'e':reg?'r':atm?'a':off?'o':int?'i':hom?'h':'w';
+  const enc=curMod===0&&curItem==='Encuestas',reg=curMod===0&&curItem==='Registros',atm=curMod===0&&curItem==='Gestión ATM',off=(curMod===3&&OFFN.includes(curItem))||curItem==='Administración',int=curMod===0&&curItem==='Intervenciones',hom=!enc&&!reg&&!atm&&!off&&!int&&['Inicio','Resumen','Dashboard','Reportes','Alertas'].includes(curItem),k=enc?'e':reg?'r':atm?'a':off?'o':int?'i':hom?'h':'w';
   const was=showView.k;$('#vEnc').hidden=!enc;$('#vReg').hidden=!reg;try{const b=document.body;if(enc){if(b.dataset.vmr){delete b.dataset.vmr;applyVM()}}else if(b.dataset.vm==='map'){b.dataset.vm='list';b.dataset.vmr='1'}}catch(e){}
   $('#vWip').hidden=enc||reg||hom||atm||off||int;$('#vOff').hidden=!off;$('#vInt').hidden=!int;$('#vHome').hidden=!hom;$('#vAtm').hidden=!atm;if(was!==k||showView.it!==curItem+curSub){const v=enc?$('#vEnc'):reg?$('#vReg'):atm?$('#vAtm'):off?$('#vOff'):int?$('#vInt'):hom?$('#vHome'):$('#vWip');v.classList.remove('pgin');void v.offsetWidth;v.classList.add('pgin');setTimeout(()=>v.classList.remove('pgin'),500)}showView.k=k;showView.it=curItem+curSub;
   if(hom){try{renderHome()}catch(e){console.error(e)}}
@@ -2318,7 +2318,7 @@ function showView(){chipSync();
 /* ===== Módulo Offline (web): registros recibidos del aplicativo móvil ===== */
 function offE(t){return String(t==null?'':t).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 var OFFN=['Tablero','Registros recibidos','Carga operativa','Sincronizaciones','Visor de SAP','Dispositivos','Observaciones','Usuarios y perfiles','Auditoría'];
-var OXALL=[['Tablero','rep'],['Registros recibidos','dl'],['Carga operativa','ppl'],['Sincronizaciones','refresh'],['Visor de SAP','map'],['Dispositivos','phone'],['Observaciones','flag'],['Usuarios y perfiles','usr'],['Auditoría','hist']];
+var OXALL=[['Tablero','rep'],['Registros recibidos','dl'],['Carga operativa','ppl'],['Sincronizaciones','refresh'],['Dispositivos','phone'],['Usuarios y perfiles','usr'],['Auditoría','hist']];
 function oxIt(a){return OXALL.filter(function(x){return a.indexOf(x[0])>-1})}
 var OFFPR={
  sup:{t:'Responsable del ATM (valida)',nom:'Rosa Huamán Cruz',cargo:'Responsable del ATM',rol:'Supervisor',perms:['Registrar','Validar','Consultar y exportar'],val:true,dep:['ANCASH','CAJAMARCA'],amb:'Áncash y Cajamarca',avisar:true,users:'atm',it:oxIt(['Tablero','Registros recibidos','Carga operativa','Sincronizaciones','Visor de SAP','Dispositivos','Observaciones','Usuarios y perfiles','Auditoría'])},
@@ -2334,7 +2334,7 @@ var OFFMODS=['Monitoreo del servicio de agua','Cloración','Limpieza y desinfecc
 var OFFEST={pen:'Pendiente',sub:'Subsanado',val:'Validado',obs:'Observado',anu:'Anulado'};
 function chipSync(){try{var q=document.querySelector('#uchip small');if(q)q.textContent=(curMod===3?OFFPR[OFFP].cargo:'SivicaConsulta')}catch(e){}}
 function offSetPf(k){if(!OFFPR[k])return;OFFP=k;if(OFF){OFF.ox.ru={};OFF.ox.sap=null;OFF.pg=1}try{localStorage.setItem('datass.offp',OFFP)}catch(x){}offProf();if(!OFFPR[OFFP].it.some(function(x){return x[0]===curItem}))curItem='Tablero';renderNav();showView()}
-function offProf(){MODS2[3].it=OFFPR[OFFP].it}
+function offProf(){MODS2[3].it=OFFPR[OFFP].it.filter(function(x){return x[0]!=='Usuarios y perfiles'&&x[0]!=='Auditoría'})}
 offProf();
 function offSave(){try{var o={};OFF.rows.forEach(function(r){if(r.dirty)o[r.id]={est:r.est,rm:r.rm,nota:r.nota,anul:r.anul,rech:r.rech,hist:r.hist,t0:r.t0}});localStorage.setItem('datass.off',JSON.stringify(o))}catch(e){}}
 function offT(r){return r.t0!=null?r.t0:r.hrs}
@@ -2406,7 +2406,7 @@ function offHead(sub,ttl,desc){var pr=Object.keys(OFFPR).map(function(k){return'
  var P3=OFFPR[OFFP];return'<div class="head"><div><div class="crumb">Offline / <b>'+sub+'</b></div><h1>'+ttl+'</h1><p>'+desc+'</p><div class="ox-chips"><span class="of-ro">Ámbito: '+offE(P3.amb)+'</span><span class="of-ro">'+(P3.val?'Puede validar registros':'Solo consulta')+'</span></div></div></div>'}
 function offKpi(ic2,n,t,s,c){return'<div class="of-k"'+(c?' style="--c:'+c+'"':'')+'><span class="of-ki">'+ic(ic2)+'</span><div><b>'+n+'</b><strong>'+t+'</strong><small>'+s+'</small></div></div>'}
 function offRender(){var O=offInit(),v=$('#vOff');if(!v)return;
- if(!OFFPR[OFFP].it.some(function(x){return x[0]===curItem})){curItem='Tablero'}
+ if(curItem!=='Administración'&&!OFFPR[OFFP].it.some(function(x){return x[0]===curItem})){curItem='Tablero'}
  var it=curItem,P2=OFFPR[OFFP],R=offRows();
  if(it!=='Registros recibidos'&&it!=='Observaciones')O.rgKey='';
  if(it==='Tablero'){oxTablero(v,O,R);return}
@@ -2419,6 +2419,7 @@ function offRender(){var O=offInit(),v=$('#vOff');if(!v)return;
   v.innerHTML=offHead('Dispositivos','Dispositivos','Equipos móviles de los operadores y su estado de sincronización.')+'<section class="panel of-pn"><div class="atm-bar"><div class="atm-t"><b class="atm-tt">Dispositivos registrados</b><span class="num">('+dv.length+')</span></div><div class="atm-tools">'+offVt()+'</div></div>'+bd+'</section>';return}
  if(it==='Carga operativa'){oxCarga(v,O);return}
  if(it==='Visor de SAP'){oxVisor(v,O);return}
+ if(it==='Administración'){oxAdmin(v,O);return}
  if(it==='Usuarios y perfiles'){oxUsuarios(v,O);return}
  if(it==='Auditoría'){oxAudit(v,O);return}
  /* Registros recibidos / Observaciones */
@@ -2657,7 +2658,7 @@ function oxBar(O){var tv=oxTv(),sg=function(lb,arr,cur,act){return'<div class="o
 function oxAtt(D){var it=[];
  if(D.fp.length)it.push(['fp','r',D.fp.length,oxPl(D.fp.length,'registro fuera de plazo','registros fuera de plazo'),'Llevan más de 48 h sin validarse.','Ver '+(D.fp.length===1?'el registro':'los '+D.fp.length+' registros')]);
  if(D.sol.length)it.push(['sol','w',D.sol.length,oxPl(D.sol.length,'solicitud de anulación','solicitudes de anulación'),'Los operadores esperan una respuesta.','Resolver']);
- if(D.out.length)it.push(['sys','r',D.out.length,oxPl(D.out.length,'sistema con cloro fuera de rango','sistemas con cloro fuera de rango'),'Rango ideal: 0,5 a 1,5 mg/L.','Ver en el Visor de SAP']);
+ if(D.out.length)it.push(['sys','r',D.out.length,oxPl(D.out.length,'sistema con cloro fuera de rango','sistemas con cloro fuera de rango'),'Rango ideal: 0,5 a 1,5 mg/L.','Ver los registros']);
  if(D.tec.length)it.push(['tec','w',D.tec.length,oxPl(D.tec.length,'operador sin enviar registros','operadores sin enviar registros'),'Más de 48 h con registros en el teléfono.','Ver sincronizaciones']);
  if(!it.length)return'<section class="ox-att ok"><h2><span class="ox-dot"></span>Todo al día: no hay nada urgente</h2><p class="ox-pp0">No hay registros vencidos, solicitudes por resolver ni sistemas fuera de rango en tu ámbito.</p></section>';
  return'<section class="ox-att"><h2><span class="ox-dot"></span>'+(it.length===1?'Hay 1 cosa que requiere':'Hay '+it.length+' cosas que requieren')+' tu atención</h2><div class="ox-tls">'+it.map(function(x){return'<button type="button" class="ox-tl" data-oxa="go" data-k="'+x[0]+'"><b class="'+x[1]+'">'+x[2]+'</b><strong>'+x[3]+'</strong><small>'+x[4]+'</small><span class="ox-go">'+x[5]+' →</span></button>'}).join('')+'</div></section>'}
@@ -2821,7 +2822,8 @@ sheetDrag(mo,function(){close()},'.mhd',function(){var l=mo.querySelector('.sl')
 sheetDrag(pop,function(){var x=pop.querySelector('.x');if(x)x.click()},'h5,.stt',function(){return pop.querySelector('.g')||pop},function(){return phoneP()&&matchMedia('(orientation:portrait)').matches});
 sheetDrag(document.getElementById('menu'),function(){document.getElementById('lyb').click()},'small',null,phoneP);
 ov.addEventListener('click',function(e){if(e.target===ov)close()});[bot,pop,mo].forEach(function(el){el.addEventListener('keydown',function(e){if(e.key!=='Enter'&&e.key!==' ')return;var t=e.target;if(t&&t.getAttribute&&t.getAttribute('role')==='button'){e.preventDefault();t.click()}})});GL('keydown',function(e){if(e.key!=='Escape'||API.hasModal())return;if(!ov.hidden)close();else if(!pop.hidden&&!MQ.matches){pop.hidden=true;pop.style.display='none';mid.classList.remove('f')}else API.exit()});
-ov.getRootNode().addEventListener('pointerdown',function(e){if(ov.hidden||mo.dataset.m!=='sy'||!matchMedia('(min-width:1101px)').matches)return;var p=e.composedPath();if(p.indexOf(mo)>=0||p.indexOf(bot)>=0||p.indexOf(pop)>=0)return;close()},true);
+ov.getRootNode().addEventListener('pointerdown',function(e){var k=mo.dataset.m;if(ov.hidden||(k!=='sy'&&k!=='work')||!matchMedia('(min-width:1101px)').matches)return;var p=e.composedPath();if(p.indexOf(mo)>=0||p.indexOf(pop)>=0)return;if(p.some(function(n){return n.matches&&n.matches('[data-q],[data-go],.sqb,.opx,.dots,.dots *')}))return;close()},true);
+(function(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;st.classList.add('ld');setTimeout(function(){st.classList.remove('ld')},700)})();
 function avb(o){return o.av?'<span class="sent">Avisado</span><button class="lnk" type="button" data-syn="'+o.n+'">Simular que sincroniza (demo)</button>':'<button class="sm opb" type="button" data-av="'+o.n+'"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 0112 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 003.4 0"/></svg> Enviar recordatorio</button>'}
 function chip(s){return'<span class="chip"><i style="background:'+CV[s]+'"></i>'+TXT[s]+'</span>'}
 var MOD={
@@ -3092,6 +3094,66 @@ setTimeout(function(){
 
 /* ventanas: marca "ani" durante la animación de entrada para evitar parpadeo de scroll */
 (function(){try{new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType===1&&n.classList&&n.classList.contains('mscrim')){n.classList.add('ani');setTimeout(function(){n.classList.remove('ani')},800)}})})}).observe(document.body,{childList:true})}catch(e){}})();
+
+/* ===== Offline: skeleton al cambiar de pantalla + entrada escalonada + cifras que cuentan ===== */
+setTimeout(function(){
+ if(typeof offRender!=='function')return;
+ var _o=offRender,last=null,busy=null,RM=matchMedia('(prefers-reduced-motion:reduce)');
+
+ function R(){var r=_o.apply(this,arguments);try{post()}catch(e){console.error(e)}return r}
+ function post(){var ac=document.querySelector('#side a[aria-current="page"] .tx');if(!ac||ac.textContent.trim()!=='Sincronizaciones')return;var v=document.getElementById('vOff');if(!v)return;
+  var secs=v.querySelectorAll(':scope>section.panel');if(secs.length<2||v.querySelector('.oxsy'))return;
+  var O=offInit(),t=O.ox.syt==='sy'?'sy':'op',a=secs[0],b=secs[1];
+  var nOp=a.querySelectorAll('.of-al,.of-st.obs').length,m=(b.querySelector('.atm-t .num')||{}).textContent||'',nSy=parseInt(m.replace(/\D/g,''),10)||0;
+  var w=document.createElement('section');w.className='panel of-pn oxsy';
+  var bar='<div class="oxst"><div class="oxseg" role="tablist" aria-label="Sincronizaciones"><button type="button" role="tab" aria-selected="'+(t==='op')+'" class="'+(t==='op'?'on':'')+'" data-oxa="syt" data-t="op">Operadores sin enviar <span class="oxcn'+(nOp?' r':'')+'">'+nOp+'</span></button><button type="button" role="tab" aria-selected="'+(t==='sy')+'" class="'+(t==='sy'?'on':'')+'" data-oxa="syt" data-t="sy">Últimas sincronizaciones <span class="oxcn">'+nSy+'</span></button></div></div>';
+  w.innerHTML=bar;var on=t==='op'?a:b;
+  var tools=on.querySelector('.atm-tools');if(tools)w.querySelector('.oxst').appendChild(tools);
+  var head=on.querySelector('.atm-bar');if(head)head.remove();
+  var pane=document.createElement('div');pane.className='oxp';pane.setAttribute('role','tabpanel');while(on.firstChild)pane.appendChild(on.firstChild);w.appendChild(pane);
+  a.replaceWith(w);b.remove()}
+ function blocks(n,c){var s='';for(var i=0;i<n;i++)s+='<span class="sb"></span>';return '<div class="'+c+'">'+s+'</div>'}
+ function skel(it){var h='<span class="sb cr"></span><span class="sb h1"></span><span class="sb h2"></span>';
+  var b=/^(Sincronizaciones|Dispositivos|Auditoría|Observaciones)$/.test(it)?blocks(7,'tb'):it==='Visor de SAP'?blocks(1,'mp'):blocks(3,'ks')+blocks(5,'ls');
+  return '<div class="skl" role="status" aria-label="Cargando">'+h+b+'</div>'}
+ function count(el){var to=parseInt(el.textContent,10),t0=performance.now();if(isNaN(to)||to<2||String(to)!==el.textContent.trim())return;(function f(t){var p=Math.min(1,(t-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else el.textContent=to})(t0)}
+ function enter(v){var n=0;v.querySelectorAll('.head,.oxk>div,.of-k,.rg-kb,section.panel:not(.ox-lf),.ox-opi,.rg-fc').forEach(function(e){e.style.setProperty('--mi',Math.min(n++,7))});
+  v.classList.add('mv');v.querySelectorAll('.oxk b,.of-k b,.rg-kb b').forEach(count);setTimeout(function(){v.classList.remove('mv')},900)}
+ offRender=function(){var v=document.getElementById('vOff'),ac=document.querySelector('#side a[aria-current="page"] .tx'),it=ac?ac.textContent.trim():'',key=it,nav=key!==last;last=key;
+  if(!v||RM.matches){return R.apply(this,arguments)}
+  if(busy){clearTimeout(busy);busy=null;v.classList.remove('sk-on');v.removeAttribute('aria-busy');R.apply(this,arguments);return}
+  if(!nav||it==='Tablero'){var r=R.apply(this,arguments);if(nav&&it!=='Tablero')enter(v);return r}
+  v.classList.add('sk-on');v.setAttribute('aria-busy','true');v.innerHTML=skel(it);
+  busy=setTimeout(function(){busy=null;v.classList.remove('sk-on');v.removeAttribute('aria-busy');R();enter(v)},420)}
+},0);
+
+setTimeout(function(){if(typeof OXA==='undefined')return;OXA.admtab=function(d){var O=offInit();O.ox.adm=d.t;offRender()}},0);
+
+setTimeout(function(){if(typeof OXA==='undefined')return;OXA.syt=function(d){var O=offInit();O.ox.syt=d.t;offRender()}},0);
+
+/* ===== Tokens de tarjeta: elección guardada y sección en Preferencias ===== */
+(function(){
+ var KEY='datass.card',DEF={bg:'card',sh:'soft',r:'16',p:'16'};
+ var SH={none:['0 solid var(--line)','none'],line:['1px solid var(--line)','none'],soft:['0 solid var(--line)','0 1px 3px rgba(20,30,45,.08)'],mid:['0 solid var(--line)','0 4px 14px rgba(20,30,45,.12)'],high:['0 solid var(--line)','0 10px 28px rgba(20,30,45,.2)'],both:['1px solid var(--line)','0 1px 3px rgba(20,30,45,.06)']};
+ var PR=[['Plano','flat','none','0','16'],['Línea fina','card','line','8','16'],['Suave','card','soft','16','16'],['Elevado','card','high','16','22']];
+ function get(){var o={};try{o=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}return Object.assign({},DEF,o)}
+ function apply(S){var h=document.documentElement,s=h.style,fl=S.bg==='flat',d=SH[S.sh]||SH.soft;h.dataset.card=fl?'flat':'card';s.setProperty('--card-bd',d[0]);s.setProperty('--card-sh',fl?'none':d[1]);s.setProperty('--card-r',(fl?0:S.r)+'px');s.setProperty('--card-pad',S.p+'px')}
+ function save(S){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply(S)}
+ apply(get());
+ function grp(k,items,cur){return'<div class="pxcg" role="group">'+items.map(function(t){return'<button type="button" data-cd="'+k+'" data-v="'+t[0]+'" aria-pressed="'+(String(cur)===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>'}
+ function html(S){var fl=S.bg==='flat';
+  return'<div class="pxt">Tarjetas</div><div class="pxcl">Combinaciones listas</div><div class="pxcg" role="group">'+PR.map(function(p,i){var on=p[1]===S.bg&&p[2]===S.sh&&p[3]===S.r&&p[4]===S.p;return'<button type="button" data-cd="pre" data-v="'+i+'" aria-pressed="'+on+'">'+p[0]+'</button>'}).join('')+'</div>'
+  +'<div class="pxcl">Fondo de tarjeta</div>'+grp('bg',[['card','Con tarjeta'],['flat','Sin tarjeta']],S.bg)
+  +'<div class="pxcl">Borde y sombra</div>'+grp('sh',[['none','Ninguno'],['line','Solo línea'],['soft','Sombra suave'],['mid','Sombra media'],['high','Sombra marcada'],['both','Línea y sombra']],S.sh)
+  +'<div class="pxcl">Esquinas</div>'+grp('r',[['0','Rectas'],['8','Suaves'],['16','Redondeadas'],['24','Muy redondeadas']],S.r)
+  +'<div class="pxcl">Espacio interior</div>'+grp('p',[['10','Compacto'],['16','Cómodo'],['22','Amplio']],S.p)
+  +'<p class="pxnt">Se aplica a todas las pantallas del Offline y se guarda en este navegador.</p>'}
+ function refresh(p,S){var fl=S.bg==='flat';p.querySelectorAll('[data-cd]').forEach(function(b){var k=b.dataset.cd,v=b.dataset.v,on=false;if(k==='pre'){var q=PR[+v];on=q[1]===S.bg&&q[2]===S.sh&&q[3]===S.r&&q[4]===S.p}else on=String(S[k])===v;b.setAttribute('aria-pressed',on);b.disabled=fl&&(k==='sh'||k==='r')})}
+ var _p=prefsOpen;
+ prefsOpen=function(){_p.apply(this,arguments);var p=document.getElementById('prefs');if(!p||p.querySelector('[data-cd]'))return;var S=get(),tt=[].find.call(p.querySelectorAll('.pxt'),function(e){return/Datos de prueba/.test(e.textContent)});
+  var w=document.createElement('div');w.innerHTML=html(S);if(tt)while(w.firstChild)p.insertBefore(w.firstChild,tt);else while(w.firstChild)p.appendChild(w.firstChild);refresh(p,S);
+  p.addEventListener('click',function(e){var b=e.target.closest('[data-cd]');if(!b||b.disabled)return;var S2=get(),k=b.dataset.cd,v=b.dataset.v;if(k==='pre'){var q=PR[+v];S2={bg:q[1],sh:q[2],r:q[3],p:q[4]}}else S2[k]=v;save(S2);refresh(p,S2)})}
+})();
 function oxTablero(v,O,R){if(oxTv()!=='D')oxImOff();var D=oxTabData(O),tv=oxTv(),X=O.ox,body='',tb=X.tb||'res';
  if(tv==='A')body=oxAtt(D)+'<div class="ox-g2">'+oxEstado(D)+oxAvance(D)+'</div>'+oxCloroCard(D)+oxRepCard(O);
  else if(tv==='D')body='<section class="panel of-pn ox-cd"><h3 class="ox-h">Mapa inmersivo abierto</h3><p class="ox-pp0">Se ve a pantalla completa. Usa «Salir» o la tecla Esc para volver al tablero.</p></section>';
@@ -3127,6 +3189,14 @@ function oxVisor(v,O){var SY=oxSys(),X=O.ox,sel=SY.find(function(s){return s.id=
   panel='<section class="panel of-pn"><div class="atm-bar"><div class="atm-t"><b class="atm-tt">'+offE(sel.nom)+'</b><span class="of-ro">'+offE(oxDn(sel.dep))+'</span></div><span class="of-st '+st[1]+'">'+st[0]+'</span></div><div class="ox-bd2"><dl class="of-dl"><div><dt>Cloro mínimo</dt><dd>'+(p?oxN(Math.min.apply(null,p))+' mg/L':'—')+'</dd></div><div><dt>Reservorios</dt><dd>'+(sel.res||'Sin registrar')+'</dd></div><div><dt>Última limpieza</dt><dd>'+(sel.lim==null?'Sin dato':'hace '+sel.lim+' días')+'</dd></div><div><dt>Operador</dt><dd>'+(ops.length?offE(ops.join(', ')):'Sin operador aprobado')+'</dd></div></dl>'+(bad.length?'<div class="ox-nt bad">Hay un punto fuera de rango: '+bad.map(oxN).join(' y ')+' mg/L (lo ideal es 0,5 a 1,5).</div>':'')+(rc?'<button type="button" class="btn primary" data-oxa="abrir" data-id="'+rc.id+'">'+ic('eye')+'Abrir monitoreo '+rc.id+'</button>':'<div class="of-ro">Todavía no hay monitoreos de este sistema.</div>')+'</div></section>'}
  var bg='<svg class="ox-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C20 55 35 75 55 60 S85 40 100 48 L100 100 L0 100Z" style="fill:var(--surface)" opacity=".7"/><path d="M-2 12 C18 20 30 8 50 16 S80 6 102 14" stroke="#5B9BD5" stroke-width="2.2" fill="none"/><path d="M8 0 C14 30 30 40 36 100" style="stroke:var(--line2)" stroke-width="1.2" fill="none"/><path d="M0 48 C30 44 60 52 100 36" style="stroke:var(--line2)" stroke-width="1.2" fill="none"/><path d="M60 0 C62 30 70 60 66 100" style="stroke:var(--line2)" stroke-width="1" fill="none"/><g style="stroke:var(--line)" stroke-width=".3">'+[10,20,30,40,50,60,70,80,90].map(function(n){return'<path d="M'+n+' 0V100M0 '+n+'H100"/>'}).join('')+'</g></svg>';
  v.innerHTML=offHead('Visor de SAP','Visor de SAP','Cada pin es un sistema. Rojo: algún punto del último monitoreo salió de rango. Verde: todo en rango. Gris: aún sin monitoreo.')+'<div class="ox-lg"><span><i style="background:var(--good)"></i>En rango</span><span><i style="background:var(--brand)"></i>Fuera de rango</span><span><i style="background:var(--neutral)"></i>Sin monitoreo</span></div><div class="ox-two ox-vz"><div class="ox-map" role="group" aria-label="Mapa esquemático de sistemas">'+bg+pins+'</div>'+panel+'</div><div class="note ox-nm">Mapa esquemático de ejemplo; en el sistema real se muestran los mapas del visor.</div>'}
+/* ---------- Administración (Usuarios y perfiles + Auditoría) ---------- */
+function oxAdmin(v,O){var P2=OFFPR[OFFP],tabs=['Usuarios y perfiles','Auditoría'].filter(function(n){return P2.it.some(function(x){return x[0]===n})});
+ if(!tabs.length){v.innerHTML=offHead('Administración','Administración','Accesos de las personas y registro de actividad del sistema.').replace('Offline / ','Administración / ')+'<section class="panel of-pn"><div class="empty"><b>Sin acceso</b><span>Tu perfil no administra usuarios ni auditoría.</span></div></section>';return}
+ var t=tabs.indexOf(O.ox.adm)>-1?O.ox.adm:tabs[0];O.ox.adm=t;
+ if(t==='Auditoría')oxAudit(v,O);else oxUsuarios(v,O);
+ var h=v.querySelector('.head'),bar='<div class="oxadm" role="tablist" aria-label="Administración">'+tabs.map(function(n){return'<button type="button" role="tab" aria-selected="'+(n===t)+'" class="'+(n===t?'on':'')+'" data-oxa="admtab" data-t="'+n+'">'+n+'</button>'}).join('')+'</div>';
+ var cr=v.querySelector('.crumb');if(cr)cr.innerHTML='Administración / <b>'+t+'</b>';
+ if(h)h.insertAdjacentHTML('afterend',bar)}
 /* ---------- Usuarios y perfiles ---------- */
 function oxRuVal(O){var f=O.ox.ru,e={},nomOk=/^\S{2,}(\s+\S{2,})+$/.test((f.nom||'').trim()),mailOk=/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.mail||''),dniOk=/^\d{8}$/.test(f.dni||'');
  if(!dniOk)e.dni=!f.dni?'':!/^\d*$/.test(f.dni)?'El DNI solo lleva números.':'El DNI tiene 8 dígitos (llevas '+f.dni.length+').';else if(O.users.some(function(u){return u.dni===f.dni}))e.dni='Ya hay una persona registrada con ese DNI.';
@@ -3163,8 +3233,8 @@ var OXA={
  imx:function(){var p=offInit().ox.imPrev||'A';if(p==='D')p='A';oxImOff();try{localStorage.setItem('datass.offtv',p)}catch(e){}offRender()},
  per:function(d){offInit().ox.per=d.k;offRender()},
  tb:function(d){offInit().ox.tb=d.k;offRender()},
- go:function(d){oxImOff();var O=offInit(),k=d.k;if(k==='sys'){setNav(3,'Visor de SAP');return}if(k==='tec'){setNav(3,'Sincronizaciones');return}O.flt=k;O.mod=-1;O.q='';O.pg=1;setNav(3,'Registros recibidos')},
- vsys:function(d){oxImOff();offInit().ox.sap=+d.id;setNav(3,'Visor de SAP')},
+ go:function(d){oxImOff();var O=offInit(),k=d.k;if(k==='sys'){O.flt='rev';O.mod=-1;O.q='';O.pg=1;setNav(3,'Registros recibidos');return}if(k==='tec'){setNav(3,'Sincronizaciones');return}O.flt=k;O.mod=-1;O.q='';O.pg=1;setNav(3,'Registros recibidos')},
+ vsys:function(d){oxImOff();setNav(3,'Registros recibidos')},
  exp:function(){var O=offInit(),D=oxRepData()[O.ox.rep],csv='﻿'+[D.c].concat(D.r).map(function(f){return f.map(function(x){return'"'+String(x).replace(/"/g,'""')+'"'}).join(';')}).join('\n');
   try{var a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv;charset=utf-8'}));a.download=D.t.replace(/\s/g,'_')+'.csv';document.body.appendChild(a);a.click();a.remove()}catch(e){}
   oxLog('reportes','exportó el reporte «'+D.t+'» a CSV','Archivo con '+D.r.length+' filas del ámbito de la persona.');toast('Reporte «'+D.t+'» descargado. Quedó anotado en la auditoría.')},
@@ -5611,6 +5681,7 @@ button{font-family:inherit}
 @media (max-width:560px){.kp{grid-template-columns:1fr 1fr}.hd div{display:none}.hd{padding:5px!important}.seg button{padding:6px 11px}}
 @media (max-height:700px){.fl button{min-height:30px;font-size:13px}.rw{padding:5px 0}.al4 div{padding:4px 0}.br{padding:5px 10px}.tr svg{height:90px}.gauge svg{width:100px}.big{font-size:32px}.mini div{padding:7px 11px}}
 @media (max-height:520px){.st{--dh:150px}.dock>.col>.g,.dock>.bot>.cd{padding:9px 12px}}
+.ld .g,.ld .cd{position:relative}.ld .g>*,.ld .cd>*{visibility:hidden}.ld .g::before,.ld .cd::before{content:"";position:absolute;inset:16px 18px;border-radius:6px;background:linear-gradient(100deg,color-mix(in srgb,var(--ink) 9%,transparent) 30%,color-mix(in srgb,var(--ink) 4%,transparent) 50%,color-mix(in srgb,var(--ink) 9%,transparent) 70%);background-size:300% 100%;animation:skm 1.5s linear infinite;-webkit-mask:repeating-linear-gradient(#000 0 14px,#0000 14px 30px);mask:repeating-linear-gradient(#000 0 14px,#0000 14px 30px)}@keyframes skm{from{background-position:100% 0}to{background-position:0 0}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 
 /* ---------- móvil: escala tipográfica única, tarjetas que aprovechan el espacio, gestos en toda la tarjeta ---------- */
@@ -6470,4 +6541,65 @@ body:has(.moddd.msh) .oxbn{visibility:hidden}
 
 /* ===== ventanas: sin barra de desplazamiento parpadeante al abrir ===== */
 .mscrim.ani .modal,.mscrim.ani .mbody,.mscrim.ani .modal *{overflow:hidden!important}
+
+/* ===== Skeleton y movimiento del Offline (criterio: sutil, <=400 ms, sin bucles salvo el skeleton) ===== */
+#vOff.sk-on{pointer-events:none}
+.skl{display:grid;gap:var(--s4,16px)}
+.skl .sb{display:block;border-radius:8px;background:linear-gradient(100deg,color-mix(in srgb,var(--ink) 8%,transparent) 30%,color-mix(in srgb,var(--ink) 3.5%,transparent) 50%,color-mix(in srgb,var(--ink) 8%,transparent) 70%);background-size:300% 100%;animation:sklsh 1.6s linear infinite}
+@keyframes sklsh{from{background-position:100% 0}to{background-position:0 0}}
+.skl .h1{height:30px;width:min(320px,70%)}.skl .h2{height:12px;width:min(520px,90%)}.skl .cr{height:11px;width:130px}
+.skl .ks{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.skl .ks .sb{height:64px;border-radius:14px}
+.skl .ls{display:grid;gap:8px}.skl .ls .sb{height:58px;border-radius:14px}
+.skl .tb .sb{height:44px;border-radius:10px}.skl .tb{display:grid;gap:6px}
+.skl .mp .sb{height:360px;border-radius:16px}
+.mv .head,.mv .oxk>div,.mv .of-k,.mv .rg-kb,.mv section.panel:not(.ox-lf),.mv .ox-opi,.mv .rg-fc{animation:mvin .32s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--mi,0)*40ms)}
+@keyframes mvin{from{opacity:0;transform:translateY(8px)}}
+.btn,.rg-bt,.ox-opi,.rg-kb{transition:transform .12s ease}
+.btn:active,.rg-bt:active,.ox-opi:active,.rg-kb:active{transform:scale(.975)}
+@media (prefers-reduced-motion:reduce){.skl .sb{animation:none}.mv *{animation:none!important}.btn,.rg-bt,.ox-opi,.rg-kb{transition:none}}
+
+/* ===== Administración: pestañas ===== */
+.oxadm{display:flex;width:fit-content;gap:4px;padding:4px;margin:var(--s3,12px) 0 4px;background:var(--surface);border-radius:999px;box-shadow:0 1px 2px rgba(0,0,0,.06);max-width:100%;overflow-x:auto}
+.oxadm button{all:unset;box-sizing:border-box;cursor:pointer;padding:8px 18px;border-radius:999px;font:600 14px var(--f-body);color:var(--muted);white-space:nowrap;transition:background .2s,color .2s}
+.oxadm button.on{background:var(--brand);color:#fff}
+.oxadm button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+
+/* ===== Sincronizaciones: pestañas ===== */
+.oxsy{padding:0!important;overflow:hidden;background:var(--surface)!important;border-radius:16px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.oxst{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:14px 16px}
+.oxseg{display:inline-flex;background:var(--bg);border-radius:999px;padding:4px;gap:2px;max-width:100%;overflow-x:auto}
+.oxseg button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;align-items:center;gap:8px;padding:8px 16px;border-radius:999px;font:600 14px var(--f-body);color:var(--muted);white-space:nowrap;transition:background .25s,color .25s,box-shadow .25s}
+.oxseg button.on{background:var(--surface);color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.oxseg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.oxcn{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 7px;border-radius:99px;background:var(--line);color:var(--ink);font:600 12px var(--f-body)}
+.oxcn.r{background:var(--brand);color:#fff}
+.oxp{animation:oxpf .28s both}@keyframes oxpf{from{opacity:0;transform:translateY(6px)}}
+.oxp .atm-sc th:first-child,.oxp .atm-sc td:first-child{padding-left:16px}
+.oxp>.note{padding:12px 16px;border-top:1px solid var(--line)}
+@media (prefers-reduced-motion:reduce){.oxp{animation:none}}
+@media (max-width:640px){.oxseg{width:100%;overflow:visible}.oxseg button{flex:1;justify-content:center;white-space:normal;text-align:center;padding:8px 8px;font-size:13px;line-height:1.2;gap:6px}.oxst{padding:12px}.oxst .atm-tools{margin-left:auto}}
+
+/* ===== Tokens de tarjeta (Preferencias › Tarjetas) ===== */
+:root{--card-bg:var(--surface);--card-bd:0 solid var(--line);--card-sh:0 1px 3px rgba(20,30,45,.08);--card-r:16px;--card-pad:16px}
+.of-pn:not(.ox-lf),.oxsy,.oxk>div,.ox-opi,.of-cd,.of-k,.rg-kb,.rg-fc{background:var(--card-bg)!important;box-shadow:var(--card-sh)!important;border-radius:var(--card-r)!important}
+.of-pn:not(.ox-lf),.oxsy,.ox-opi,.of-cd,.of-k,.rg-fc,.oxk>div{border:var(--card-bd)!important}
+.of-pn:not(.ox-lf),.oxsy{overflow:hidden}
+.rg-kb.on{background:color-mix(in srgb,var(--brand) 8%,var(--card-bg))!important}
+.of-pn>.atm-bar{padding:var(--card-pad) var(--card-pad) 0}
+.of-pn>.ox-ls,.of-pn>.ox-bd2{padding:var(--s3) var(--card-pad) var(--card-pad)}
+.oxst{padding:var(--card-pad)}
+.of-pn .atm-tb th:first-child,.of-pn .atm-tb td:first-child{padding-left:var(--card-pad)}
+.of-pn .atm-tb th:last-child,.of-pn .atm-tb td:last-child{padding-right:var(--card-pad)}
+.of-pn>.note,.oxp>.note{padding-left:var(--card-pad);padding-right:var(--card-pad)}
+:root[data-card="flat"] .of-pn:not(.ox-lf),:root[data-card="flat"] .oxsy{background:transparent!important;border-radius:0!important;border:0!important}
+:root[data-card="flat"] .oxk>div,:root[data-card="flat"] .ox-opi,:root[data-card="flat"] .of-cd,:root[data-card="flat"] .of-k,:root[data-card="flat"] .rg-kb,:root[data-card="flat"] .rg-fc{background:transparent!important;border-radius:0!important;border:0!important;border-bottom:1px solid var(--line)!important}
+:root[data-card="flat"] .rg-kb.on{background:color-mix(in srgb,var(--brand) 8%,transparent)!important}
+/* Preferencias: sección Tarjetas */
+.prefs.pfx{max-height:calc(100dvh - 84px);overflow-y:auto}
+.pxcg{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
+.pxcg button{all:unset;box-sizing:border-box;cursor:pointer;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);font:600 12.5px var(--f-body);color:var(--ink);transition:border-color .2s,background .2s,color .2s}
+.pxcg button[aria-pressed="true"]{border-color:var(--brand);color:var(--brand);background:color-mix(in srgb,var(--brand) 9%,transparent)}
+.pxcg button[disabled]{opacity:.4;cursor:not-allowed}
+.pxcg button:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+.pxcl{font:600 12px var(--f-body);color:var(--muted);margin:2px 0 6px}
 </style>
