@@ -3137,9 +3137,9 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.syt=function(d){var
 (function(){
  var KEY='datass.card',DEF={bg:'card',sh:'soft',r:'16',p:'16'};
  var SH={none:['0 solid var(--line)','none'],line:['1px solid var(--line)','none'],soft:['0 solid var(--line)','0 1px 3px rgba(20,30,45,.08)'],mid:['0 solid var(--line)','0 4px 14px rgba(20,30,45,.12)'],high:['0 solid var(--line)','0 10px 28px rgba(20,30,45,.2)'],both:['1px solid var(--line)','0 1px 3px rgba(20,30,45,.06)']};
- var PR=[['Plano','flat','none','0','16'],['Línea fina','card','line','8','16'],['Suave','card','soft','16','16'],['Elevado','card','high','16','22']];
+ var PR=[['Original','orig','soft','16','16'],['Plano','flat','none','0','16'],['Línea fina','card','line','8','16'],['Suave','card','soft','16','16'],['Elevado','card','high','16','22']];
  function get(){var o={};try{o=JSON.parse(localStorage.getItem(KEY))||{}}catch(e){}return Object.assign({},DEF,o)}
- function apply(S){var h=document.documentElement,s=h.style,fl=S.bg==='flat',d=SH[S.sh]||SH.soft;h.dataset.card=fl?'flat':'card';s.setProperty('--card-bd',d[0]);s.setProperty('--card-sh',fl?'none':d[1]);s.setProperty('--card-r',(fl?0:S.r)+'px');s.setProperty('--card-pad',S.p+'px')}
+ function apply(S){var h=document.documentElement,s=h.style,fl=S.bg==='flat',d=SH[S.sh]||SH.soft;h.dataset.card=S.bg==='orig'?'orig':fl?'flat':'card';s.setProperty('--card-bd',d[0]);s.setProperty('--card-sh',fl?'none':d[1]);s.setProperty('--card-r',(fl?0:S.r)+'px');s.setProperty('--card-pad',S.p+'px')}
  function save(S){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}apply(S)}
  apply(get());
  function grp(k,items,cur){return'<div class="pxcg" role="group">'+items.map(function(t){return'<button type="button" data-cd="'+k+'" data-v="'+t[0]+'" aria-pressed="'+(String(cur)===t[0])+'">'+t[1]+'</button>'}).join('')+'</div>'}
@@ -3149,8 +3149,8 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.syt=function(d){var
   +'<div class="pxcl">Borde y sombra</div>'+grp('sh',[['none','Ninguno'],['line','Solo línea'],['soft','Sombra suave'],['mid','Sombra media'],['high','Sombra marcada'],['both','Línea y sombra']],S.sh)
   +'<div class="pxcl">Esquinas</div>'+grp('r',[['0','Rectas'],['8','Suaves'],['16','Redondeadas'],['24','Muy redondeadas']],S.r)
   +'<div class="pxcl">Espacio interior</div>'+grp('p',[['10','Compacto'],['16','Cómodo'],['22','Amplio']],S.p)
-  +'<p class="pxnt">Se aplica a todas las pantallas del Offline y se guarda en este navegador.</p>'}
- function refresh(p,S){var fl=S.bg==='flat';p.querySelectorAll('[data-cd]').forEach(function(b){var k=b.dataset.cd,v=b.dataset.v,on=false;if(k==='pre'){var q=PR[+v];on=q[1]===S.bg&&q[2]===S.sh&&q[3]===S.r&&q[4]===S.p}else on=String(S[k])===v;b.setAttribute('aria-pressed',on);b.disabled=fl&&(k==='sh'||k==='r')})}
+  +'<p class="pxnt">Se aplica a todo el sitio y se guarda en este navegador.</p>'}
+ function refresh(p,S){var fl=S.bg==='flat';p.querySelectorAll('[data-cd]').forEach(function(b){var k=b.dataset.cd,v=b.dataset.v,on=false;if(k==='pre'){var q=PR[+v];on=q[1]===S.bg&&q[2]===S.sh&&q[3]===S.r&&q[4]===S.p}else on=String(S[k])===v;b.setAttribute('aria-pressed',on);b.disabled=(S.bg==='orig'&&k!=='pre')||(fl&&(k==='sh'||k==='r'))})}
  var _p=prefsOpen;
  prefsOpen=function(){_p.apply(this,arguments);var p=document.getElementById('prefs');if(!p||p.querySelector('[data-cd]'))return;var S=get(),tt=[].find.call(p.querySelectorAll('.pxt'),function(e){return/Datos de prueba/.test(e.textContent)});
   var w=document.createElement('div');w.innerHTML=html(S);if(tt)while(w.firstChild)p.insertBefore(w.firstChild,tt);else while(w.firstChild)p.appendChild(w.firstChild);refresh(p,S);
@@ -6795,4 +6795,12 @@ body:has(.moddd.msh) .oxbn{visibility:hidden}
 .oxdat .hm-it .oxdv{margin-left:auto;color:var(--brand);font-size:12px;font-weight:600}
 .oxdat .hm-it .tx2{display:flex;flex-direction:column;min-width:0}
 @media (max-width:520px){.oxdc{grid-template-columns:1fr}}
+
+/* ===== Tarjetas: la elección de Preferencias rige en todo el sitio (General y demás módulos) ===== */
+:root:not([data-card="orig"]) .hm-c,:root:not([data-card="orig"]) .hm-al,:root:not([data-card="orig"]) .kpi,:root:not([data-card="orig"]) .filters,:root:not([data-card="orig"]) .list,:root:not([data-card="orig"]) .rp-c{background:var(--card-bg)!important;box-shadow:var(--card-sh)!important;border-radius:var(--card-r)!important;border:var(--card-bd)!important}
+:root:not([data-card="orig"]) .hm-k{box-shadow:var(--card-sh)!important;border-radius:var(--card-r)!important;border:var(--card-bd)!important}
+:root:not([data-card="orig"]) .hm-c{padding:var(--card-pad)!important}
+:root:not([data-card="orig"]) .list,:root:not([data-card="orig"]) .hm-c{overflow:hidden}
+:root[data-card="flat"] .hm-c,:root[data-card="flat"] .hm-al,:root[data-card="flat"] .kpi,:root[data-card="flat"] .filters,:root[data-card="flat"] .list,:root[data-card="flat"] .rp-c,:root[data-card="flat"] .hm-k{background:transparent!important;border-radius:0!important;border:0!important;border-bottom:1px solid var(--line)!important}
+:root[data-card="flat"] .hm-c,:root[data-card="flat"] .hm-k{padding-left:0!important;padding-right:0!important}
 </style>
