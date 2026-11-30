@@ -3060,7 +3060,7 @@ setTimeout(function(){
  prefsOpen=function(){
   var b=$('#uchip'),r=b.getBoundingClientRect(),p=document.createElement('div');p.id='prefs';p.className='prefs pfx';p.setAttribute('role','dialog');p.setAttribute('aria-label','Preferencias');
   var th=themeGet(),cw=document.documentElement.dataset.width||'centered';
-  p.innerHTML='<div class="pxh"><b>Preferencias</b><button type="button" class="pxx" data-pxx aria-label="Cerrar">'+X+'</button></div><div class="pxt">Perfil de demostración</div><div class="pxl">'+Object.keys(OFFPR).map(function(k){var P=OFFPR[k];return'<button type="button" class="pxo" data-pf="'+k+'" aria-pressed="'+(k===OFFP)+'"><span class="pxa">'+ini(P.nom)+'</span><span class="pxn">'+P.cargo+'<small>'+pmeta(P)+'</small></span><span class="pxg">Activo</span></button>'}).join('')+'</div><p class="pxnt">Cambia lo que ves en el módulo Offline.</p><div class="pxt">Tema</div>'+seg('th',TH,true,th)+'<p class="pxnt pxnt2"></p><div class="pxt">Ancho del contenido</div>'+seg('cw',WD,false,cw)+'<p class="pxnt">En móvil y tablet el contenido ya ocupa todo el ancho.</p>';
+  p.innerHTML='<div class="pxh"><b>Preferencias</b><button type="button" class="pxx" data-pxx aria-label="Cerrar">'+X+'</button></div><div class="pxt">Perfil de demostración</div><div class="pxl">'+Object.keys(OFFPR).map(function(k){var P=OFFPR[k];return'<button type="button" class="pxo" data-pf="'+k+'" aria-pressed="'+(k===OFFP)+'"><span class="pxa">'+ini(P.nom)+'</span><span class="pxn">'+P.cargo+'<small>'+pmeta(P)+'</small></span><span class="pxg">Activo</span></button>'}).join('')+'</div><p class="pxnt">Cambia lo que ves en el módulo Offline.</p><div class="pxt">Tema</div>'+seg('th',TH,true,th)+'<p class="pxnt pxnt2"></p><div class="pxt">Ancho del contenido</div>'+seg('cw',WD,false,cw)+'<p class="pxnt">En móvil y tablet el contenido ya ocupa todo el ancho.</p><div class="pxt">Datos de prueba</div><button type="button" class="pxr" data-rst="1">Restablecer registros y mapa</button><p class="pxnt">Vuelve los registros a su estado inicial. No cambia el tema ni el perfil.</p>';
   note(p,th);
   document.body.appendChild(p);
   p.style.top=(r.bottom+6)+'px';p.style.right=Math.max(8,innerWidth-r.right)+'px';
@@ -3069,7 +3069,8 @@ setTimeout(function(){
    if(t.closest('[data-pxx]')){prefsClose();return}
    if(x=t.closest('[data-pf]')){offSetPf(x.dataset.pf);chipSync();[].forEach.call(p.querySelectorAll('[data-pf]'),function(o){o.setAttribute('aria-pressed',o===x)});return}
    if(x=t.closest('[data-th]')){themeSet(x.dataset.th);moveSeg(p,'th',x.dataset.th);note(p,x.dataset.th);return}
-   if(x=t.closest('[data-cw]')){setWidth(x.dataset.cw);moveSeg(p,'cw',x.dataset.cw)}});
+   if(x=t.closest('[data-cw]')){setWidth(x.dataset.cw);moveSeg(p,'cw',x.dataset.cw);return}
+   if(x=t.closest('[data-rst]')){if(!x.dataset.ok){x.dataset.ok='1';x.textContent='¿Seguro? Toca otra vez';setTimeout(function(){if(x.isConnected){delete x.dataset.ok;x.textContent='Restablecer registros y mapa'}},3500);return}try{localStorage.removeItem('datass.off')}catch(e){}x.textContent='Restableciendo…';setTimeout(function(){location.reload()},250)}});
   var f=p.querySelector('.pxo[aria-pressed="true"]');if(f)f.focus({preventScroll:true});
  };
 })();
@@ -6294,7 +6295,7 @@ body:has(.mscrim.on) .oxbn{visibility:visible!important;opacity:0;pointer-events
 .pfx .pxo[aria-pressed="true"]{background:var(--surface2)}
 .pfx .pxo[aria-pressed="true"] .pxa{background:var(--brand);color:#fff;box-shadow:0 0 0 2px var(--surface),0 0 0 4px var(--brand)}
 .pfx .pxo[aria-pressed="true"] .pxg{opacity:1;transform:none}
-.pfx .pxnt{font-size:12px;color:var(--muted);margin:6px 2px 0}
+.pfx .pxnt{font-size:12px;color:var(--muted);margin:6px 2px 0}.pxr{font-family:inherit;display:block;width:100%;min-height:44px;border-radius:12px;border:1.5px solid var(--brand,#c8102e);background:none;color:var(--brand,#c8102e);font:700 13.5px/1.2 var(--f-body,'Open Sans'),system-ui,sans-serif;cursor:pointer}
 .pfx .pxs{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;background:var(--surface2);border-radius:999px;padding:4px;position:relative}
 .pfx .pxs i{position:absolute;top:4px;bottom:4px;left:4px;border-radius:999px;background:var(--surface);box-shadow:0 1px 4px rgba(0,0,0,.16);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
 .pfx .pxs button{position:relative;z-index:1;background:none;border:0;border-radius:999px;min-height:40px;font:600 12.5px var(--f-body,"Open Sans"),system-ui,sans-serif;color:var(--muted);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:5px;transition:color .25s;padding:0 4px;white-space:nowrap}
