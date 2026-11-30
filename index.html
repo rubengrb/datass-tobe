@@ -2167,9 +2167,9 @@ button.hm-it{cursor:pointer;border-radius:8px}button.hm-it:hover{background:var(
 (function(){
 const $=s=>document.querySelector(s);
 /* ENTIDAD_NOMBRE: nombre de la entidad que se muestra fijo en la barra superior cuando la pantalla mide más de 760 px; en móvil se muestra el nombre del módulo. Reemplaza el texto por el nombre oficial. */
-const ENTIDAD_NOMBRE='Entidad del Estado';
+const ENTIDAD_NOMBRE='Ministerio de Vivienda, Construcción y Saneamiento';
 const nf=new Intl.NumberFormat('es-PE');
-$('#entname').textContent=ENTIDAD_NOMBRE;$('#entname').title=ENTIDAD_NOMBRE;
+$('#entname').innerHTML='<a href="https://www.gob.pe/vivienda" target="_blank" rel="noopener noreferrer" class="entlnk"></a>';$('#entname a').textContent=ENTIDAD_NOMBRE;$('#entname').title=ENTIDAD_NOMBRE;
 const NOW=new Date('2026-10-22T18:00:00');
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const P={
@@ -2298,7 +2298,7 @@ const link=(n,i)=>`<a href="#" data-n="${n}" data-tip="${n}" ${FIXD[n]?`title="$
 function renderNav(){
   const m=MODS2[curMod];if(curMod===0&&SUBIT.includes(curItem)&&curItem!==SGN){SGO=curItem;ls.set('datass.sgo',SGO)}SGN=curItem;
   $('#side').innerHTML='<div class="navhead"><b>Menú</b><button type="button" id="navx" class="xbtn" aria-label="Cerrar menú">'+ic('x')+'</button></div>'+`<button class="modsel2" id="modsel" type="button" aria-haspopup="menu" aria-expanded="false" title="Cambiar de módulo: ${m.k}">${ic(m.ic)}<span class="tx"><small>Módulo</small><b>${m.k}</b></span>${ic('sel','chv')}</button>`+
-   gGrp('gen','General',5,link('Inicio','home')+link('Dashboard','dash')+link('Resumen','doc')+(curMod===3&&curItem==='Reportes'?link('Reportes','rep').replace(' aria-current="page"',''):link('Reportes','rep'))+link('Alertas','bell'))+
+   gGrp('gen','General',5+(curMod===3?oxGenN()-1:0),link('Inicio','home')+link('Dashboard','dash')+link('Resumen','doc')+(curMod===3?oxGenLk():'')+link('Reportes','rep')+(curMod===3?'':link('Alertas','bell')))+
    (curMod===3?oxNav():gGrp('cur',m.k,m.it.length,m.it.map(x=>curMod===0&&SUBIT.includes(x[0])?`<div class="sgrp" data-sg="${x[0]}" data-open="${SGR===null?SGO===x[0]:SGR===x[0]}"><div class="srow">${link(x[0],x[1])}<button type="button" class="sgc" data-sgt="${x[0]}" aria-label="Plegar o desplegar ${x[0]}" aria-expanded="${SGO===x[0]}">${ic('chev','gchv')}</button></div><div class="sgb"><div>${x[0]==='Encuestas'?'<div class="tsub" id="tabgrp"></div>':`<div class="tsub">${SUBA.map(u=>`<a href="#" data-n2="${x[0]}|${u[0]}" data-tip="${x[0]} · ${u[0]}"${curItem===x[0]&&curSub===u[0]?' aria-current="page"':''}>${ic(u[1])}<span class="tx">${u[0]}</span>${x[0]==='Gestión ATM'?`<b class="num tcnt">${atmSideN(u[0])}</b>`:x[0]==='Intervenciones'?`<b class="num tcnt">${intSideN(u[0])}</b>`:''}</a>`).join('')}</div>`}</div></div></div>`:link(x[0],x[1])).join('')))+
    (curMod===0?'<div class="grp cgrp" id="rmgrp" data-g="mod"></div>':'')+
    (curMod===3?'':'<div class="grp push">'+link('Administración','usr')+'</div>');
@@ -3119,7 +3119,7 @@ setTimeout(function(){
   var b=/^(Sincronizaciones|Dispositivos|Auditoría|Observaciones)$/.test(it)?blocks(7,'tb'):it==='Visor de SAP'?blocks(1,'mp'):blocks(3,'ks')+blocks(5,'ls');
   return '<div class="skl" role="status" aria-label="Cargando">'+h+b+'</div>'}
  function count(el){var to=parseInt(el.textContent,10),t0=performance.now();if(isNaN(to)||to<2||String(to)!==el.textContent.trim())return;(function f(t){var p=Math.min(1,(t-t0)/700);el.textContent=Math.round(to*(1-Math.pow(1-p,3)));if(p<1)requestAnimationFrame(f);else el.textContent=to})(t0)}
- function enter(v){var n=0;v.querySelectorAll('.head,.oxk>div,.of-k,.rg-kb,section.panel:not(.ox-lf),.ox-opi,.rg-fc').forEach(function(e){e.style.setProperty('--mi',Math.min(n++,7))});
+ function enter(v){var n=0;v.querySelectorAll('.oxk>div,.of-k,.rg-kb,section.panel:not(.ox-lf),.ox-opi,.rg-fc,.rp-kp,.rp-g>.rp-c').forEach(function(e){e.style.setProperty('--mi',Math.min(n++,7))});
   v.classList.add('mv');v.querySelectorAll('.oxk b,.of-k b,.rg-kb b').forEach(count);setTimeout(function(){v.classList.remove('mv')},900)}
  offRender=function(){var v=document.getElementById('vOff'),ac=document.querySelector('#side a[aria-current="page"] .tx'),it=ac?ac.textContent.trim():'',key=it,nav=key!==last;last=key;
   if(!v||RM.matches){return R.apply(this,arguments)}
@@ -3223,7 +3223,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.syt=function(d){var
 
 /* ===== Menú del Offline por grupos: Trabajo del día · Información oficial · Administración ===== */
 ;(function(){
- P.pv='<path d="M7 3h6l5 5v11a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zM13 3v5h5M9 11h3M9 16l2 2 4-4"/>';
+ P.pv='<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>';
  P.okc='<circle cx="12" cy="12" r="9"/><path d="M8 12.5l3 3 5-6"/>';
  oxPvT=function(){var p=OFFPR[OFFP];return p&&p.val?'Por validar':'Registros recibidos'};
  function has(n){return OFFPR[OFFP].it.some(function(x){return x[0]===n})}
@@ -3233,18 +3233,42 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.syt=function(d){var
   if(has('Carga operativa'))tr.push(lk('Carga operativa','ppl','Carga operativa',0,curItem==='Carga operativa'));
   if(has('Sincronizaciones'))tr.push(lk('Sincronizaciones','refresh','Sincronizaciones',0,curItem==='Sincronizaciones'));
   if(has('Dispositivos'))tr.push(lk('Dispositivos','phone','Dispositivos',0,curItem==='Dispositivos'));
-  if(tr.length)h+=gGrp('trab','Trabajo del día',tr.length,tr.join(''));
-  var inf=[];if(has('Datos validados'))inf.push(lk('Datos validados','okc','Registros',0,curItem==='Datos validados'));
-  if(has('Tablero'))inf.push(lk('Tablero','act','Tablero',0,curItem==='Tablero'));
-  if(has('Reportes'))inf.push(lk('Reportes','rep','Reportes',0,curItem==='Reportes'));
-  if(inf.length)h+=gGrp('info','Información oficial',inf.length,inf.join(''));
+  if(has('Tablero'))tr.push(lk('Tablero','act','Tablero',0,curItem==='Tablero'));
+  if(tr.length)h+=gGrp('trab','Offline',tr.length,tr.join(''));
   var tabs=['Usuarios y perfiles','Auditoría'].filter(has),at=tabs.indexOf(O.ox.adm)>-1?O.ox.adm:tabs[0],ad=[];
-  if(tabs.indexOf('Usuarios y perfiles')>-1)ad.push(lk('Administración','usr','Personas y accesos','Usuarios y perfiles',curItem==='Administración'&&at==='Usuarios y perfiles'));
   if(tabs.indexOf('Auditoría')>-1)ad.push(lk('Administración','hist','Historial de cambios','Auditoría',curItem==='Administración'&&at==='Auditoría'));
+  if(tabs.indexOf('Usuarios y perfiles')>-1)ad.push(lk('Administración','usr','Personas y accesos','Usuarios y perfiles',curItem==='Administración'&&at==='Usuarios y perfiles'));
   if(ad.length)h+=gGrp('adm','Administración',ad.length,ad.join(''));
   return h};
+ oxGenN=function(){return has('Datos validados')?1:0};
+ oxGenLk=function(){return has('Datos validados')?lk('Datos validados','okc','Registros',0,curItem==='Datos validados'):''};
  document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[data-adm]');if(a)offInit().ox.adm=a.dataset.adm},true);
  try{if(localStorage.getItem('datass.navcol')===null){COL.add('gen');localStorage.setItem('datass.navcol','gen')}}catch(e){}
+})();
+
+/* ===== Dashboard (módulo Offline): tarjeta «Necesitan atención» con datos validados; reemplaza al enlace Alertas ===== */
+(function(){
+ var _rh=renderHome;
+ function dat(){var L=[],c={cl:0,sm:0,lm:0};
+  oxSys().forEach(function(s){var p=oxPts(s),it=null;
+   if(p&&oxOut(p)){c.cl++;var w=oxWorst(p);it=[0,Math.max(.5-w,w-1.5),s,'Cloro '+(w>1.5?'alto ':'bajo ')+oxN(w)+' mg/L']}
+   if(!p){c.sm++;if(!it)it=[1,0,s,'Sin monitoreo validado']}
+   if(s.lim!=null&&s.lim>90){c.lm++;if(!it)it=[2,s.lim,s,'Limpieza vencida: '+s.lim+' días']}
+   if(it)L.push(it)});
+  L.sort(function(a,b){return a[0]-b[0]||b[1]-a[1]});return{L:L,c:c}}
+ function card(){var D=dat(),n=D.L.length,c=D.c;
+  var body=n?'<div class="oxdc"><button type="button" data-oxdash="all"><b class="r">'+c.cl+'</b><span>Cloro fuera de rango</span></button><button type="button" data-oxdash="all"><b class="a">'+c.sm+'</b><span>Sin monitoreo</span></button><button type="button" data-oxdash="all"><b class="a">'+c.lm+'</b><span>Limpieza vencida</span></button></div><div class="hm-lst">'+D.L.slice(0,3).map(function(x){return'<button type="button" class="hm-it" data-oxdash="'+x[2].id+'"><span class="tx2"><b>'+offE(x[2].nom)+'</b><span>'+offE(x[3])+' · '+offE(oxDn(x[2].dep))+'</span></span><span class="oxdv">Ver</span></button>'}).join('')+'</div>'
+   :'<div class="hm-emp">Todo en orden: ningún sistema de tu ámbito necesita atención.</div>';
+  return'<h2>'+ic('warn')+'Necesitan atención'+(n?'<span class="oxdn">'+n+'</span>':'')+'<span class="sp"><a data-oxdash="reg">Ver en Registros</a></span></h2><p class="oxds">Según los registros validados de tu ámbito.</p>'+body}
+ function put(){var v=document.getElementById('vHome'),g=v&&v.querySelector('.hm-g');if(!g||g.querySelector('.oxdat'))return;
+  var cs=[].slice.call(g.querySelectorAll(':scope>.hm-c')),by=function(t){return cs.filter(function(x){var h=x.querySelector('h2');return h&&h.textContent.trim().indexOf(t)===0})[0]};
+  var act=by('Actividad mensual'),ava=by('Avance por módulo'),dep=by('Departamentos'),alr=by('Alertas abiertas'),kp=g.querySelectorAll(':scope>.c3'),last=kp[kp.length-1];if(!last)return;
+  var d=document.createElement('div');d.className='hm-c c6 oxdat';d.style.setProperty('--i',4);d.innerHTML=card();last.after(d);
+  if(act)d.after(act);if(ava)ava.className=ava.className.replace('c6','c12');if(dep)dep.className=dep.className.replace('c4','c8');if(alr)alr.remove()}
+ renderHome=function(){var r=_rh.apply(this,arguments);try{if(curMod===3&&curItem==='Dashboard')put()}catch(e){console.error(e)}return r};
+ var vh=document.getElementById('vHome');
+ if(vh)vh.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-oxdash]');if(!b)return;e.preventDefault();var k=b.dataset.oxdash;
+  if(k==='reg')setNav(3,'Datos validados');else if(k==='all')setNav(3,'Visor de SAP');else{offInit().ox.sap=+k;setNav(3,'Visor de SAP')}});
 })();
 function oxTablero(v,O,R){if(oxTv()!=='D')oxImOff();var D=oxTabData(O),tv=oxTv(),X=O.ox,body='',tb=X.tb||'res';
  if(tv==='A')body=oxAtt(D)+'<div class="ox-g2">'+oxEstado(D)+oxAvance(D)+'</div>'+oxCloroCard(D)+oxRepCard(O);
@@ -6644,8 +6668,10 @@ body:has(.moddd.msh) .oxbn{visibility:hidden}
 .skl .ls{display:grid;gap:8px}.skl .ls .sb{height:58px;border-radius:14px}
 .skl .tb .sb{height:44px;border-radius:10px}.skl .tb{display:grid;gap:6px}
 .skl .mp .sb{height:360px;border-radius:16px}
-.mv .head,.mv .oxk>div,.mv .of-k,.mv .rg-kb,.mv section.panel:not(.ox-lf),.mv .ox-opi,.mv .rg-fc{animation:mvin .32s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--mi,0)*40ms)}
-@keyframes mvin{from{opacity:0;transform:translateY(8px)}}
+.mv .rp-kp,.mv .rp-g>.rp-c,.mv .oxk>div,.mv .of-k,.mv .rg-kb,.mv section.panel:not(.ox-lf),.mv .ox-opi,.mv .rg-fc{animation:mvin .32s cubic-bezier(.22,.61,.36,1) both;animation-delay:calc(var(--mi,0)*40ms)}
+@keyframes mvin{from{opacity:.35;transform:translateY(6px)}}
+/* Sin parpadeo: el título no se anima y la vista Offline no entra con fundido propio (ya tiene esqueleto) */
+#vOff.pgin,#vOff.pgin .head,#vOff.pgin .kpi,#vOff.mv .head{animation:none!important;opacity:1}
 .btn,.rg-bt,.ox-opi,.rg-kb{transition:transform .12s ease}
 .btn:active,.rg-bt:active,.ox-opi:active,.rg-kb:active{transform:scale(.975)}
 @media (prefers-reduced-motion:reduce){.skl .sb{animation:none}.mv *{animation:none!important}.btn,.rg-bt,.ox-opi,.rg-kb{transition:none}}
@@ -6751,4 +6777,22 @@ body:has(.moddd.msh) .oxbn{visibility:hidden}
 
 .rp-top{margin-bottom:14px}.rp-top .rp-per{margin-bottom:14px}.rp-top .rp-kp{margin:0}
 #side .tcnt.oxbd{background:var(--ox-r,#c8102e);color:#fff;border-radius:99px;min-width:22px;height:20px;display:inline-grid;place-items:center;padding:0 7px;font-size:11px;font-weight:700}
+
+.entname .entlnk{color:inherit;text-decoration:none}.entname .entlnk:hover,.entname .entlnk:focus-visible{text-decoration:underline;text-underline-offset:3px}
+
+/* barra colapsada: contador como insignia sobre el ícono */
+.shell.mini #side a{position:relative}
+.shell.mini #side .tcnt.oxbd{position:absolute;top:3px;right:3px;margin:0;min-width:17px;height:17px;padding:0 4px;font-size:10px;line-height:1;box-shadow:0 0 0 2px var(--surface,#fff)}
+
+/* Dashboard · tarjeta «Necesitan atención» */
+.oxdat h2 .oxdn{background:var(--ox-r,#c8102e);color:#fff;border-radius:99px;min-width:22px;height:20px;display:inline-grid;place-items:center;padding:0 7px;font-size:11px;font-weight:700}
+.oxdat .oxds{margin:-4px 0 12px;color:var(--muted);font-size:12.5px}
+.oxdc{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:0 0 8px}
+.oxdc button{background:var(--surface2);border:0;border-radius:12px;padding:10px 12px;text-align:left;font:inherit;color:inherit;cursor:pointer;display:block}
+.oxdc button:hover{background:var(--line)}
+.oxdc b{display:block;font:600 24px/1.1 var(--f-head,inherit)}.oxdc b.r{color:var(--ox-r,#c8102e)}.oxdc b.a{color:#a8620a}
+.oxdc span{font-size:12.5px;color:var(--muted)}
+.oxdat .hm-it .oxdv{margin-left:auto;color:var(--brand);font-size:12px;font-weight:600}
+.oxdat .hm-it .tx2{display:flex;flex-direction:column;min-width:0}
+@media (max-width:520px){.oxdc{grid-template-columns:1fr}}
 </style>
