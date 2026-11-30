@@ -3184,7 +3184,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.syt=function(d){var
   var op=cnt(rows,'op').slice(0,6),c3='<div class="rp-c"><h3>Registros validados por operador</h3>'+(op.length?bars(op,op[0][1],''):'<p class="rp-nada">Sin registros validados en este periodo.</p>')+'</div>';
   var chips='<div class="rp-chips" role="group" aria-label="Tipo de registro">'+TIPOS.map(function(t){return'<button type="button" data-oxa="rpm" data-k="'+t[0]+'" aria-pressed="'+(t[0]===m)+'">'+t[1]+'</button>'}).join('')+'</div>',
    per='<label class="rp-per">Periodo <select id="rpPer" aria-label="Periodo">'+PER.map(function(p){return'<option value="'+p[0]+'"'+(p[0]===S.d?' selected':'')+'>'+p[1]+'</option>'}).join('')+'</select></label>';
-  v.innerHTML=offHead('Reportes','Reportes','Indicadores y gráficos con solo registros validados. Lo que sigue sin validar aún no cuenta.')+chips+per+kp+'<div class="rp-g">'+c1+c2+c3+c4+'</div>'+oxRepCard(O)};
+  v.innerHTML=offHead('Reportes','Reportes','Indicadores y gráficos con solo registros validados. Lo que sigue sin validar aún no cuenta.')+'<section class="panel of-pn dv-pn rp-top">'+chips+per+kp+'</section><div class="rp-g">'+c1+c2+c3+c4+'</div>'+oxRepCard(O)};
  setTimeout(function(){if(typeof OXA==='undefined')return;OXA.rpm=function(d){st(offInit()).m=+d.k;offRender()}},0);
  document.addEventListener('change',function(e){var t=e.target;if(t&&t.id==='rpPer'){st(offInit()).d=+t.value;offRender()}});
 })();
@@ -3207,7 +3207,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.syt=function(d){var
   var fl='<div class="dv-fl">'+sel('m','Actividad',['<option value="all">todas</option>'].concat(OFFMODS.map(function(n,i){return'<option value="'+i+'"'+(String(S.m)===String(i)?' selected':'')+'>'+n+'</option>'})).join(''))+sel('s','Sistema',opt(sy,S.s,'todos'))+sel('o','Operador',opt(op,S.o,'todos'))+(deps.length>1?sel('dep','Departamento',opt(deps,S.dep,'todos')):'')+sel('d','Fechas',PER.map(function(p){return'<option value="'+p[0]+'"'+(p[0]===S.d?' selected':'')+'>'+p[1]+'</option>'}).join(''))+sel('c','Cloro','<option value="all"'+(S.c==='all'?' selected':'')+'>todos</option><option value="ok"'+(S.c==='ok'?' selected':'')+'>en rango</option><option value="no"'+(S.c==='no'?' selected':'')+'>fuera de rango</option>')+'</div>';
   var rows=f.map(function(r){var p=vals(r),vi=vinfo(r),c=p?'<td class="dvc '+(oxOut(p)?'no':'ok')+'">'+oxN(oxWorst(p))+' mg/L</td>':'<td>—</td>';return'<tr data-ov="'+r.id+'" role="button" tabindex="0"><td><b>'+r.id+'</b></td><td>'+offE(OFFMODS[r.mod])+'</td><td>'+offE(short(r.sis))+'</td><td>'+offE(r.op)+'</td>'+c+'<td>'+offE(vi.q)+' · '+ago(vi.h)+'</td></tr>'}).join('');
   var tb=f.length?'<div class="atm-sc"><table class="atm-tb of-tb ox-tb dv-tb"><thead><tr><th>Registro</th><th>Actividad</th><th>Sistema</th><th>Operador</th><th>Cloro</th><th>Validado por</th></tr></thead><tbody>'+rows+'</tbody></table></div><p class="note">Toca un registro para abrir su detalle.</p>':'<div class="empty"><b>Sin datos validados</b><span>Prueba con otros filtros o con un periodo más largo.</span></div>';
-  v.innerHTML=offHead('Datos validados','Datos validados','Información oficial: solo registros ya validados, para consultar y descargar.')+'<section class="panel of-pn"><div class="dv-top"><div class="dv-seg" role="group" aria-label="Vista"><button type="button" aria-pressed="true">Lista</button><button type="button" data-oxa="dvmap" aria-pressed="false">Mapa</button></div><span class="sp"></span><button type="button" class="btn" data-oxa="dvgraf">Ver gráficos</button><button type="button" class="btn" data-oxa="dvexp">'+ic('exp')+'Exportar a Excel</button></div>'
+  v.innerHTML=offHead('Datos validados','Datos validados','Información oficial: solo registros ya validados, para consultar y descargar.')+'<section class="panel of-pn dv-pn"><div class="dv-top"><div class="dv-seg" role="group" aria-label="Vista"><button type="button" aria-pressed="true">Lista</button><button type="button" data-oxa="dvmap" aria-pressed="false">Mapa</button></div><span class="sp"></span><button type="button" class="btn" data-oxa="dvgraf">Ver gráficos</button><button type="button" class="btn" data-oxa="dvexp">'+ic('exp')+'Exportar a Excel</button></div>'
    +'<div class="dv-ban"><span>Aquí solo hay registros ya validados. '+(D.pend?'Otros '+D.pend+' siguen sin validar y aún no cuentan.':'No hay registros pendientes de validar.')+'</span><button type="button" data-oxa="dvpend">Ir a Registros recibidos</button></div>'+fl
    +'<div class="rp-kp dv-kp"><div class="rp-k"><span>Validados</span><b class="num">'+f.length+'</b></div><div class="rp-k"><span>Cloro en rango</span><b class="num">'+(cl.length?Math.round(inr/cl.length*100)+' %':'—')+'</b></div><div class="rp-k"><span>Fuera de rango</span><b class="num'+(out?' r':'')+'">'+(cl.length?out:'—')+'</b></div></div>'+tb+'</section>'};
  setTimeout(function(){if(typeof OXA==='undefined')return;
@@ -6711,11 +6711,16 @@ body:has(.moddd.msh) .oxbn{visibility:hidden}
 .dv-ban button{border:0;background:none;font:inherit;font-weight:600;color:inherit;text-decoration:underline;padding:0}
 :root[data-theme="dark"] .dv-ban{background:#3a2e14;color:#f0d79a;border-color:#5a4720}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .dv-ban{background:#3a2e14;color:#f0d79a;border-color:#5a4720}}
-.dv-fl{display:flex;flex-wrap:wrap;gap:10px 20px;margin:0 0 12px}
-.dv-fl .dvf{display:inline-flex;align-items:center;gap:8px;font-size:13px;color:var(--muted)}
+.dv-fl{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px 14px;margin:0 0 16px}
+.dv-fl .dvf{display:flex;flex-direction:column;gap:5px;font-size:12.5px;color:var(--muted);min-width:0}.dv-fl .dvf .nsx{display:block!important;max-width:none!important;width:100%}.dv-fl .dvf .nsx>*{max-width:100%}
 .dv-kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 12px}
 .dv-kp .rp-k b.r{color:var(--ox-r)}
 .dv-tb td.dvc{font-weight:700}.dv-tb td.dvc.ok{color:var(--good)}.dv-tb td.dvc.no{color:var(--ox-r)}
 .dv-tb tbody tr{cursor:pointer}.dv-tb tbody tr:hover{background:var(--surface2)}
 @media (max-width:640px){.dv-kp{grid-template-columns:minmax(0,1fr)}.dv-top .sp{display:none}.dv-fl select{max-width:150px}}
+
+.dv-pn{padding:20px!important}.dv-pn .dv-tb{margin:0}.dv-pn .atm-sc{margin:0 -20px;padding:0}.dv-pn .dv-tb thead th{background:var(--surface2);font-size:12px;font-weight:600;color:var(--muted);padding:10px 20px;white-space:nowrap}.dv-pn .dv-tb td{padding:13px 20px}.dv-pn .note{margin:12px 0 0;padding:0}.dv-kp .rp-k{border-radius:12px}
+@media (max-width:640px){.dv-pn{padding:14px!important}.dv-pn .atm-sc{margin:0 -14px}.dv-pn .dv-tb thead th,.dv-pn .dv-tb td{padding-left:14px;padding-right:14px}.dv-fl{grid-template-columns:1fr 1fr}}
+
+.rp-top{margin-bottom:14px}.rp-top .rp-per{margin-bottom:14px}.rp-top .rp-kp{margin:0}
 </style>
