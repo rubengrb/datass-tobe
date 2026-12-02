@@ -7504,4 +7504,18 @@ body:has(.mscrim.on) .oxbn,body:has(#gpanel.on) .oxbn,body:has(.rg-fsh.open) .ox
 :root[data-theme=dark] .oxsc .oxtab.on{background:#3a1f26}
 .oxsy>.oxst+.oxp,.oxsy>.oxst+.pa-w{margin-top:14px}
 @media (max-width:640px){.oxsc{margin-bottom:2px}.oxsc .oxtab{padding:13px 14px}.oxsc .oxtab b{font-size:28px}}
+
+/* P10: textos de color fijo legibles en modo oscuro */
+:root[data-theme="dark"] .hm-chip{color:color-mix(in srgb,var(--c) 45%,#fff)}
+:root[data-theme="dark"] .of-st.pen{color:#8DB8F2;background:color-mix(in srgb,#2563A8 22%,transparent)}
+:root[data-theme="dark"] .fam.ind{color:#86C0EC}
+:root[data-theme="dark"] .edplay[aria-pressed="true"]{color:#8fb6f5}
+:root[data-theme="dark"] .gc .gci.pp{color:#6FD39F}
+:root[data-theme="dark"] .rg-kb.rg-g0.on{color:#FF7A8C}
+:root[data-theme="dark"] .rg-kb.rg-g1.on{color:#F0B65A}
+:root[data-theme="dark"] .rg-kb.rg-g3.on{color:#8DB0FF}
+:root[data-theme="dark"] .in-rg .in-rmv:hover{color:#FF7A8C}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hm-chip{color:color-mix(in srgb,var(--c) 45%,#fff)}:root:not([data-theme="light"]) .of-st.pen{color:#8DB8F2;background:color-mix(in srgb,#2563A8 22%,transparent)}:root:not([data-theme="light"]) .fam.ind{color:#86C0EC}:root:not([data-theme="light"]) .edplay[aria-pressed="true"]{color:#8fb6f5}:root:not([data-theme="light"]) .gc .gci.pp{color:#6FD39F}:root:not([data-theme="light"]) .rg-kb.rg-g0.on{color:#FF7A8C}:root:not([data-theme="light"]) .rg-kb.rg-g1.on{color:#F0B65A}:root:not([data-theme="light"]) .rg-kb.rg-g3.on{color:#8DB0FF}:root:not([data-theme="light"]) .in-rg .in-rmv:hover{color:#FF7A8C}}
+:root[data-theme="dark"] .rp-k:nth-child(2) b{--kc:#6aa5ee}:root[data-theme="dark"] .rp-k:nth-child(4) b{--kc:#46c486}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .rp-k:nth-child(2) b{--kc:#6aa5ee}:root:not([data-theme="light"]) .rp-k:nth-child(4) b{--kc:#46c486}}
 </style>
