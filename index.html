@@ -1,4 +1,4 @@
-<meta charset="utf-8"><script>try{var t=localStorage.getItem("datass.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>DATASS TO-BE</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2f52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DATASS"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("datass.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DATASS TO-BE</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2f52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DATASS"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
@@ -2992,7 +2992,7 @@ document.addEventListener('touchend',function(e){if(!Z.el||!e.target.closest||!e
   if(wk){var m=wk.a.textContent.trim().match(/(\d+)\s*$/),n=m?m[1]:'',k=wk.t+'|'+n;
    if(k!==wkKey){wkKey=k;b1.innerHTML=IC[wk.ic]+'<span>'+(wk.t==='Calidad del agua'?'Calidad':wk.t==='Bandeja de validación'?'Bandeja':wk.t)+'</span>'+(n&&n!=='0'?'<em>'+n+'</em>':'')}}
   b1.hidden=!wk;
-  [].forEach.call(nav.children,function(b){var i=+b.dataset.i;b.classList.toggle('on',(i==0&&t.indexOf('Inicio')==0)||(i==1&&!!wk&&!!cur&&t.indexOf(wk.t)==0));if(i==0)b.hidden=!link('Inicio')});}
+  [].forEach.call(nav.children,function(b){var i=+b.dataset.i;var sp=b.querySelector('span');if(sp)b.setAttribute('aria-label',sp.textContent);b.classList.toggle('on',(i==0&&t.indexOf('Inicio')==0)||(i==1&&!!wk&&!!cur&&t.indexOf(wk.t)==0));if(i==0)b.hidden=!link('Inicio')});}
  nav.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;var i=+b.dataset.i;
   if(i==0){var a=link('Inicio');a&&a.click()}
   else if(i==1){wk&&wk.a.click()}
@@ -4449,6 +4449,9 @@ window.__sheetFx={
  function ini(n){return n.split(' ').map(function(w){return w[0]}).slice(0,2).join('').toUpperCase()}
  function pmeta(p){return p.nom+' · '+(p.val?'valida registros':p.perms.indexOf('Registrar')>-1?'consulta y registra':'solo consulta')}
  function themeSet(v){lss('datass.theme',v);var h=document.documentElement;if(v==='dark'||v==='light')h.setAttribute('data-theme',v);else h.removeAttribute('data-theme')}
+ function navCur(){return lsg('datass.nav','a')==='c'?'c':'a'}
+ function navApply(v){var h=document.documentElement;if(v==='c')h.setAttribute('data-nav','c');else h.removeAttribute('data-nav')}
+ navApply(navCur());
  function dgCur(){var v=lsg('datass.dgico','dgD');return DG.some(function(o){return o[0]===v})?v:'dgD'}
  function dgSet(v){lss('datass.dgico',v);try{MODS2[0].ic=v}catch(e){}try{MIC['Diagnóstico']=v}catch(e){}try{renderNav()}catch(e){}try{renderViews()}catch(e){}}
  function seg(k,items,cur,c2){return'<div class="pvx-sg'+(c2?' pfx-c2':'')+'" role="group">'+items.map(function(t){return'<button type="button" data-a="'+k+'" data-v="'+t[0]+'" aria-pressed="'+(t[0]===cur)+'" class="'+(t[0]===cur?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>'}
@@ -4457,7 +4460,7 @@ window.__sheetFx={
  var V={
   perfil:function(){var p=OFFPR[OFFP],n=Object.keys(OFFPR).length;return{cls:'',h:head('Perfil'),b:'<div class="pfx-acc"><span class="pfx-av">'+ini(p.nom)+'</span><div><b>'+p.cargo+'</b><span>'+pmeta(p)+'</span></div></div>'+rw('perfiles','us','Cambiar de perfil',p.cargo+' · '+n+' perfiles')+rw('ajustes','sl','Ajustes','Apariencia y tarjetas')+rw('datos','rf','Datos','Restablecer registros y mapa')+rw('salir','lo','Cerrar sesión',p.nom)}},
   ajustes:function(){var th=lsg('datass.theme','auto'),bg=lsg('datass.ofbg2','blanco'),bc=lsg('datass.barc','combina'),dg=dgCur();if(bg!=='azul'&&bg!=='neutro')bg='blanco';
-   return{cls:'',h:head('Ajustes',1),b:'<p class="pfx-sc">Apariencia</p><p class="pfx-fl">Tema</p>'+seg('th',[['auto','Automático'],['light','Claro'],['dark','Oscuro']],th)+'<p class="pfx-fl">Fondo de página</p>'+seg('bg',[['blanco','Blanco suave'],['neutro','Gris neutro'],['azul','Gris azulado']],bg)+'<p class="pfx-fl">Barra superior</p>'+seg('bc',[['combina','Combinar con el fondo'],['rojo','Rojo institucional']],bc,1)+'<p class="pfx-fl">Resumen de la Bandeja</p>'+seg('ov',[['b','Resumen arriba'],['a','Resumen bajo pestañas'],['c','Barra como base']],lsg('datass.ovw2','a'),1)+'<p class="pfx-fl">Búsqueda en la Bandeja</p>'+seg('bs',[['d','Buscador y filtros'],['c','Un solo botón']],lsg('datass.pvbs','d'),1)+'<div class="pfx-gap"></div>'+rw('paleta','pl','Color de la app',palName())+'<button type="button" class="pfx-rw" data-a="icono"><span class="pfx-ic">'+I(P.dr)+'</span><span class="pfx-tx"><b>Icono de Diagnóstico</b><span>'+DG.filter(function(o){return o[0]===dg})[0][1]+'</span></span>'+I(P.cr)+'</button>'+rw('tarjetas','cd','Tarjetas',cardSub())}},
+   return{cls:'',h:head('Ajustes',1),b:'<p class="pfx-sc">Apariencia</p><p class="pfx-fl">Tema</p>'+seg('th',[['auto','Automático'],['light','Claro'],['dark','Oscuro']],th)+'<p class="pfx-fl">Fondo de página</p>'+seg('bg',[['blanco','Blanco suave'],['neutro','Gris neutro'],['azul','Gris azulado']],bg)+'<p class="pfx-fl">Barra superior</p>'+seg('bc',[['combina','Combinar con el fondo'],['rojo','Rojo institucional']],bc,1)+'<p class="pfx-fl">Resumen de la Bandeja</p>'+seg('ov',[['b','Resumen arriba'],['a','Resumen bajo pestañas'],['c','Barra como base']],lsg('datass.ovw2','a'),1)+'<p class="pfx-fl">Búsqueda en la Bandeja</p>'+seg('bs',[['d','Buscador y filtros'],['c','Un solo botón']],lsg('datass.pvbs','d'),1)+'<p class="pfx-fl">Barra inferior</p>'+seg('nb',[['a','Compacta'],['c','Mínima']],navCur(),1)+'<div class="pfx-gap"></div>'+rw('paleta','pl','Color de la app',palName())+'<button type="button" class="pfx-rw" data-a="icono"><span class="pfx-ic">'+I(P.dr)+'</span><span class="pfx-tx"><b>Icono de Diagnóstico</b><span>'+DG.filter(function(o){return o[0]===dg})[0][1]+'</span></span>'+I(P.cr)+'</button>'+rw('tarjetas','cd','Tarjetas',cardSub())}},
   perfiles:function(){return{cls:'pvx-pk',h:head('Cambiar de perfil',1),b:'<div class="pvx-sl" role="listbox" aria-label="Perfil">'+Object.keys(OFFPR).map(function(k){var p=OFFPR[k];return'<button type="button" role="option" aria-selected="'+(k===OFFP)+'" class="pvx-it'+(k===OFFP?' on':'')+'" data-a="pf" data-v="'+k+'"><span class="c pfx-in">'+ini(p.nom)+'</span><span class="pfx-tt"><b>'+p.cargo+'</b><span>'+pmeta(p)+'</span></span></button>'}).join('')+'</div>'}},
   paleta:function(){var c=palCur();return{cls:'',h:head('Color de la app',1),b:'<p class="pfx-fl" style="margin-top:0">Elige un color</p><div class="pfx-pal" role="group" aria-label="Color de la app">'+PAL.map(function(p){return'<button type="button" class="pfx-ps'+(p[0]===c?' on':'')+'" data-a="pal" data-v="'+p[0]+'" aria-pressed="'+(p[0]===c)+'" style="--pc:'+p[2]+'"><b>'+I('M5 12.500l4.500 4.500L19 7.500')+'</b><span>'+p[1].split(' ')[0]+'</span></button>'}).join('')+'</div><p class="pfx-fl">Así se ve la Bandeja</p><div class="pfx-pv"><div class="pfx-pt"><span class="on">Todo</span><span>Monitoreo</span><span>Cloración</span></div><div class="pfx-pc"><span class="pfx-pch">Estado: Vencidos '+I(P.x)+'</span><span class="pfx-plk">Limpiar todo</span></div><div class="pfx-pb"><small>Todo</small><div class="pfx-pr"><i style="flex:4;background:#B42318"></i><i style="flex:2;background:#B57A1F"></i><i style="flex:6;background:#1B7A4F"></i></div><div class="pfx-pl"><u style="--c:#B42318">4 vencidos</u><u style="--c:#B57A1F">2 por vencer</u><u style="--c:#1B7A4F">6 en plazo</u></div></div><div class="pfx-pa"><span class="pfx-p1">Revisar</span><span class="pfx-p2">Cancelar</span><span class="pfx-pg"></span></div></div><p class="pfx-nt">Vencido, por vencer y en plazo conservan siempre su color. Se guarda en este navegador.</p>'}},
   icono:function(){var c=dgCur();return{cls:'pvx-pk',h:head('Icono de Diagnóstico',1),b:'<div class="pvx-sl" role="listbox" aria-label="Icono de Diagnóstico">'+DG.map(function(o){var ic='';try{ic=ic0(o[0])}catch(e){}return'<button type="button" role="option" aria-selected="'+(o[0]===c)+'" class="pvx-it'+(o[0]===c?' on':'')+'" data-a="dg" data-v="'+o[0]+'"><span class="c">'+ic+'</span><span class="pfx-tt"><b>'+o[1]+'</b></span></button>'}).join('')+'</div><p class="pfx-nt">Cambia el icono del módulo en el menú, el selector y el Inicio.</p>'}},
@@ -4484,6 +4487,7 @@ window.__sheetFx={
   if(a==='perfiles'||a==='ajustes'||a==='datos'||a==='salir'||a==='icono'||a==='tarjetas'||a==='paleta'){open(a);return}
   if(a==='pal'){palSet(v);st.forEach(refresh);return}
   if(a==='th'){themeSet(v);refresh(top);return}
+  if(a==='nb'){lss('datass.nav',v);navApply(v);refresh(top);return}
   if(a==='bg'){lss('datass.ofbg2',v);document.documentElement.setAttribute('data-ofbg',v==='azul'||v==='neutro'?v:'blanco');refresh(top);return}
   if(a==='bs'){lss('datass.pvbs',v);document.documentElement.setAttribute('data-pvbs',v==='c'?'c':'d');try{window.__pvEns&&window.__pvEns()}catch(_){}refresh(top);return}
   if(a==='ov'){lss('datass.ovw2',v);document.documentElement.setAttribute('data-pvsm',v);try{window.__pvEns&&window.__pvEns()}catch(_){}refresh(top);return}
@@ -4670,12 +4674,15 @@ window.__sheetFx={
    try{var sv=parseFloat(localStorage.getItem(K));if(sv>R&&sv<0.5)R=sv}catch(_){}
    function sh(){return screen.height||0}
    function est(){return Math.round(sh()*R)}
+   var act=false,IH=window.innerHeight;function shr(){return act?Math.max(0,IH-window.innerHeight):0}
+   function lift(){if(act)set(shr()>120?0:est())}
+   window.addEventListener('resize',function(){if(!act){IH=Math.max(IH,window.innerHeight)}else{lift()}});
    function set(px){H.style.setProperty('--pvx-kb',px+'px');if(px>0)H.style.setProperty('--pvx-sbb','8px');else H.style.removeProperty('--pvx-sbb')}
    function pan(p){H.style.setProperty('--pvx-pan',p+'px')}
-   document.addEventListener('focusin',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')&&f.tagName==='INPUT'){clearTimeout(t);pan(0);set(est())}},true);
-   document.addEventListener('focusout',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')){clearTimeout(t);t=setTimeout(function(){var a=document.activeElement;if(!(a&&a.closest&&a.closest('.pvx-sbf'))){set(0);pan(0)}},300)}},true);
+   document.addEventListener('focusin',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')&&f.tagName==='INPUT'){clearTimeout(t);pan(0);act=true;lift();setTimeout(lift,150);setTimeout(lift,400);setTimeout(lift,900)}},true);
+   document.addEventListener('focusout',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')){clearTimeout(t);t=setTimeout(function(){var a=document.activeElement;if(!(a&&a.closest&&a.closest('.pvx-sbf'))){act=false;set(0);pan(0)}},300)}},true);
    /* Al tocar o deslizar fuera de la barra de búsqueda se cierra el teclado (como en WhatsApp) y la barra vuelve a su sitio de abajo; al tocar el campo se vuelve a levantar */
-   document.addEventListener('pointerdown',function(e){if(!H.classList.contains('pvx-sbo'))return;var tg=e.target;if(tg&&tg.closest&&tg.closest('.pvx-sbf'))return;var i=inp();if(i&&document.activeElement===i)i.blur();clearTimeout(t);set(0);pan(0)},true);
+   document.addEventListener('pointerdown',function(e){if(!H.classList.contains('pvx-sbo'))return;var tg=e.target;if(tg&&tg.closest&&tg.closest('.pvx-sbf'))return;var i=inp();if(i&&document.activeElement===i)i.blur();clearTimeout(t);act=false;set(0);pan(0)},true);
    document.addEventListener('pointerdown',function(e){if(!e.screenY||e.screenY<=e.clientY*0.5)return;var o=Math.round(e.screenY-e.clientY);if(o<0||o>400)return;
     if(!H.classList.contains('pvx-sbo')){T0=o;return}
     if(T0===null)return;var p=T0-o;if(p<8||p>sh()*0.2){pan(0);return}
@@ -10266,9 +10273,29 @@ html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-ctx .pvx-cc
 
 /* Búsqueda con la misma forma de la barra de navegación: la barra se oculta y el buscador toma su lugar (mismo contorno, sombra y márgenes) */
 @media (max-width:640px){
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{left:14px!important;right:14px!important;bottom:calc(var(--pvx-kb,0px) + var(--pvx-vb,0px) + var(--pvx-sbb,calc(12px + env(safe-area-inset-bottom,0px))))!important;height:var(--pvx-sbh)!important;padding:0 10px!important;gap:8px;border-radius:calc(var(--pvx-sbh)/2);background:color-mix(in srgb,var(--surface) 88%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:0 10px 30px rgba(20,30,40,.18),0 2px 6px rgba(20,30,40,.1)!important;clip-path:none!important;transform:translateY(24px);transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s ease,visibility 0s linear .28s}
-html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{transform:none;transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s ease,visibility 0s}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{left:14px!important;right:14px!important;bottom:calc(var(--pvx-kb,0px) + var(--pvx-vb,0px) + var(--pvx-sbb,calc(12px + env(safe-area-inset-bottom,0px))))!important;height:var(--pvx-sbh)!important;padding:0 10px!important;gap:8px;border-radius:calc(var(--pvx-sbh)/2);background:color-mix(in srgb,var(--surface) 88%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:0 10px 30px rgba(20,30,40,.18),0 2px 6px rgba(20,30,40,.1)!important;clip-path:none!important;transform:translateY(24px);transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s ease,visibility 0s linear .28s,bottom .26s cubic-bezier(.2,.9,.3,1)}
+html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{transform:none;transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s ease,visibility 0s,bottom .26s cubic-bezier(.2,.9,.3,1)}
 html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn{opacity:0;visibility:hidden;transform:translateY(calc(100% + 28px));pointer-events:none}
 }
 :root{--pvx-sbh:68px}
+
+
+/* Barra inferior (Offline, móvil): Compacta por defecto, Mínima se elige en Preferencias */
+:root{--nbh:60px;--nbf:52px;--pvx-sbh:60px}
+:root[data-nav="c"]{--nbh:52px;--nbf:48px;--pvx-sbh:52px}
+@media (max-width:640px){
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn{height:var(--nbh);border-radius:calc(var(--nbh)/2);right:calc(24px + var(--nbf));padding:0 6px}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button{height:calc(var(--nbh) - 12px);border-radius:calc(var(--nbh)/2 - 6px);font-size:11.5px;gap:1px}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button svg{width:22px;height:22px}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sb{width:var(--nbf);height:var(--nbf);bottom:calc(12px + (var(--nbh) - var(--nbf))/2 + env(safe-area-inset-bottom,0px))}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sb .pvx-sd{top:calc(var(--nbf)/2 - 16px);right:calc(var(--nbf)/2 - 16px)}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]){padding-bottom:calc(var(--nbh) + 40px + env(safe-area-inset-bottom,0px))!important}
+html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn{display:flex;align-items:center;justify-content:space-between;gap:2px;padding:0 4px}
+html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button{flex:none;width:48px;height:44px;display:flex;align-items:center;justify-content:center;gap:6px}
+html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button span{display:none}
+html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button.on{flex:1 1 auto;width:auto;padding:0 12px;max-width:140px}
+html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button.on span{display:inline}
+html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button em{top:2px;left:calc(50% + 2px);margin-left:0}
+html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button.on em{left:28px;right:auto;margin-left:0}
+}
 </style>
