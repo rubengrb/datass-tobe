@@ -1,4 +1,4 @@
-<meta charset="utf-8"><script>try{var t=localStorage.getItem("datass.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DATASS TO-BE</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2f52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DATASS"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
+<meta charset="utf-8"><script>try{var t=localStorage.getItem("datass.theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content"><title>DATASS TO-BE</title><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0f2f52"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="DATASS"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><link rel="icon" type="image/png" href="icons/icon-192.png"><link rel="apple-touch-icon" href="icons/apple-180.png">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet.markercluster/1.5.3/MarkerCluster.css">
@@ -4624,18 +4624,32 @@ window.__sheetFx={
   function dot(e,on){var d=e&&e.querySelector('.pvx-sd');if(d)d.hidden=!on}
   function ensure(){raf=0;if(!offOn()||!mob()||H.getAttribute('data-pvbs')==='c'){close(true);var o=document.querySelector('.pvx-sb');if(o)o.remove();var f0=fld();if(f0)f0.remove();return}
     var us=document.querySelector('.top .user'),top=document.querySelector('.top');if(!us||!top)return;
-    var b=us.querySelector('.pvx-sb');
-    if(!b){b=document.createElement('button');b.type='button';b.className='pvx-sb';b.setAttribute('aria-label','Buscar');b.innerHTML=SVS+'<i class="pvx-sd" hidden></i>';us.insertBefore(b,document.getElementById('uchip'))}
+    var b=document.querySelector('.pvx-sb');
+    if(!b){b=document.createElement('button');b.type='button';b.className='pvx-sb';b.setAttribute('aria-label','Buscar');b.innerHTML=SVS+'<i class="pvx-sd" hidden></i>';document.body.appendChild(b)}
     var f=fld();if(!f){f=document.createElement('div');f.className='pvx-sbf';f.innerHTML='<button type="button" class="pvx-sbfl" aria-label="Filtros" aria-haspopup="dialog">'+SVF+'<i class="pvx-sd" hidden></i></button><label class="pvx-sbi">'+SVS+'<input type="search" placeholder="Buscar sistema, registro u operador" aria-label="Buscar" autocomplete="off" enterkeyhint="search"><button type="button" class="pvx-sbc" aria-label="Borrar búsqueda" hidden>'+SVC+'</button></label><button type="button" class="pvx-sbx" aria-label="Cerrar búsqueda">'+SVX+'</button>';document.body.appendChild(f)}
     var q=mq(),hf=document.querySelector('.pvx-hf'),hasF=!!(hf&&hf.classList.contains('has')),hasQ=!!(q&&q.value);
     dot(b,hasQ||hasF);b.classList.toggle('has',hasQ||hasF);dot(f.querySelector('.pvx-sbfl'),hasF);
     var i=inp();if(i&&H.classList.contains('pvx-sbo')&&q&&i.value!==q.value){i.value=q.value}
-    var c=f.querySelector('.pvx-sbc');if(c&&i)c.hidden=!i.value}
+    var c=f.querySelector('.pvx-sbc');if(c&&i)c.hidden=!i.value;ctx();hl()}
+  function ctx(){var on=H.classList.contains('pvx-sbo'),q=mq(),v=q?q.value.trim():'',w=document.querySelector('#vOff .pv-w'),n=w&&w.querySelector('.pv-n'),el=document.querySelector('.pvx-ctx');
+    if(!on||!n){if(el)el.remove();return}
+    var tt=n.getAttribute('data-tt'),m=tt?[0,tt]:null,key=n.textContent.trim()+'|'+(m?m[1]:'')+'|'+v;
+    if(!el){el=document.createElement('div');el.className='pvx-ctx';el.setAttribute('aria-live','polite');document.body.appendChild(el)}
+    if(el.getAttribute('data-k')===key)return;el.setAttribute('data-k',key);
+    el.innerHTML='';var b=document.createElement('b');b.textContent=n.textContent.trim();el.appendChild(b);
+    if(m){var t=document.createElement('span');t.className='pvx-ct';t.textContent='de '+m[1]+' en total';el.appendChild(t)}
+    if(v){var c=document.createElement('span');c.className='bq-ch pvx-cc';c.textContent='Búsqueda: '+v;el.appendChild(c)}}
+  function fold(c){var d=c.normalize('NFD');return d.charAt(0).toLowerCase()}
+  function hl(){if(!window.CSS||!CSS.highlights||typeof Highlight==='undefined')return;var q=mq(),v=q?q.value.trim():'',w=document.querySelector('#vOff .pv-w');
+    if(!v||!w||!offOn()||!mob()){CSS.highlights.delete('pvx-q');return}
+    var needle=Array.prototype.map.call(v,fold).join(''),rs=[],tw=document.createTreeWalker(w,NodeFilter.SHOW_TEXT,{acceptNode:function(t){var p=t.parentElement;return p&&!p.closest('.pv-mr,.bq,script,style,button,.pvx-ctx')&&t.nodeValue.trim()?1:2}}),t;
+    while((t=tw.nextNode())&&rs.length<400){var h=Array.prototype.map.call(t.nodeValue,fold).join(''),i=h.indexOf(needle);while(i>-1&&rs.length<400){var r=document.createRange();r.setStart(t,i);r.setEnd(t,i+needle.length);rs.push(r);i=h.indexOf(needle,i+needle.length)}}
+    CSS.highlights.set('pvx-q',new Highlight(...rs))}
   function sched(){if(!raf)raf=requestAnimationFrame(ensure)}
-  function open(){var f=fld(),q=mq();if(!f)return;var i=inp();i.value=q?q.value:'';f.querySelector('.pvx-sbc').hidden=!i.value;H.classList.add('pvx-sbo');f.setAttribute('data-on','1');setTimeout(function(){try{i.focus({preventScroll:true})}catch(_){i.focus()}},60)}
+  function open(){var f=fld(),q=mq();if(!f)return;var i=inp();i.value=q?q.value:'';f.querySelector('.pvx-sbc').hidden=!i.value;H.classList.add('pvx-sbo');f.setAttribute('data-on','1');setTimeout(function(){try{i.focus({preventScroll:true})}catch(_){i.focus()}fit(window.pageYOffset)},60)}
   function close(quiet){var f=fld();if(!H.classList.contains('pvx-sbo'))return;H.classList.remove('pvx-sbo');if(f){f.removeAttribute('data-on');var i=inp();if(i)i.blur()}if(!quiet)setTimeout(function(){window.dispatchEvent(new Event('scroll'))},260);sched()}
   function push(v){var q=mq();if(!q)return;var y=window.pageYOffset,i=inp(),p=i?i.selectionStart:0;q.value=v;q.dispatchEvent(new Event('input',{bubbles:true}));if(i){try{i.focus({preventScroll:true});i.setSelectionRange(p,p)}catch(_){}}fit(y);setTimeout(function(){fit(window.pageYOffset)},320)}
-  function fit(y){if(document.querySelector('#vOff .pv-w .empty')){window.scrollTo(0,0);return}var el=document.querySelector('#vOff .pv-w .pv-mr')||document.querySelector('#vOff .pv-w'),t=el?el.getBoundingClientRect().top+window.pageYOffset-60-10:y;window.scrollTo(0,y>t?Math.max(0,t):y)}
+  function fit(y){var t0;if(document.querySelector('#vOff .pv-w .empty')){t0=0}else{var mr=document.querySelector('#vOff .pv-w .pv-mr'),lst=mr&&mr.nextElementSibling,fr=lst&&lst.firstElementChild,el=fr||mr||document.querySelector('#vOff .pv-w');t0=el?Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-(fr?112:96)):y}if(Math.abs(t0-window.pageYOffset)>2)window.scrollTo(0,t0)}
   new MutationObserver(sched).observe(document.body,{childList:true,subtree:true});
   window.addEventListener('resize',sched);
   document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
@@ -4645,18 +4659,25 @@ window.__sheetFx={
     if(t.closest('.pvx-sbfl')){e.preventDefault();var i2=inp();if(i2)i2.blur();var hf=document.querySelector('.pvx-hf');if(hf)hf.click();return}},true);
   document.addEventListener('input',function(e){var t=e.target;if(!t||!t.closest||!t.closest('.pvx-sbf'))return;push(t.value);var c=fld().querySelector('.pvx-sbc');c.hidden=!t.value},true);
   document.addEventListener('keydown',function(e){var t=e.target;if(!t||!t.closest||!t.closest('.pvx-sbf'))return;if(e.key==='Escape'){close()}else if(e.key==='Enter'){e.preventDefault();t.blur()}},true);
-  /* Si el visor desplaza la ventana de la app (p. ej. al abrir el teclado), medimos cuánto de la parte alta quedó fuera de pantalla más la franja que tapa el encabezado del visor, y bajamos la barra y el buscador esa misma cantidad. */
-  (function(){if(!window.IntersectionObserver||window.top===window.self)return;var se=document.createElement('div');se.setAttribute('aria-hidden','true');se.style.cssText='position:fixed;left:0;top:0;width:2px;height:100vh;opacity:0;pointer-events:none;z-index:-1';document.body.appendChild(se);var T0f=Math.round((screen.height||0)-(window.innerHeight||0));if(T0f<30||T0f>140)T0f=0;var clip=0,clipB=0,last=-1,T0=T0f,Pm=0,th=[];for(var k=0;k<=200;k++)th.push(k/200);
-   function apply(){var kb=(clip>0||clipB>3);H.classList.toggle('pvx-kb',kb);H.style.setProperty('--pvx-kb',(clipB>3?clipB:0)+'px');var v=clip>0?clip+T0:(T0&&Pm?Math.max(0,T0-Pm):0);if(v!==last){last=v;H.style.setProperty('--pvx-clip',v+'px')}}
-   var io=new IntersectionObserver(function(es){var e=es[es.length-1],c=0;if(e.intersectionRatio>0&&e.intersectionRect)c=Math.max(0,Math.round(e.intersectionRect.top-e.boundingClientRect.top));if(c<3)c=0;clip=c;clipB=e.intersectionRatio>0?Math.max(0,Math.round(e.boundingClientRect.bottom-e.intersectionRect.bottom)):0;apply()},{threshold:th});io.observe(se);
-   /* el observador solo avisa si cambia la parte visible; si la ventana solo se desplaza, se vuelve a consultar */
-   setInterval(function(){if(document.hidden)return;io.unobserve(se);io.observe(se)},H.classList.contains('pvx-sbo')?300:300);
-   document.addEventListener('focusin',apply,true);document.addEventListener('focusout',function(){setTimeout(apply,350)},true);
-   /* alto del encabezado del visor: se mide con el primer toque, cuando la ventana está en su sitio */
-   document.addEventListener('pointerdown',function(e){if(!e.screenY)return;var t=Math.round(e.screenY-e.clientY);if(t<-400||t>400)return;if(clip===0&&t>=20&&t<=160&&(!T0f||Math.abs(t-T0f)<=45))T0=t;Pm=clip>0?-clip:t;apply()},true);
-  })();
-  /* En un navegador normal, con el teclado abierto la parte visible puede quedar desplazada respecto del borde de la página: el buscador sigue a la parte visible */
-  (function(){if(window.top!==window.self||!window.visualViewport)return;var vv=window.visualViewport;function pan(){H.style.setProperty('--pvx-vt',Math.max(0,Math.round(vv.offsetTop))+'px')}vv.addEventListener('resize',pan);vv.addEventListener('scroll',pan);pan()})();
+  /* En un navegador normal, con el teclado abierto el buscador de abajo sube lo que el teclado tapa */
+  (function(){if(window.top!==window.self||!window.visualViewport)return;var vv=window.visualViewport;function pan(){H.style.setProperty('--pvx-vb',Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop))+'px')}vv.addEventListener('resize',pan);vv.addEventListener('scroll',pan);pan()})();
+
+  /* Dentro del visor de la app el teclado no achica la ventana ni avisa su alto, así que se calcula solo:
+     1) se reserva un alto prudente (por debajo de un teclado típico) mientras el campo tiene el cursor;
+     2) si el teclado es más alto, el sistema desplaza la ventana lo que falta y la caja queda pegada; con el primer toque se mide ese desplazamiento
+        (la posición de la ventana en la pantalla cambia) y se guarda la proporción real de este equipo, para que la próxima vez ya quede exacta sin desplazar nada. */
+  (function(){if(window.top===window.self)return;var t=0,K='pvx-kbr2',T0=null,R=0.39;
+   try{var sv=parseFloat(localStorage.getItem(K));if(sv>R&&sv<0.5)R=sv}catch(_){}
+   function sh(){return screen.height||0}
+   function est(){return Math.round(sh()*R)}
+   function set(px){H.style.setProperty('--pvx-kb',px+'px')}
+   function pan(p){H.style.setProperty('--pvx-pan',p+'px')}
+   document.addEventListener('focusin',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')&&f.tagName==='INPUT'){clearTimeout(t);pan(0);set(est())}},true);
+   document.addEventListener('focusout',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')){clearTimeout(t);t=setTimeout(function(){var a=document.activeElement;if(!(a&&a.closest&&a.closest('.pvx-sbf'))){set(0);pan(0)}},300)}},true);
+   document.addEventListener('pointerdown',function(e){if(!e.screenY||e.screenY<=e.clientY*0.5)return;var o=Math.round(e.screenY-e.clientY);if(o<0||o>400)return;
+    if(!H.classList.contains('pvx-sbo')){T0=o;return}
+    if(T0===null)return;var p=T0-o;if(p<8||p>sh()*0.2){pan(0);return}
+    pan(p);if(sh()>0){var r=(est()+p)/sh();if(r>R&&r<0.5){R=r;try{localStorage.setItem(K,String(r))}catch(_){}}}},true)})();
   setTimeout(ensure,350);
 })();
 function oxTablero(v,O,R){if(oxTv()!=='D')oxImOff();var D=oxTabData(O),tv=oxTv(),X=O.ox,body='',tb=X.tb||'res';
@@ -10121,8 +10142,6 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sd[hidden]{display:
 html[data-pvbs="d"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-bar{display:none!important}
 html[data-pvbs="d"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .pvx-hf{display:none!important}
 html[data-pvbs="d"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) [data-pvs="act"] .bq-ch[data-k="q"]{display:inline-flex}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .pvx-sbf{display:flex;position:absolute;left:0;right:0;top:0;height:60px;align-items:center;gap:10px;padding:0 16px;background:var(--surface);z-index:3;visibility:hidden;opacity:0;clip-path:inset(0 0 0 100%);transition:clip-path .26s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s linear .26s}
-html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .pvx-sbf{visibility:visible;opacity:1;clip-path:inset(0 0 0 0);transition:clip-path .26s cubic-bezier(.2,.8,.2,1),opacity .2s ease,visibility 0s}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbx{flex:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--dt-line);background:var(--surface);color:var(--ink);display:inline-flex;align-items:center;justify-content:center;padding:0;cursor:pointer;transition:transform .12s,background .12s;-webkit-user-select:none;user-select:none}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbx svg.i{width:22px;height:22px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbx:active{transform:scale(.92);background:color-mix(in srgb,var(--ink) 6%,var(--surface))}
@@ -10185,9 +10204,9 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .in{height:56px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user{gap:8px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip{width:40px!important;min-width:40px;height:40px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:36px!important;height:36px!important;font-size:15px;margin:0 auto}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .pvx-sb,html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user .pvx-hf{width:40px;height:40px}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .pvx-sb svg.i,html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user .pvx-hf svg.i{width:20px;height:20px}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .pvx-sb::after,html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user .pvx-hf::after{content:"";position:absolute;inset:-2px}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user .pvx-hf{width:40px;height:40px}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user .pvx-hf svg.i{width:20px;height:20px}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user .pvx-hf::after{content:"";position:absolute;inset:-2px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sd{top:6px;right:6px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{height:56px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbfl,html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbx{width:40px;height:40px}
@@ -10208,7 +10227,38 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .head{margin-botto
 
 /* Compensación cuando el visor desplaza la ventana de la app */
 @media (max-width:640px){
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top{top:var(--pvx-clip,0px)!important}
-html body .pvx-sbf{top:calc(var(--pvx-clip,0px) + var(--pvx-vt,0px))!important}
+
+
 }
+
+
+/* Búsqueda en la zona de la barra de botones de abajo: cubre esa barra y sube justo encima del teclado */
+@media (max-width:640px){
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{top:auto!important;bottom:calc(var(--pvx-kb,0px) + var(--pvx-vb,0px))!important;height:calc(var(--pvx-sbh) + env(safe-area-inset-bottom,0px))!important;padding-top:var(--pvx-sbp)!important;padding-bottom:calc(var(--pvx-sbp) + env(safe-area-inset-bottom,0px))!important;box-shadow:0 -1px 0 var(--dt-line),0 -10px 18px -12px color-mix(in srgb,var(--ink) 22%,transparent)!important;clip-path:inset(100% 0 0 0)}
+html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{clip-path:inset(0 0 0 0)}
+}
+
+/* Buscador: botón flotante abajo a la derecha; la barra de navegación se angosta para dejarle lugar */
+@media (max-width:640px){
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sb{position:fixed;right:14px;bottom:calc(18px + env(safe-area-inset-bottom,0px));width:56px;height:56px;border:0;background:var(--brand);color:var(--brand-ink,#fff);box-shadow:0 6px 18px color-mix(in srgb,var(--brand) 38%,transparent);z-index:61;transition:transform .12s,opacity .2s ease,visibility 0s}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sb svg.i{width:24px;height:24px}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sb:active{transform:scale(.92);background:var(--brand)}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sb.has{border:0;color:var(--brand-ink,#fff)}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sb .pvx-sd{top:12px;right:12px;background:var(--brand-ink,#fff);box-shadow:0 0 0 2px var(--brand)}
+html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sb,body:has(.mscrim.on) .pvx-sb,body:has(#gpanel.on) .pvx-sb,body:has(.rg-fsh.open) .pvx-sb,body:has(.moddd.msh) .pvx-sb{opacity:0;visibility:hidden;pointer-events:none}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn{right:84px}
+}
+
+/* Tokens de la barra de búsqueda inferior */
+:root{--pvx-sbh:68px;--pvx-sbp:10px}
+
+/* Resumen fijo mientras se busca (celular, Offline): cuántos resultados y qué se busca */
+.pvx-ctx{display:none}
+@media (max-width:640px){
+html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-ctx{display:flex;align-items:center;gap:8px;position:fixed;left:0;right:0;top:calc(56px + var(--pvx-pan,0px));height:var(--pvx-ctxh);padding:0 16px;background:var(--surface);border-bottom:1px solid var(--dt-line);z-index:49;color:var(--muted);font-size:13px;overflow:hidden;white-space:nowrap}
+html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-ctx b{color:var(--ink);font-size:15px;font-weight:600}
+html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-ctx .pvx-cc{height:28px;padding:0 12px;font-size:13px;margin-left:auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:inline-block;line-height:28px;cursor:default;-webkit-user-select:none;user-select:none}
+}
+::highlight(pvx-q){background-color:color-mix(in srgb,var(--brand) 22%,transparent);color:inherit}
+:root{--pvx-ctxh:44px}
 </style>
