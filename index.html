@@ -4630,11 +4630,11 @@ window.__sheetFx={
     var us=document.querySelector('.top .user'),top=document.querySelector('.top');if(!us||!top)return;
     var b=document.querySelector('.pvx-sb');
     if(!b){b=document.createElement('button');b.type='button';b.className='pvx-sb';b.setAttribute('aria-label','Buscar');b.innerHTML=SVS+'<i class="pvx-sd" hidden></i>';document.body.appendChild(b)}
-    var f=fld();if(!f){f=document.createElement('div');f.className='pvx-sbf';f.innerHTML='<button type="button" class="pvx-sbfl" aria-label="Filtros" aria-haspopup="dialog">'+SVF+'<i class="pvx-sd" hidden></i></button><label class="pvx-sbi">'+SVS+'<input type="search" placeholder="Buscar sistema, registro u operador" aria-label="Buscar" autocomplete="off" enterkeyhint="search"><button type="button" class="pvx-sbc" aria-label="Borrar búsqueda" hidden>'+SVC+'</button></label><button type="button" class="pvx-sbx" aria-label="Cerrar búsqueda">'+SVX+'</button>';document.body.appendChild(f)}
+    var f=fld();if(!f){f=document.createElement('div');f.className='pvx-sbf';f.innerHTML='<label class="pvx-sbi"><button type="button" class="pvx-sbfl" aria-label="Filtros" aria-haspopup="dialog">'+SVF+'<i class="pvx-sd" hidden></i></button><input type="search" placeholder="Buscar sistema, registro u operador" aria-label="Buscar" autocomplete="off" enterkeyhint="search"></label><button type="button" class="pvx-sbx" aria-label="Cerrar búsqueda">'+SVX+'</button>';document.body.appendChild(f)}
     var q=mq(),hf=document.querySelector('.pvx-hf'),hasF=!!(hf&&hf.classList.contains('has')),hasQ=!!(q&&q.value);
     dot(b,hasQ||hasF);b.classList.toggle('has',hasQ||hasF);dot(f.querySelector('.pvx-sbfl'),hasF);
     var i=inp();if(i&&H.classList.contains('pvx-sbo')&&q&&i.value!==q.value){i.value=q.value}
-    var c=f.querySelector('.pvx-sbc');if(c&&i)c.hidden=!i.value;ctx();hl()}
+    ctx();hl()}
   function ctx(){var on=H.classList.contains('pvx-sbo'),q=mq(),v=q?q.value.trim():'',w=document.querySelector('#vOff .pv-w'),n=w&&w.querySelector('.pv-n'),el=document.querySelector('.pvx-ctx');
     if(!on||!n){if(el)el.remove();return}
     var tt=n.getAttribute('data-tt'),m=tt?[0,tt]:null,key=n.textContent.trim()+'|'+(m?m[1]:'')+'|'+v;
@@ -4650,7 +4650,7 @@ window.__sheetFx={
     while((t=tw.nextNode())&&rs.length<400){var h=Array.prototype.map.call(t.nodeValue,fold).join(''),i=h.indexOf(needle);while(i>-1&&rs.length<400){var r=document.createRange();r.setStart(t,i);r.setEnd(t,i+needle.length);rs.push(r);i=h.indexOf(needle,i+needle.length)}}
     CSS.highlights.set('pvx-q',new Highlight(...rs))}
   function sched(){if(!raf)raf=requestAnimationFrame(ensure)}
-  function open(){var f=fld(),q=mq();if(!f)return;var i=inp();i.value=q?q.value:'';f.querySelector('.pvx-sbc').hidden=!i.value;H.classList.add('pvx-sbo');f.setAttribute('data-on','1');setTimeout(function(){try{i.focus({preventScroll:true})}catch(_){i.focus()}fit(window.pageYOffset)},60)}
+  function open(){var f=fld(),q=mq();if(!f)return;var i=inp();i.value=q?q.value:'';if(window.__pvxPre)window.__pvxPre();void document.body.offsetHeight;H.classList.add('pvx-sbo');f.setAttribute('data-on','1');setTimeout(function(){try{i.focus({preventScroll:true})}catch(_){i.focus()}fit(window.pageYOffset)},60)}
   function close(quiet){var f=fld();if(!H.classList.contains('pvx-sbo'))return;H.classList.remove('pvx-sbo');if(f){f.removeAttribute('data-on');var i=inp();if(i)i.blur()}if(!quiet)setTimeout(function(){window.dispatchEvent(new Event('scroll'))},260);sched()}
   function push(v){var q=mq();if(!q)return;var y=window.pageYOffset,i=inp(),p=i?i.selectionStart:0;q.value=v;q.dispatchEvent(new Event('input',{bubbles:true}));if(i){try{i.focus({preventScroll:true});i.setSelectionRange(p,p)}catch(_){}}fit(y);setTimeout(function(){fit(window.pageYOffset)},320)}
   function fit(y){var t0;if(document.querySelector('#vOff .pv-w .empty')){t0=0}else{var mr=document.querySelector('#vOff .pv-w .pv-mr'),lst=mr&&mr.nextElementSibling,fr=lst&&lst.firstElementChild,el=fr||mr||document.querySelector('#vOff .pv-w');t0=el?Math.max(0,el.getBoundingClientRect().top+window.pageYOffset-(fr?112:96)):y}if(Math.abs(t0-window.pageYOffset)>2)window.scrollTo(0,t0)}
@@ -4659,12 +4659,24 @@ window.__sheetFx={
   document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
     if(t.closest('.pvx-sb')){e.preventDefault();open();return}
     if(t.closest('.pvx-sbx')){e.preventDefault();close();return}
-    if(t.closest('.pvx-sbc')){e.preventDefault();var i=inp();if(i){i.value=''}push('');var c=fld().querySelector('.pvx-sbc');c.hidden=true;return}
     if(t.closest('.pvx-sbfl')){e.preventDefault();var i2=inp();if(i2)i2.blur();var hf=document.querySelector('.pvx-hf');if(hf)hf.click();return}},true);
-  document.addEventListener('input',function(e){var t=e.target;if(!t||!t.closest||!t.closest('.pvx-sbf'))return;push(t.value);var c=fld().querySelector('.pvx-sbc');c.hidden=!t.value},true);
+  document.addEventListener('input',function(e){var t=e.target;if(!t||!t.closest||!t.closest('.pvx-sbf'))return;push(t.value)},true);
   document.addEventListener('keydown',function(e){var t=e.target;if(!t||!t.closest||!t.closest('.pvx-sbf'))return;if(e.key==='Escape'){close()}else if(e.key==='Enter'){e.preventDefault();t.blur()}},true);
   /* En un navegador normal, con el teclado abierto el buscador de abajo sube lo que el teclado tapa */
-  (function(){if(window.top!==window.self||!window.visualViewport)return;var vv=window.visualViewport;function pan(){var v=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));H.style.setProperty('--pvx-vb',v+'px');if(v>2)H.style.setProperty('--pvx-sbb','8px');else H.style.removeProperty('--pvx-sbb')}vv.addEventListener('resize',pan);vv.addEventListener('scroll',pan);pan()})();
+  (function(){if(window.top!==window.self||!window.visualViewport)return;var vv=window.visualViewport,K='pvx-vkr',act=false,tf=0;
+   /* Como WhatsApp: al tocar el campo la caja empieza a subir a la vez que el teclado, con la altura real de este equipo (se aprende sola; la primera vez usa un alto prudente) */
+   function rt(){try{var r=parseFloat(localStorage.getItem(K));if(r>0.2&&r<0.6)return r}catch(_){}return 0.40}
+   function put(v){H.style.setProperty('--pvx-vb',v+'px');if(v>2)H.style.setProperty('--pvx-sbb','8px');else H.style.removeProperty('--pvx-sbb')}
+   function pan(){var v=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));
+    if(v>80&&act&&Date.now()-tf>350){try{localStorage.setItem(K,String(v/(screen.height||window.innerHeight)))}catch(_){}}
+    if(act&&v<=2&&Date.now()-tf<1000)return;
+    put(v)}
+   function pre(){act=true;tf=Date.now();put(Math.round((screen.height||window.innerHeight)*rt()));setTimeout(function(){var a=document.activeElement;if(act&&!(a&&a.closest&&a.closest('.pvx-sbf'))){act=false;pan()}},900)}
+   window.__pvxPre=pre;
+   document.addEventListener('focusin',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')&&f.tagName==='INPUT'){if(!act)pre();setTimeout(pan,1050)}},true);
+   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.pvx-sbx')){act=false;pan()}},true);
+   document.addEventListener('focusout',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf'))setTimeout(function(){var a=document.activeElement;if(!(a&&a.closest&&a.closest('.pvx-sbf'))){act=false;pan()}},300)},true);
+   vv.addEventListener('resize',pan);vv.addEventListener('scroll',pan);pan()})();
 
   /* Dentro del visor de la app el teclado no achica la ventana ni avisa su alto, así que se calcula solo:
      1) se reserva un alto prudente (por debajo de un teclado típico) mientras el campo tiene el cursor;
@@ -4679,6 +4691,8 @@ window.__sheetFx={
    window.addEventListener('resize',function(){if(!act){IH=Math.max(IH,window.innerHeight)}else{lift()}});
    function set(px){H.style.setProperty('--pvx-kb',px+'px');if(px>0)H.style.setProperty('--pvx-sbb','8px');else H.style.removeProperty('--pvx-sbb')}
    function pan(p){H.style.setProperty('--pvx-pan',p+'px')}
+   window.__pvxPre=function(){clearTimeout(t);pan(0);act=true;lift();setTimeout(function(){var a=document.activeElement;if(act&&!(a&&a.closest&&a.closest('.pvx-sbf'))){act=false;set(0);pan(0)}},900)};
+   document.addEventListener('click',function(e){if(e.target.closest&&e.target.closest('.pvx-sbx')){clearTimeout(t);act=false;set(0);pan(0)}},true);
    document.addEventListener('focusin',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')&&f.tagName==='INPUT'){clearTimeout(t);pan(0);act=true;lift();setTimeout(lift,150);setTimeout(lift,400);setTimeout(lift,900)}},true);
    document.addEventListener('focusout',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')){clearTimeout(t);t=setTimeout(function(){var a=document.activeElement;if(!(a&&a.closest&&a.closest('.pvx-sbf'))){act=false;set(0);pan(0)}},300)}},true);
    /* Al tocar o deslizar fuera de la barra de búsqueda se cierra el teclado (como en WhatsApp) y la barra vuelve a su sitio de abajo; al tocar el campo se vuelve a levantar */
@@ -10273,7 +10287,7 @@ html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-ctx .pvx-cc
 
 /* Búsqueda con la misma forma de la barra de navegación: la barra se oculta y el buscador toma su lugar (mismo contorno, sombra y márgenes) */
 @media (max-width:640px){
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{left:14px!important;right:14px!important;bottom:calc(var(--pvx-kb,0px) + var(--pvx-vb,0px) + var(--pvx-sbb,calc(12px + env(safe-area-inset-bottom,0px))))!important;height:var(--pvx-sbh)!important;padding:0 10px!important;gap:8px;border-radius:calc(var(--pvx-sbh)/2);background:color-mix(in srgb,var(--surface) 88%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:0 10px 30px rgba(20,30,40,.18),0 2px 6px rgba(20,30,40,.1)!important;clip-path:none!important;transform:translateY(24px);transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s ease,visibility 0s linear .28s,bottom .26s cubic-bezier(.2,.9,.3,1)}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{left:14px!important;right:14px!important;bottom:calc(var(--pvx-kb,0px) + var(--pvx-vb,0px) + var(--pvx-sbb,calc(12px + env(safe-area-inset-bottom,0px))))!important;height:var(--pvx-sbh)!important;padding:0 10px!important;gap:8px;border-radius:calc(var(--pvx-sbh)/2);background:color-mix(in srgb,var(--surface) 88%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:0 10px 30px rgba(20,30,40,.18),0 2px 6px rgba(20,30,40,.1)!important;clip-path:none!important;transform:translateY(24px);transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s ease,visibility 0s linear .28s}
 html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{transform:none;transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s ease,visibility 0s,bottom .26s cubic-bezier(.2,.9,.3,1)}
 html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn{opacity:0;visibility:hidden;transform:translateY(calc(100% + 28px));pointer-events:none}
 }
@@ -10297,5 +10311,13 @@ html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn butt
 html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button.on span{display:inline}
 html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button em{top:2px;left:calc(50% + 2px);margin-left:0}
 html[data-nav="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn button.on em{left:28px;right:auto;margin-left:0}
+}
+
+/* Buscador: el filtro va dentro de la caja, a la izquierda (como el ícono de stickers de WhatsApp) */
+@media (max-width:640px){
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbi{height:max(40px,calc(var(--pvx-sbh) - 16px));border-radius:calc(max(40px,calc(var(--pvx-sbh) - 16px))/2);padding:0 14px 0 4px;gap:6px}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbi .pvx-sbfl{width:calc(max(40px,calc(var(--pvx-sbh) - 16px)) - 4px);height:calc(max(40px,calc(var(--pvx-sbh) - 16px)) - 4px);border:0;background:var(--brand-soft);color:var(--brand)}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbi .pvx-sbfl .pvx-sd{top:3px;right:3px}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbx{width:max(40px,calc(var(--pvx-sbh) - 16px));height:max(40px,calc(var(--pvx-sbh) - 16px))}
 }
 </style>
