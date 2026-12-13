@@ -4660,20 +4660,22 @@ window.__sheetFx={
   document.addEventListener('input',function(e){var t=e.target;if(!t||!t.closest||!t.closest('.pvx-sbf'))return;push(t.value);var c=fld().querySelector('.pvx-sbc');c.hidden=!t.value},true);
   document.addEventListener('keydown',function(e){var t=e.target;if(!t||!t.closest||!t.closest('.pvx-sbf'))return;if(e.key==='Escape'){close()}else if(e.key==='Enter'){e.preventDefault();t.blur()}},true);
   /* En un navegador normal, con el teclado abierto el buscador de abajo sube lo que el teclado tapa */
-  (function(){if(window.top!==window.self||!window.visualViewport)return;var vv=window.visualViewport;function pan(){H.style.setProperty('--pvx-vb',Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop))+'px')}vv.addEventListener('resize',pan);vv.addEventListener('scroll',pan);pan()})();
+  (function(){if(window.top!==window.self||!window.visualViewport)return;var vv=window.visualViewport;function pan(){var v=Math.max(0,Math.round(window.innerHeight-vv.height-vv.offsetTop));H.style.setProperty('--pvx-vb',v+'px');if(v>2)H.style.setProperty('--pvx-sbb','8px');else H.style.removeProperty('--pvx-sbb')}vv.addEventListener('resize',pan);vv.addEventListener('scroll',pan);pan()})();
 
   /* Dentro del visor de la app el teclado no achica la ventana ni avisa su alto, así que se calcula solo:
      1) se reserva un alto prudente (por debajo de un teclado típico) mientras el campo tiene el cursor;
      2) si el teclado es más alto, el sistema desplaza la ventana lo que falta y la caja queda pegada; con el primer toque se mide ese desplazamiento
         (la posición de la ventana en la pantalla cambia) y se guarda la proporción real de este equipo, para que la próxima vez ya quede exacta sin desplazar nada. */
-  (function(){if(window.top===window.self)return;var t=0,K='pvx-kbr2',T0=null,R=0.39;
+  (function(){if(window.top===window.self)return;var t=0,K='pvx-kbr2',T0=null,R=0.40;
    try{var sv=parseFloat(localStorage.getItem(K));if(sv>R&&sv<0.5)R=sv}catch(_){}
    function sh(){return screen.height||0}
    function est(){return Math.round(sh()*R)}
-   function set(px){H.style.setProperty('--pvx-kb',px+'px')}
+   function set(px){H.style.setProperty('--pvx-kb',px+'px');if(px>0)H.style.setProperty('--pvx-sbb','8px');else H.style.removeProperty('--pvx-sbb')}
    function pan(p){H.style.setProperty('--pvx-pan',p+'px')}
    document.addEventListener('focusin',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')&&f.tagName==='INPUT'){clearTimeout(t);pan(0);set(est())}},true);
    document.addEventListener('focusout',function(e){var f=e.target;if(f&&f.closest&&f.closest('.pvx-sbf')){clearTimeout(t);t=setTimeout(function(){var a=document.activeElement;if(!(a&&a.closest&&a.closest('.pvx-sbf'))){set(0);pan(0)}},300)}},true);
+   /* Al tocar o deslizar fuera de la barra de búsqueda se cierra el teclado (como en WhatsApp) y la barra vuelve a su sitio de abajo; al tocar el campo se vuelve a levantar */
+   document.addEventListener('pointerdown',function(e){if(!H.classList.contains('pvx-sbo'))return;var tg=e.target;if(tg&&tg.closest&&tg.closest('.pvx-sbf'))return;var i=inp();if(i&&document.activeElement===i)i.blur();clearTimeout(t);set(0);pan(0)},true);
    document.addEventListener('pointerdown',function(e){if(!e.screenY||e.screenY<=e.clientY*0.5)return;var o=Math.round(e.screenY-e.clientY);if(o<0||o>400)return;
     if(!H.classList.contains('pvx-sbo')){T0=o;return}
     if(T0===null)return;var p=T0-o;if(p<8||p>sh()*0.2){pan(0);return}
@@ -10261,4 +10263,12 @@ html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-ctx .pvx-cc
 }
 ::highlight(pvx-q){background-color:color-mix(in srgb,var(--brand) 22%,transparent);color:inherit}
 :root{--pvx-ctxh:44px}
+
+/* Búsqueda con la misma forma de la barra de navegación: la barra se oculta y el buscador toma su lugar (mismo contorno, sombra y márgenes) */
+@media (max-width:640px){
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{left:14px!important;right:14px!important;bottom:calc(var(--pvx-kb,0px) + var(--pvx-vb,0px) + var(--pvx-sbb,calc(12px + env(safe-area-inset-bottom,0px))))!important;height:var(--pvx-sbh)!important;padding:0 10px!important;gap:8px;border-radius:calc(var(--pvx-sbh)/2);background:color-mix(in srgb,var(--surface) 88%,transparent)!important;-webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);border:1px solid color-mix(in srgb,var(--ink) 9%,transparent);box-shadow:0 10px 30px rgba(20,30,40,.18),0 2px 6px rgba(20,30,40,.1)!important;clip-path:none!important;transform:translateY(24px);transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s ease,visibility 0s linear .28s}
+html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbf{transform:none;transition:transform .28s cubic-bezier(.2,.9,.3,1),opacity .2s ease,visibility 0s}
+html.pvx-sbo body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxbn{opacity:0;visibility:hidden;transform:translateY(calc(100% + 28px));pointer-events:none}
+}
+:root{--pvx-sbh:68px}
 </style>
