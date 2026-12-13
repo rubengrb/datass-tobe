@@ -4646,7 +4646,7 @@ window.__sheetFx={
   document.addEventListener('input',function(e){var t=e.target;if(!t||!t.closest||!t.closest('.pvx-sbf'))return;push(t.value);var c=fld().querySelector('.pvx-sbc');c.hidden=!t.value},true);
   document.addEventListener('keydown',function(e){var t=e.target;if(!t||!t.closest||!t.closest('.pvx-sbf'))return;if(e.key==='Escape'){close()}else if(e.key==='Enter'){e.preventDefault();t.blur()}},true);
   /* Si el visor desplaza la ventana de la app (p. ej. al abrir el teclado), medimos cuánto de la parte alta quedó fuera de pantalla más la franja que tapa el encabezado del visor, y bajamos la barra y el buscador esa misma cantidad. */
-  (function(){if(!window.IntersectionObserver)return;var se=document.createElement('div');se.setAttribute('aria-hidden','true');se.style.cssText='position:fixed;left:0;top:0;width:2px;height:100vh;opacity:0;pointer-events:none;z-index:-1';document.body.appendChild(se);var T0f=Math.round((screen.height||0)-(window.innerHeight||0));if(T0f<30||T0f>140)T0f=0;var clip=0,clipB=0,last=-1,T0=T0f,Pm=0,th=[];for(var k=0;k<=200;k++)th.push(k/200);
+  (function(){if(!window.IntersectionObserver||window.top===window.self)return;var se=document.createElement('div');se.setAttribute('aria-hidden','true');se.style.cssText='position:fixed;left:0;top:0;width:2px;height:100vh;opacity:0;pointer-events:none;z-index:-1';document.body.appendChild(se);var T0f=Math.round((screen.height||0)-(window.innerHeight||0));if(T0f<30||T0f>140)T0f=0;var clip=0,clipB=0,last=-1,T0=T0f,Pm=0,th=[];for(var k=0;k<=200;k++)th.push(k/200);
    function apply(){var kb=(clip>0||clipB>3);H.classList.toggle('pvx-kb',kb);H.style.setProperty('--pvx-kb',(clipB>3?clipB:0)+'px');var v=clip>0?clip+T0:(T0&&Pm?Math.max(0,T0-Pm):0);if(v!==last){last=v;H.style.setProperty('--pvx-clip',v+'px')}}
    var io=new IntersectionObserver(function(es){var e=es[es.length-1],c=0;if(e.intersectionRatio>0&&e.intersectionRect)c=Math.max(0,Math.round(e.intersectionRect.top-e.boundingClientRect.top));if(c<3)c=0;clip=c;clipB=e.intersectionRatio>0?Math.max(0,Math.round(e.boundingClientRect.bottom-e.intersectionRect.bottom)):0;apply()},{threshold:th});io.observe(se);
    /* el observador solo avisa si cambia la parte visible; si la ventana solo se desplaza, se vuelve a consultar */
@@ -4655,6 +4655,8 @@ window.__sheetFx={
    /* alto del encabezado del visor: se mide con el primer toque, cuando la ventana está en su sitio */
    document.addEventListener('pointerdown',function(e){if(!e.screenY)return;var t=Math.round(e.screenY-e.clientY);if(t<-400||t>400)return;if(clip===0&&t>=20&&t<=160&&(!T0f||Math.abs(t-T0f)<=45))T0=t;Pm=clip>0?-clip:t;apply()},true);
   })();
+  /* En un navegador normal, con el teclado abierto la parte visible puede quedar desplazada respecto del borde de la página: el buscador sigue a la parte visible */
+  (function(){if(window.top!==window.self||!window.visualViewport)return;var vv=window.visualViewport;function pan(){H.style.setProperty('--pvx-vt',Math.max(0,Math.round(vv.offsetTop))+'px')}vv.addEventListener('resize',pan);vv.addEventListener('scroll',pan);pan()})();
   setTimeout(ensure,350);
 })();
 function oxTablero(v,O,R){if(oxTv()!=='D')oxImOff();var D=oxTabData(O),tv=oxTv(),X=O.ox,body='',tb=X.tb||'res';
@@ -10207,6 +10209,6 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .head{margin-botto
 /* Compensación cuando el visor desplaza la ventana de la app */
 @media (max-width:640px){
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top{top:var(--pvx-clip,0px)!important}
-html body .pvx-sbf{top:var(--pvx-clip,0px)!important}
+html body .pvx-sbf{top:calc(var(--pvx-clip,0px) + var(--pvx-vt,0px))!important}
 }
 </style>
