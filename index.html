@@ -7178,7 +7178,7 @@ scan();
 </script>
 
 
-<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){addEventListener("load",function(){navigator.serviceWorker.register("sw.js").catch(function(){})})}</script>
+<script>if("serviceWorker" in navigator&&location.protocol!=="file:"){var hadCtl=!!navigator.serviceWorker.controller,rl=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!hadCtl||rl)return;rl=true;location.reload()});addEventListener("load",function(){navigator.serviceWorker.register("sw.js",{updateViaCache:"none"}).then(function(r){var chk=function(){try{r.update()}catch(e){}};document.addEventListener("visibilitychange",function(){if(document.visibilityState==="visible")chk()});addEventListener("online",chk);setInterval(chk,300000);chk()}).catch(function(){})})}</script>
 <script type="text/plain" id="oxm5html"><main class="st" id="st" data-t="cla">
 <div class="map" id="map"><svg id="ter" viewBox="0 0 100 60" preserveAspectRatio="xMidYMid slice" aria-hidden="true"></svg><div id="lmap"></div></div>
 <div class="top">
