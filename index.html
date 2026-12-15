@@ -11153,25 +11153,6 @@ html[data-oly][data-oly] .pvx-sh[aria-label="Buscar y filtrar"]{top:12px!importa
 html[data-oly][data-oly] .pvx-sh.on[aria-label="Buscar y filtrar"]{transform:none!important}
 }
 
-/* tarjeta de plazo visible en movil en todas las Disposiciones (reemplaza la barra) */
-@media(max-width:640px){
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sr,html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sr:not(:has(.pvx-lg:empty)){display:none!important}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .rg-w.pv-w>div:has(>.pv-kt){display:contents!important}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt{display:grid!important;margin:12px 0 4px}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt{grid-template-columns:repeat(4,minmax(0,1fr))!important;gap:0;border:1px solid var(--line,#E6E9ED);border-radius:14px;background:var(--surface);overflow:hidden;margin:12px 0 4px}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt .pv-tl{background:transparent!important;box-shadow:none;border-radius:0;padding:8px 2px;justify-items:center;text-align:center;border-left:1px solid var(--line,#E6E9ED)}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt .pv-tl:first-child{border-left:0}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt .pv-ti,html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt .pv-tl small{display:none}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt .pv-num{font-size:20px;color:var(--pc,var(--ink))}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt .pv-tn{font-size:11px}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt .pv-tl.on{box-shadow:inset 0 0 0 2px var(--pc)}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt{gap:0!important;border-radius:14px!important;border:1px solid var(--line,#E6E9ED)!important;background:var(--surface)!important}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt .pv-tl{background:transparent!important;background-color:transparent!important;border-radius:0!important;box-shadow:none!important;border:0!important;border-left:1px solid var(--line,#E6E9ED)!important}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt .pv-tl:first-child{border-left:0!important}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-kt .pv-tl.on{box-shadow:inset 0 0 0 2px var(--pc)!important;border-radius:12px!important}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-kt .pv-tl:not(.on){background:transparent!important}
-}
-
 /* Disposicion "Resumen 2x2": misma disposicion que Resumen en tarjetas, con las 4 tarjetas en 2x2 (solo movil) */
 .pfx2 .pvx-rg .pvx-sg.pfx-c2.ly-g button:nth-child(5){grid-column:1/-1}
 @media(max-width:640px){
