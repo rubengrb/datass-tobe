@@ -2070,7 +2070,7 @@ button.hm-it{cursor:pointer;border-radius:8px}button.hm-it:hover{background:var(
 </style>
 
 <header class="top"><div class="in">
-  <button class="menu" id="menu" type="button" aria-label="Abrir menú" aria-controls="side" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  <button class="menu" id="menu" type="button" aria-label="Abrir menú" aria-controls="side" aria-expanded="false"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h16M4 16h10"/></svg></button>
   <!-- ESCUDO: reemplazar el recuadro por la imagen oficial, por ejemplo <img src="escudo.svg" alt="Escudo del Perú" width="32" height="32"> -->
   <span class="crest" aria-hidden="true"></span>
   <span class="word">DATASS</span><span class="sep"></span>
@@ -2965,7 +2965,7 @@ document.addEventListener('touchstart',function(e){if(!mq.matches)return;var md=
 document.addEventListener('touchmove',function(e){if(!tgt||e.touches.length!==1)return;var dx=e.touches[0].clientX-sx,dy=e.touches[0].clientY-sy;if(!mode){if(Math.abs(dx)<8&&Math.abs(dy)<8)return;mode=(Math.abs(dy)>Math.abs(dx)&&dy>0&&(hz||atTop(e.target,tgt))&&!(e.target.closest&&e.target.closest('textarea,input,select,.leaflet-container')))?'drag':'x'}
  if(mode==='drag'){if(e.cancelable)e.preventDefault();dyc=dy;tgt.style.transition='none';tgt.style.transform='translateY('+dy+'px)'}},{passive:false});
 document.addEventListener('touchend',function(e){if(!tgt)return;var md=tgt;tgt=null;
- if(mode==='drag'){md.style.transition='transform .22s ease';if(dyc>110){md.style.transform='translateY(110%)';var sc=md.parentNode;setTimeout(function(){if(sc.id==='offM')offClose();else sc.dispatchEvent(new MouseEvent('click',{bubbles:true}));setTimeout(function(){md.style.transform='';md.style.transition=''},60)},200)}else md.style.transform='';return}
+ if(mode==='drag'){md.style.transition='transform .22s ease';if(dyc>110){md.style.transform='translateY(110%)';var sc=md.parentNode;if(sc.id==='offM'){offClose();return}setTimeout(function(){if(sc.id==='offM')offClose();else sc.dispatchEvent(new MouseEvent('click',{bubbles:true}));setTimeout(function(){md.style.transform='';md.style.transition=''},60)},200)}else md.style.transform='';return}
  if(mode==='x'){var t=e.changedTouches[0],dx=t.clientX-sx,dy=t.clientY-sy;if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy)*1.5&&!(e.target.closest&&e.target.closest('.od-tabs,.od-pills,textarea'))){var tb=[].slice.call(md.querySelectorAll('.od-tabs button')),i=tb.findIndex(function(b){return b.classList.contains('on')});if(i>-1){var n=tb[i+(dx<0?1:-1)];if(n)n.click()}}}},{passive:true});
 /* fotos: pellizco para ampliar, arrastrar al ampliar, deslizar para cambiar de foto */
 var Z={el:null,s:1,x:0,y:0,d0:0,s0:1,px:0,py:0,sx:0,sy:0};
@@ -4211,16 +4211,16 @@ window.offBQ=function(O,sy,R){var cm=function(m){return R.filter(function(r){ret
 /* Fila o tarjeta seleccionada: queda resaltada mientras su detalle está abierto y se apaga suave unos segundos después de cerrarlo */
 (function(){
  var sel=null,tm=null,SL='#vOff .pv-it[data-ov],#vOff tr[data-ov]';
- function clear(fade){[].forEach.call(document.querySelectorAll('#vOff .oxsel'),function(x){if(fade){x.classList.add('pvx-fade');setTimeout(function(){x.classList.remove('pvx-fade')},800)}x.classList.remove('oxsel')})}
- function paint(){if(!sel||document.body.getAttribute('data-oxcg')==='1'){clear();return}[].forEach.call(document.querySelectorAll(SL),function(x){x.classList.toggle('oxsel',x.getAttribute('data-ov')===sel)})}
- function arm(){clearTimeout(tm);tm=setTimeout(function(){if(!document.querySelector('.mscrim')){sel=null;clear(true)}},900)}
+ function clear(fade){[].forEach.call(document.querySelectorAll('#vOff .oxsel'),function(x){if(fade){x.classList.add('pvx-fade');setTimeout(function(){x.classList.remove('pvx-fade')},600)}x.classList.remove("oxsel")})}
+ function paint(inst){if(!sel||document.body.getAttribute('data-oxcg')==='1'){clear();return}[].forEach.call(document.querySelectorAll(SL),function(x){var on=x.getAttribute('data-ov')===sel;if(inst&&on&&!x.classList.contains('oxsel')){x.style.transition='none';x.classList.add('oxsel');void x.offsetWidth;requestAnimationFrame(function(){x.style.transition=''})}else x.classList.toggle('oxsel',on)})}
+ function arm(){clearTimeout(tm);tm=setTimeout(function(){if(!document.querySelector('.mscrim')){sel=null;clear(true)}},320)}
  document.addEventListener('click',function(e){var t=e.target;if(!t.closest)return;
   var c=t.closest(SL);
   if(c){if(document.body.getAttribute('data-oxcg')==='1')return;clearTimeout(tm);sel=c.getAttribute('data-ov');paint();return}
   if(t.closest('#offM,.mscrim,.nsx-p,#prefs,.prefs'))return;
   if(t.closest('#vOff,#side,.bnav,nav')){if(sel){clearTimeout(tm);sel=null;clear(true)}}
  },true);
- try{var v=document.getElementById('vOff');if(v)new MutationObserver(function(){if(sel)paint()}).observe(v,{childList:true,subtree:true})}catch(e){}
+ try{var v=document.getElementById('vOff');if(v)new MutationObserver(function(){if(sel)paint(true)}).observe(v,{childList:true,subtree:true})}catch(e){}
  var zp=null;
  document.addEventListener('pointerdown',function(e){var t=e.target;if(t&&t.closest&&t.closest(SL))zp={x:e.clientX,y:e.clientY,t:Date.now()}},true);
  document.addEventListener('click',function(e){var c=e.target&&e.target.closest&&e.target.closest(SL);if(!c||!c.matches('.pv-it'))return;c.classList.remove('pvx-tap');void c.offsetWidth;c.classList.add('pvx-tap');setTimeout(function(){c.classList.remove('pvx-tap')},560)},true);
@@ -4519,7 +4519,7 @@ window.__sheetFx={
  var V={
   perfil:function(){var p=OFFPR[OFFP],n=Object.keys(OFFPR).length;return{cls:'',h:head('Perfil'),b:'<div class="pfx-acc"><span class="pfx-av">'+ini(p.nom)+'</span><div><b>'+p.cargo+'</b><span>'+pmeta(p)+'</span></div></div>'+rw('perfiles','us','Cambiar de perfil',p.cargo+' · '+n+' perfiles')+rw('ajustes','sl','Ajustes','Apariencia y tarjetas')+rw('datos','rf','Datos','Restablecer registros y mapa')+rw('salir','lo','Cerrar sesión',p.nom)}},
   ajustes:function(){var th=lsg('datass.theme','auto'),bg=lsg('datass.ofbg2','blanco'),bc=lsg('datass.barc','combina'),dg=dgCur();if(bg!=='azul'&&bg!=='neutro')bg='blanco';
-   if(!phone()){var cw0=document.documentElement.dataset.width==='full'?'full':'centered',dp0=lsg('datass.dpan','moderno')==='clasico'?'clasico':'moderno',pm0=lsg('datass.pvm','cards')==='chips'?'chips':'cards';return{cls:'',h:head('Ajustes',1),b:'<p class="pfx-sc">Apariencia</p>'+ro('Tema','th',[['auto','Automático'],['light','Claro'],['dark','Oscuro']],th)+colRow()+ro('Fondo de página','bg',[['blanco','Blanco suave'],['neutro','Gris neutro'],['azul','Gris azulado']],bg)+ro('Ancho del contenido','cw',[['centered','Centrado'],['full','Completo']],cw0)+ro('Panel de detalle','dp',[['moderno','Moderno'],['clasico','Clásico']],dp0)+'<p class="pfx-sc">Letra</p>'+(Object.keys(FTL).forEach(ftLoad),'')+ftTiles(ftCur())+'<p class="pfx-sc">Bandeja de validación</p>'+ro('Disposición','ly',[['d','Actual'],['a','Alcance primero'],['b','Búsqueda primero'],['c','Resumen en tarjetas'],['g','Resumen 2×2']],lsg('datass.oly','d')).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+ro('Cómo ver los plazos','pm',[['cards','Tarjetas'],['chips','Etiquetas']],pm0)+ro('Barra de plazo','br',[['d','Actual'],['a','Filtrar al tocar'],['b','Filtrar con detalle'],['c','Barra alta con números']],lsg('datass.pvbar','d'))+'<div class="pfx-gap"></div>'+'<button type="button" class="pfx-rw" data-a="icono"><span class="pfx-ic">'+I(P.dr)+'</span><span class="pfx-tx"><b>Icono de Diagnóstico</b><span>'+DG.filter(function(o){return o[0]===dg})[0][1]+'</span></span>'+I(P.cr)+'</button>'+rw('tarjetas','cd','Tarjetas',cardSub())}}
+   if(!phone()){var cw0=document.documentElement.dataset.width==='full'?'full':'centered',dp0=lsg('datass.dpan','moderno')==='clasico'?'clasico':'moderno',pm0=lsg('datass.pvm','cards')==='chips'?'chips':'cards';return{cls:'',h:head('Ajustes',1),b:'<p class="pfx-sc">Apariencia</p>'+ro('Tema','th',[['auto','Automático'],['light','Claro'],['dark','Oscuro']],th)+colRow()+ro('Fondo de página','bg',[['blanco','Blanco suave'],['neutro','Gris neutro'],['azul','Gris azulado']],bg)+ro('Ancho del contenido','cw',[['centered','Centrado'],['full','Completo']],cw0)+ro('Panel de detalle','dp',[['moderno','Moderno'],['clasico','Clásico']],dp0)+'<p class="pfx-sc">Letra</p>'+(Object.keys(FTL).forEach(ftLoad),'')+ftTiles(ftCur())+'<p class="pfx-sc">Bandeja de validación</p>'+ro('Disposición','ly',[['d','Actual'],['a','Alcance primero'],['b','Búsqueda primero'],['c','Resumen en tarjetas'],['g','Resumen 2×2']],lsg('datass.oly','d')).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+ro('Cómo ver los plazos','pm',[['cards','Tarjetas'],['chips','Etiquetas']],pm0)+ro('Barra de plazo','br',[['d','Actual'],['a','Filtrar al tocar'],['b','Filtrar con detalle'],['c','Barra alta con números']],lsg('datass.pvbar','d'))+ro('Resumen','ov',[['b','Arriba'],['a','Bajo pestañas'],['c','Como base']],lsg('datass.ovw2','a'))+ro('Búsqueda','bs',[['d','Buscador y filtros'],['c','Un solo botón']],lsg('datass.pvbs','d'))+ro('Orden','sm',[['e','Enlaces'],['b','Botón']],smCur())+ro('Tarjeta','pc',[['c','Compacta'],['k','Clásica']],pcCur())+'<p class="pfx-sc">Barra</p>'+ro('Barra superior','bc',[['combina','Combinar con el fondo'],['rojo','Rojo institucional']],bc)+'<div class="pfx-gap"></div>'+'<button type="button" class="pfx-rw" data-a="icono"><span class="pfx-ic">'+I(P.dr)+'</span><span class="pfx-tx"><b>Icono de Diagnóstico</b><span>'+DG.filter(function(o){return o[0]===dg})[0][1]+'</span></span>'+I(P.cr)+'</button>'+rw('tarjetas','cd','Tarjetas',cardSub())}}
    return{cls:'',h:head('Ajustes',1),b:'<p class="pfx-sc">Apariencia</p>'+ro('Tema','th',[['auto','Automático'],['light','Claro'],['dark','Oscuro']],th)+colRow()+ro('Fondo de página','bg',[['blanco','Blanco suave'],['neutro','Gris neutro'],['azul','Gris azulado']],bg)+'<p class="pfx-sc">Letra</p>'+(Object.keys(FTL).forEach(ftLoad),'')+ftTiles(ftCur())+'<p class="pfx-sc">Bandeja</p>'+ro('Disposición','ly',[['d','Actual'],['a','Alcance primero'],['b','Búsqueda primero'],['c','Resumen en tarjetas'],['g','Resumen 2×2']],lsg('datass.oly','d')).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+ro('Resumen','ov',[['b','Arriba'],['a','Bajo pestañas'],['c','Como base']],lsg('datass.ovw2','a'))+ro('Búsqueda','bs',[['d','Buscador y filtros'],['c','Un solo botón']],lsg('datass.pvbs','d'))+ro('Barra de plazo','br',[['d','Actual'],['a','Filtrar al tocar'],['b','Filtrar con detalle'],['c','Barra alta con números']],lsg('datass.pvbar','d'))+ro('Orden','sm',[['e','Enlaces'],['b','Botón']],smCur())+ro('Tarjeta','pc',[['c','Compacta'],['k','Clásica']],pcCur())+'<p class="pfx-sc">Barra</p>'+ro('Barra superior','bc',[['combina','Combinar con el fondo'],['rojo','Rojo institucional']],bc)+ro('Íconos de la barra','ni',[['a','Líneas'],['c','Sólidos']],niCur())+ro('Barra inferior','nb',[['a','Compacta'],['c','Mínima']],navCur())+'<div class="pfx-gap"></div>'+'<button type="button" class="pfx-rw" data-a="icono"><span class="pfx-ic">'+I(P.dr)+'</span><span class="pfx-tx"><b>Icono de Diagnóstico</b><span>'+DG.filter(function(o){return o[0]===dg})[0][1]+'</span></span>'+I(P.cr)+'</button>'+rw('tarjetas','cd','Tarjetas',cardSub())}},
   perfiles:function(){return{cls:'pvx-pk',h:head('Cambiar de perfil',1),b:'<div class="pvx-sl" role="listbox" aria-label="Perfil">'+Object.keys(OFFPR).map(function(k){var p=OFFPR[k];return'<button type="button" role="option" aria-selected="'+(k===OFFP)+'" class="pvx-it'+(k===OFFP?' on':'')+'" data-a="pf" data-v="'+k+'"><span class="c pfx-in">'+ini(p.nom)+'</span><span class="pfx-tt"><b>'+p.cargo+'</b><span>'+pmeta(p)+'</span></span></button>'}).join('')+'</div>'}},
   tucolor:function(){var sh=ccSh(),hx=sh[CC.i];return{cls:'pfx-cf',h:head('Tu color',1),b:'<div class="pvx-cc"><input type="range" class="pvx-hue" min="0" max="359" value="'+CC.h+'" aria-label="Tono del color"><div class="pvx-cs" role="group" aria-label="Variantes del color">'+sh.map(function(x,i){return'<button type="button" class="pvx-cb'+(i===CC.i?' on':'')+'" data-a="csi" data-v="'+i+'" aria-pressed="'+(i===CC.i)+'" aria-label="Variante '+(i+1)+'" style="background:'+x+'"></button>'}).join('')+'</div><div class="pfx-pv pvx-cpv" style="'+ccVars(hx)+'"><div class="pfx-pt"><span class="on">Todo</span><span>Monitoreo</span><span>Cloración</span></div><div class="pfx-pb pvx-cpb"><small>Todo</small><div class="pfx-pr"><i style="flex:4;background:#B42318"></i><i style="flex:2;background:#B57A1F"></i><i style="flex:6;background:#1B7A4F"></i></div><div class="pfx-pl"><u style="--c:#B42318">4 vencidos</u><u style="--c:#B57A1F">2 por vencer</u><u style="--c:#1B7A4F">6 en plazo</u></div></div></div></div>',f:'<button type="button" class="pvx-ok" data-a="csok">Usar este color</button><button type="button" class="pvx-cl" data-a="back">Cancelar</button>'}},
@@ -4815,12 +4815,13 @@ window.__sheetFx={
  var oc=offClose;if(typeof oc!=='function')return;
  offClose=function(q){
   var o=document.getElementById('offM'),m=o&&o.querySelector('.modal'),a=arguments,t=this;
-  if(q||!m||o.dataset.out||!matchMedia('(min-width:641px)').matches||matchMedia('(prefers-reduced-motion:reduce)').matches)return oc.apply(t,a);
-  o.dataset.out='1';
+  var mob=!matchMedia('(min-width:641px)').matches,gest=mob&&m&&/translateY/.test(m.style.transform||'');
+  if(q||!m||o.dataset.out||matchMedia('(prefers-reduced-motion:reduce)').matches)return oc.apply(t,a);
+  o.dataset.out='1';if(gest)o.dataset.gest='1';
   m.style.setProperty('--zx',m.style.getPropertyValue('--zx')||'0px');
   m.style.setProperty('--zy',m.style.getPropertyValue('--zy')||'40px');
   o.classList.add('pvx-out');
-  setTimeout(function(){if(document.getElementById('offM')===o)oc.apply(t,a)},210);
+  setTimeout(function(){if(document.getElementById('offM')===o)oc.apply(t,a)},mob?(gest?230:270):210);
  };
 })();
 
@@ -4944,6 +4945,51 @@ window.__sheetFx={
   mo.observe(v,{childList:true,subtree:true});
   var tm=setTimeout(function(){mo.disconnect();busy=false},700);
  },true);
+})();
+
+/* ===== Fila "Filtros activos": entra y sale con suavidad (altura + desvanecido), sin saltos del contenido de abajo ===== */
+;(function(){
+ var v=document.getElementById('vOff');if(!v)return;
+ var rm=matchMedia('(prefers-reduced-motion:reduce)');
+ var DUR=320,EASE='cubic-bezier(.2,.8,.2,1)';
+ function live(){return v.querySelector('.bq-act:not(.oxg)')}
+ var had=!!live(),ord='0';
+ function keep(){var l=live();if(l)try{ord=getComputedStyle(l).order||'0'}catch(e){}}
+ function vis(n){return n&&n.getClientRects().length>0}
+ function grow(n){
+  if(rm.matches)return;
+  n.classList.add('oxgrow');
+  setTimeout(function(){
+   if(!n.isConnected||!vis(n)){n.classList.remove('oxgrow');return}
+   n.classList.remove('oxgrow');
+   var h=n.getBoundingClientRect().height,mt=getComputedStyle(n).marginTop;if(!h)return;
+   n.style.overflow='hidden';
+   var a=n.animate([{height:'0px',marginTop:'0px',opacity:0},{height:h+'px',marginTop:mt,opacity:1}],{duration:DUR,easing:EASE,fill:'backwards'});
+   a.onfinish=a.oncancel=function(){n.style.overflow='';keep()}
+  },70)
+ }
+ function shrink(par,next,old){
+  if(rm.matches||!par||!par.isConnected||!par.parentNode)return;
+  var w=document.createElement('div');w.className='oxgw';w.style.display='contents';
+  var g=old.cloneNode(true);g.classList.add('oxg');g.setAttribute('aria-hidden','true');g.style.pointerEvents='none';g.style.order=ord;
+  [].forEach.call(g.querySelectorAll('button,[tabindex]'),function(b){b.tabIndex=-1});
+  w.appendChild(g);par.parentNode.insertBefore(w,par);
+  var h=g.getBoundingClientRect().height,mt=getComputedStyle(g).marginTop;if(!h){w.remove();return}
+  g.style.overflow='hidden';
+  var a=g.animate([{height:h+'px',marginTop:mt,opacity:1},{height:'0px',marginTop:'0px',opacity:0}],{duration:DUR-60,easing:'cubic-bezier(.4,0,1,1)',fill:'forwards'});
+  a.onfinish=a.oncancel=function(){w.remove()}
+ }
+ try{new MutationObserver(function(recs){
+  var now=!!live();
+  if(!had&&now){had=true;grow(live());return}
+  if(had&&now&&!ord)keep();
+  if(had&&!now){
+   had=false;
+   for(var i=0;i<recs.length;i++){var r=recs[i];for(var j=0;j<r.removedNodes.length;j++){var n=r.removedNodes[j];if(n.nodeType!==1||n.classList.contains('oxg'))continue;var b=n.classList&&n.classList.contains('bq-act')?n:(n.querySelector&&n.querySelector('.bq-act'));if(b&&n===b){shrink(r.target,r.nextSibling,b);return}}}
+   return
+  }
+  had=now
+ }).observe(v,{childList:true,subtree:true})}catch(e){}
 })();
 function oxTablero(v,O,R){if(oxTv()!=='D')oxImOff();var D=oxTabData(O),tv=oxTv(),X=O.ox,body='',tb=X.tb||'res';
  if(tv==='A')body=oxAtt(D)+'<div class="ox-g2">'+oxEstado(D)+oxAvance(D)+'</div>'+oxCloroCard(D)+oxRepCard(O);
@@ -10842,7 +10888,7 @@ html[data-theme="dark"] body{--dt-modal-scrim:rgba(0,0,0,.5);--dt-modal-shadow:0
 /* Resaltado de fila de lista seleccionada y apagado suave */
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-lt .rgt tbody tr[data-ov].oxsel{background:color-mix(in srgb,var(--brand) 9%,transparent)!important}
 html body:has(#vOff:not([hidden])) .oxsel{transition:background-color .2s ease,box-shadow .2s ease,border-color .2s ease,transform .2s ease}
-html body:has(#vOff:not([hidden])) .pvx-fade{transition:background-color .6s ease,box-shadow .6s ease,border-color .6s ease,transform .6s ease!important}
+html body:has(#vOff:not([hidden])) .pvx-fade{transition:background-color .45s ease,box-shadow .45s ease,border-color .45s ease,transform .45s ease!important}
 
 /* Seleccionado: solo tinte de la paleta, sin borde ni anillo */
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it.oxsel{box-shadow:none!important;transform:none!important;background:color-mix(in srgb,var(--brand) 9%,var(--surface))!important}
@@ -11195,4 +11241,49 @@ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-bar 
 
 /* Selector Lista/Tarjetas: el fondo y la sombra del botón seleccionado cambian al instante (sin desvanecido) para que no parpadee cuando termina el deslizamiento */
 html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .atm-vt>button{transition-property:transform,color!important}
+
+/* Botones secundarios (Revisar, Observar, Cancelar...): con borde en reposo; al pulsar el borde se desvanece junto con el hundido (propuesta C) */
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it .pv-rv,html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) :is(#vOff,#offM,.in-ask) .btn:not(.primary):not(.link):not(.sm){transition-property:transform,background-color,border-color,color!important}
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it .pv-rv:active,html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) :is(#vOff,#offM,.in-ask) .btn:not(.primary):not(.link):not(.sm):active{border-color:transparent!important}
+
+/* Revisar en la vista Tabla: misma respuesta al pulsar que en las tarjetas (hundido, tinte y borde que se desvanece) */
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-lt .pv-rv{transition:transform var(--dt-dur-press,.12s) ease-out,background-color .18s ease,border-color .18s ease;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;cursor:pointer}
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-lt .pv-rv:active{transform:scale(var(--dt-press-sm));background:color-mix(in srgb,var(--dt-ink) var(--dt-press-wash),transparent)!important;border-color:transparent!important}
+@media (prefers-reduced-motion:reduce){html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-lt .pv-rv:active{transform:none}}
+
+/* Tarjetas de registro: estado pulsada / abierta (opción C): conserva la sombra, suma el borde del color de la paleta y un halo suave; fondo y textos sin tinte */
+html:root:root:root:root:root[data-pvcard] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it:is(.oxsel,:active:not(:has(.pv-rv:active))){border-color:var(--brand)!important;background:var(--surface)!important;box-shadow:inset 0 0 0 var(--dt-ring-w,2px) var(--brand),0 0 0 4px color-mix(in srgb,var(--brand) 14%,transparent),0 4px 14px rgba(20,30,45,.14)!important}
+html:root:root:root:root:root[data-pvcard="c"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it:is(.oxsel,:active:not(:has(.pv-rv:active))){box-shadow:inset 0 0 0 calc(var(--dt-ring-w,2px) - 1px) var(--brand),0 0 0 4px color-mix(in srgb,var(--brand) 14%,transparent),0 4px 14px rgba(20,30,45,.14)!important}
+html:root:root:root:root:root[data-pvcard] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it.oxsel :is(.pv-tx>b,.pvx-ga>div:first-child b){color:inherit!important;font-weight:inherit!important}
+
+/* Detalle del registro en móvil: el fondo oscuro aparece y se va con la misma suavidad y al mismo tiempo que la hoja (igual que Perfil y Filtros) */
+@keyframes pvxScrimIn{from{opacity:0}}
+@media (max-width:640px){
+ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #offM.mscrim:not(.od-dr){background:transparent!important;transition:none!important}
+ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #offM.mscrim:not(.od-dr)::before{content:"";position:absolute;inset:0;background:var(--dt-modal-scrim);animation:pvxScrimIn var(--dt-dur-scrim,.2s) ease-out backwards}
+ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #offM.mscrim:not(.od-dr) .modal.of-md{position:relative;z-index:1}
+ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #offM.pvx-out:not(.od-dr){animation:none!important;pointer-events:none}
+ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #offM.pvx-out:not(.od-dr)::before{animation:pvxScrimOut var(--dt-dur-sheet-out,.26s) ease-in both}
+ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #offM.pvx-out:not(.od-dr) .modal.of-md{animation:oxsout var(--dt-dur-sheet-out,.26s) var(--dt-ease-in,cubic-bezier(.4,0,1,1)) both!important}
+ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #offM.pvx-out[data-gest]:not(.od-dr) .modal.of-md{animation:none!important}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){#offM::before,#offM.pvx-out::before{animation:none!important}}
+
+/* Líneas de la tabla: toman un tono de la paleta elegida (como las líneas de Sift), en claro y oscuro */
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]){--dt-line-pal:color-mix(in srgb,var(--brand) 12%,var(--surface,#fff))}
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-lt .rgt :is(td,th){border-bottom-color:var(--dt-line-pal)!important}
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-lt .rgt tbody tr[data-ov]:not(:last-child){border-bottom-color:var(--dt-line-pal)!important}
+
+/* Tarjetas de registro: divisor y botón "Revisar" con el tono de la paleta (opción C); el contorno de la tarjeta queda neutro */
+html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-ls .pv-it :is(.pv-bt,.pvx-ga){border-color:color-mix(in srgb,var(--brand) 14%,var(--surface,#fff))!important}
+html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-ls .pv-it .pv-rv:not(:active){border-color:color-mix(in srgb,var(--brand) 26%,var(--surface,#fff))!important}
+
+/* Filtros activos: mientras se prepara su entrada permanece plegada */
+#vOff .bq-act.oxgrow{height:0!important;margin-top:0!important;overflow:hidden!important;opacity:0!important}
+
+/* Avatar del perfil en la barra superior (móvil y web): círculo con contorno y silueta de usuario en líneas (opción D); sigue la paleta, y en barra roja va en blanco */
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{font-size:0!important;line-height:0;position:relative;background:color-mix(in srgb,var(--brand) 10%,var(--surface,#fff))!important;color:var(--brand)!important;border:0!important;box-shadow:inset 0 0 0 1.5px var(--brand)!important}
+ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.5 20c.6-3.6 3.6-5.6 7.5-5.6s6.900 2 7.500 5.600'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.5 20c.6-3.6 3.6-5.6 7.5-5.6s6.900 2 7.500 5.600'/%3E%3C/svg%3E") center/contain no-repeat}
+ html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)!important}
+@media (max-width:640px){html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av::before{width:24px;height:24px}}
 </style>
