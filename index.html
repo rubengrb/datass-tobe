@@ -4511,6 +4511,9 @@ window.__sheetFx={
  function ftCur(){var v=lsg('datass.pvft','p');return FTL[v]?v:'p'}
  function ftApply(v){var h=document.documentElement;ftLoad(v);if(v==='p')h.removeAttribute('data-font');else h.setAttribute('data-font',v)}
  ftApply(ftCur());
+ /* Sin parpadeo de títulos: el encabezado de Offline espera a que la tipografía esté lista (máx. 1,2 s) antes de mostrarse */
+ ;(function(){var h=document.documentElement;if(!document.fonts||!document.fonts.ready)return;h.classList.add('pvx-fw');var fin=function(){h.classList.remove('pvx-fw')},t=setTimeout(fin,1200);
+  function chk(){document.fonts.ready.then(function(){requestAnimationFrame(function(){if(document.fonts.status==='loading'){chk();return}clearTimeout(t);fin()})})}chk()})();
  function ro(lb,k,items,cur){var n=items.reduce(function(a,t){return a+t[1].length},0),inl=items.length<=3&&(n<=22||(!phone()&&n<=44));return inl?'<div class="pvx-ro"><span>'+lb+'</span>'+seg(k,items,cur)+'</div>':'<div class="pvx-rg"><div class="pvx-ro pvx-rs"><span>'+lb+'</span></div>'+seg(k,items,cur,1)+'</div>'}
  function ftTiles(cur){var L=[['p','Poppins','Poppins'],['i','Inter','Inter'],['j','Jakarta','\'Plus Jakarta Sans\''],['d','DM Sans','\'DM Sans\''],['g','Grotesk','\'Space Grotesk\'']];return'<div class="pvx-fts" role="group" aria-label="Letra">'+L.map(function(t){return'<button type="button" data-a="ft" data-v="'+t[0]+'" aria-pressed="'+(t[0]===cur)+'" class="'+(t[0]===cur?'on':'')+'"><span style="font-family:'+t[2]+',sans-serif">Aa</span><em>'+t[1]+'</em></button>'}).join('')+'</div>'}
  function niCur(){return lsg('datass.navi','a')==='c'?'c':'a'}
@@ -7965,7 +7968,7 @@ body{
  --dt-touch:44px;--dt-r-pill:99px;--dt-r-sheet:26px;
  --dt-ring-w:2px;--dt-ring-off:2px;--dt-tint:8%;
  --dt-modal-r:24px;--dt-modal-close:44px;--dt-dur-pop:.36s;--dt-dur-pop-out:.2s;--dt-ease-pop:cubic-bezier(.16,1,.3,1);--dt-ease-pop-out:cubic-bezier(.5,0,.9,.4);--dt-dur-kid:.32s;--dt-kid-rise:12px;--dt-modal-scrim:rgba(20,20,18,.16);--dt-modal-shadow:0 10px 40px rgba(20,20,18,.14),0 0 0 1px rgba(20,20,18,.07);--dt-modal-shadow-up:0 -10px 40px rgba(20,20,18,.14),0 0 0 1px rgba(20,20,18,.07);
- --dt-search-border:var(--dt-line);--dt-search-shadow:0 1px 3px rgba(20,30,45,.12);--dt-press:.975;--dt-press-sm:.94;--dt-press-wash:5%;--dt-press-light:1.12;--dt-hover-light:1.06;
+ --dt-search-border:var(--dt-line);--dt-search-shadow:0 1px 3px rgba(20,30,45,.12);--dt-press:.975;--dt-press-row:.98;--dt-press-sm:.94;--dt-press-wash:5%;--dt-press-light:1.12;--dt-hover-light:1.06;
  --dt-spring:cubic-bezier(.2,1.3,.4,1);--dt-ease-out:cubic-bezier(.2,.8,.2,1);--dt-ease-in:cubic-bezier(.4,0,1,1);--dt-dur-sheet:.3s;--dt-dur-sheet-out:.26s;--dt-dur-scrim:.2s;--dt-dur-expand:.4s;--dt-dur-enter:.32s;--dt-stagger:.06s;--dt-dur-press:.08s;--dt-dur-spring:.4s;--dt-scrim:rgba(10,15,25,.42)
 }
 @keyframes oxsheet{from{transform:translateY(100%)}}
@@ -10953,7 +10956,7 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) tr.oxsel .pvx-pl b{font-
 @keyframes pvxTap{0%{outline:2px solid color-mix(in srgb,var(--brand) 45%,transparent);outline-offset:0}100%{outline:2px solid transparent;outline-offset:10px}}
 html body:has(#vOff:not([hidden])) .pv-it.pvx-tap{animation:pvxTap .5s ease-out}
 @media (max-width:640px){html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-lt .rgt tbody tr[data-ov]{transition:transform .22s cubic-bezier(.34,1.56,.64,1),background .12s}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-lt .rgt tbody tr[data-ov]:active{transform:scale(.98)}}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-lt .rgt tbody tr[data-ov]:active{transform:scale(var(--dt-press-row))}}
 @keyframes pvxZoomIn{0%{opacity:0;transform:translate(var(--zx,0px),var(--zy,0px)) scale(.3)}35%{opacity:1}100%{opacity:1;transform:none}}
 @media (prefers-reduced-motion:reduce){.pv-it.pvx-tap{animation:none!important}}
 
@@ -11504,11 +11507,12 @@ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #side .tcnt.ox
 @media (max-width:640px){html:root:root:root:is([data-pvcard="f"],[data-pvcard="k"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-so{margin-bottom:6px}}
 
 /* Botón de menú de la barra superior (web): al pasar el cursor, la línea corta se alarga con un rebote suave; al pulsar se hunde */
+.top .menu .ml1{transform-origin:4px 8px;transition:transform .34s cubic-bezier(.34,1.56,.64,1)}
 .top .menu .ml2{transform-origin:4px 16px;transition:transform .34s cubic-bezier(.34,1.56,.64,1)}
 .top .menu{transition:transform .14s ease}
 .top .menu:active{transform:scale(.93)}
-@media (hover:hover){.top .menu:hover .ml2{transform:scaleX(1.6)}}
-@media (prefers-reduced-motion:reduce){.top .menu .ml2,.top .menu{transition:none}}
+@media (hover:hover){.top .menu:hover .ml1{transform:scaleX(.625)}.top .menu:hover .ml2{transform:scaleX(1.6)}}
+@media (prefers-reduced-motion:reduce){.top .menu .ml1,.top .menu .ml2,.top .menu{transition:none}}
 
 /* Botón «Filtros» de la Bandeja en web: mismo estilo que el botón de filtros del móvil (borde con tinte de la paleta, esquinas de 14 px y sombra suave) */
 @media (min-width:641px){
@@ -11543,4 +11547,31 @@ html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv
 /* Detalle (panel): el ícono de cada sección toma el color de su estado (antes quedaba blanco sobre gris claro y no se veía) */
 html:not([data-dpan="clasico"]) #offM.od-dr .od-ic{color:var(--c)!important}
 html:not([data-dpan="clasico"]) #offM.od-dr .od-ic svg{stroke:currentColor}
+
+/* Web: Filtros y Ordenar usan el mismo tono neutro y sombra que el buscador (no la paleta) */
+@media (min-width:641px){
+html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-w :is(.bq-fb:not(.on),.pvx-wso){border-color:var(--dt-search-border)!important;box-shadow:var(--dt-search-shadow)!important}
+html[data-theme="dark"]:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-w :is(.bq-fb:not(.on),.pvx-wso){border-color:var(--dt-search-border)!important;box-shadow:var(--dt-search-shadow)!important}
+}
+
+/* Web: Ordenar se hunde al pulsar igual que Filtros (mismo token de presión y mismo fondo) */
+html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-w .pvx-wso:active{transform:scale(var(--dt-press,.975))!important;background:var(--surface2)!important}
+
+/* Tarjetas (con foto y compactas): al pulsar se hunde con el mismo lavado gris que las listas (antes un fondo blanco fijo lo anulaba) */
+html:root:root:root:root:root:root[data-pvcard] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it:active:not(.oxsel):not(:has(.pv-rv:active)){background:color-mix(in srgb,var(--ink) var(--dt-press-wash),var(--surface))!important;transform:scale(var(--dt-press,.975))}
+html:root:root:root:root:root:root[data-pvcard] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it:active:not(.oxsel):not(:has(.pv-rv:active)) .pvx-fp{filter:brightness(calc(100% - var(--dt-press-wash)))}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it .pvx-fp{transition:filter .14s ease}
+
+/* Tabla (web): al pulsar se hunde igual que en el celular (mismo escalado y rebote) */
+@media (min-width:641px){html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-lt .rgt tbody tr[data-ov]{transition:transform .22s cubic-bezier(.34,1.56,.64,1),background .12s}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-lt .rgt tbody tr[data-ov]:active{transform:scale(var(--dt-press-row))}}
+@media (prefers-reduced-motion:reduce){html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-lt .rgt tbody tr[data-ov]:active{transform:none}}
+
+/* Sin parpadeo de títulos: mientras carga la tipografía el encabezado de Offline permanece oculto y aparece con un breve fundido */
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .head{transition:opacity .2s ease}
+html.pvx-fw body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .head{opacity:0}
+@media (prefers-reduced-motion:reduce){html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .head{transition:none}}
+
+/* El título no se anima al reconstruirse la pantalla (antes volvía a entrar con fundido cuando terminaba de cargar el contenido) */
+html body:not([data-oxcg="1"]) #vOff.pvx-pgin>.head{animation:none!important}
 </style>
