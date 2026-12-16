@@ -11479,4 +11479,7 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-vm:focus-visi
 
 /* Tarjeta con foto, 1 por fila: en pantallas grandes pasa a columnas automáticas (en el móvil sigue 1 por fila) */
 @media (min-width:641px){html:root:root:root[data-pvcard="f"][data-pvfc="1"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-ls{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))!important}}
+
+/* Contador de la Bandeja en el menú lateral: toma el color de la paleta elegida (antes rojo fijo) */
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #side .tcnt.oxbd{background:var(--brand)!important;color:var(--brand-ink,#fff)!important}
 </style>
