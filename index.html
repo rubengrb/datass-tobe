@@ -11396,14 +11396,14 @@ html:root:root:root[data-pvcard="f"]:not([data-pvfc="1"]) body:has(#vOff:not([hi
 html:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-r.pvx-ma.pvx-mt{grid-template-columns:70px minmax(68px,.85fr) minmax(108px,1.3fr) 64px;column-gap:6px}
 
 /* Barra superior: ícono de perfil con tamaño normalizado en Offline */
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip,html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:32px;height:32px;min-width:32px}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av svg{width:18px;height:18px}
+@media (max-width:640px){html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip,html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:32px;height:32px;min-width:32px}
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av svg{width:18px;height:18px}}
 /* Tarjeta Con foto: sin círculo de estado (ya lo dicen el color y el texto); actividad como segunda etiqueta arriba a la derecha en 1 por fila */
 html:root:root:root[data-pvcard="f"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-fp>.pvx-fi{display:none!important}
 html:root:root:root[data-pvcard="f"][data-pvfc="1"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-fp>.pvx-fa{display:flex;align-items:center;gap:4px;position:absolute;top:10px;right:10px;max-width:46%;padding:3px 9px;border-radius:12px;background:rgba(20,30,45,.55);color:#fff;font-size:12px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html:root:root:root[data-pvcard="f"][data-pvfc="1"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-fa svg{width:14px;height:14px;flex:none}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip{width:32px!important;min-width:32px!important;height:32px!important}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:32px!important;height:32px!important}
+@media (max-width:640px){html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip{width:32px!important;min-width:32px!important;height:32px!important}
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:32px!important;height:32px!important}}
 
 /* Color propio claro: la letra y los íconos sobre el color de la paleta pasan a oscuros cuando hace falta para que se lean */
 html:root[data-barc="rojo"]{--bar-ink:var(--brand-ink,#fff)}
@@ -11482,4 +11482,10 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-vm:focus-visi
 
 /* Contador de la Bandeja en el menú lateral: toma el color de la paleta elegida (antes rojo fijo) */
 html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #side .tcnt.oxbd{background:var(--brand)!important;color:var(--brand-ink,#fff)!important}
+
+/* Barra superior «Color de la paleta» en web: toma el color de la paleta elegida (antes quedaba en el rojo base) */
+@media (min-width:641px){html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top{background:var(--pal-bar,#C8102E)!important}}
+
+/* Escudo con la barra «Color de la paleta» en web: toma el color del texto de la barra (antes quedaba del mismo color que la barra y no se veía con paletas claras) */
+@media (min-width:641px){html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .crest{background:var(--bar-ink,#fff)!important}}
 </style>
