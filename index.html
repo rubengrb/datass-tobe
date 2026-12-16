@@ -4513,7 +4513,7 @@ window.__sheetFx={
  function seg(k,items,cur,c2){return'<div class="pvx-sg'+(c2?' pfx-c2':'')+'" role="group">'+items.map(function(t){return'<button type="button" data-a="'+k+'" data-v="'+t[0]+'" aria-pressed="'+(t[0]===cur)+'" class="'+(t[0]===cur?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>'}
  function colRow(){return '<div class="pvx-ro"><span>Color</span><div class="pfx-pal" role="group" aria-label="Color de la app">'+PAL.map(function(p){return'<button type="button" class="pfx-ps'+(p[0]===palCur()?' on':'')+'" data-a="pal" data-v="'+p[0]+'" aria-label="'+p[1]+'" aria-pressed="'+(p[0]===palCur())+'" style="--pc:'+p[2]+'"><b>'+I('M5 12.500l4.500 4.500L19 7.500')+'</b></button>'}).join('')+'<button type="button" class="pfx-ps pvx-pcu'+(palCur()==='custom'?' on':'')+'" data-a="tucolor" aria-label="Tu color" style="--pc:'+(palcOk()||'transparent')+'"><b'+(palcOk()?'':' class="pvx-pcg"')+'>'+I('M5 12.500l4.500 4.500L19 7.500')+'<i class="pvx-pcb">'+I('M4 20h4L19 9l-4-4L4 16zM13.500 6.500l4 4')+'</i></b></button></div></div>'}
  var CC={h:160,i:1};
- function ccSh(){return[hsl2hx(CC.h,72,32),hsl2hx(CC.h,72,42),hsl2hx(CC.h,72,54)]}
+ function ccSh(){var L=60;while(L>24&&crat(hsl2hx(CC.h,72,L),'#ffffff')<3.2)L--;L=Math.max(L,30);return[hsl2hx(CC.h,72,L-16),hsl2hx(CC.h,72,L-8),hsl2hx(CC.h,72,L)]}
  function ccDark(){var h=document.documentElement,t=h.getAttribute('data-theme');return t==='dark'||(t!=='light'&&window.matchMedia&&matchMedia('(prefers-color-scheme:dark)').matches)}
  function ccVars(hx){var tk=palTok(hx),t=ccDark()?tk.d:tk.l;return'--brand:'+t.brand+';--brand-soft:'+t.soft+';--brand-ink:'+t.ink}
  function ccUpd(s){var sh=ccSh(),bt=s.querySelectorAll('.pvx-cb');[].forEach.call(bt,function(b,i){b.style.background=sh[i];b.classList.toggle('on',i===CC.i);b.setAttribute('aria-pressed',i===CC.i)});var pv=s.querySelector('.pvx-cpv');if(pv)pv.setAttribute('style',ccVars(sh[CC.i]));ccVars(sh[CC.i]).split(';').forEach(function(d){var k=d.split(':');s.style.setProperty(k[0],k[1])});s.style.setProperty('--dt-brand','var(--brand)');s.style.setProperty('--dt-brand-soft','color-mix(in srgb,var(--brand) 10%,var(--dt-surface))')}
@@ -11362,4 +11362,13 @@ html:root:root:root:root:root:is([data-pvcard="k"],[data-pvcard="f"]) body:has(#
 /* Las tarjetas de registro no dependen del ajuste global "Tarjetas": esquinas y relleno propios de cada tarjeta */
 html:root:root:root[data-pvcard="c"][data-ofbg="blanco"]:not([data-theme="dark"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-ls .pv-it{border-radius:16px!important;padding:16px!important}
 html:root:root:root[data-pvcard="k"][data-ofbg="blanco"]:not([data-theme="dark"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-ls .pv-it{border-radius:20px!important;padding:16px!important}
+/* Espacio del título en celular: 20 px bajo la cabecera y 34 px hasta el buscador */
+@media (max-width:640px){
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff.vwrap{row-gap:21px}
+html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff.vwrap>.head{margin-top:12px}
+}
+
+/* Tu color: la barra muestra exactamente los tonos que se obtienen; el aro de la primera variante no se corta */
+.pfx2 .pvx-hue{background:linear-gradient(90deg,hsl(0,72%,46%) 0.0%,hsl(30,72%,46%) 8.4%,hsl(60,72%,46%) 16.7%,hsl(90,72%,46%) 25.1%,hsl(120,72%,46%) 33.4%,hsl(150,72%,46%) 41.8%,hsl(180,72%,46%) 50.1%,hsl(210,72%,46%) 58.5%,hsl(240,72%,46%) 66.9%,hsl(270,72%,46%) 75.2%,hsl(300,72%,46%) 83.6%,hsl(330,72%,46%) 91.9%,hsl(359,72%,46%) 100%)}
+.pfx2 .pvx-cs{padding:4px 0 4px 4px}
 </style>
