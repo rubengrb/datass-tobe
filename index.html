@@ -2395,6 +2395,12 @@ function offInit(){if(OFF)return OFF;
  var users=[['Luis Quispe Mamani','41253876','lquispe','Operador','ANCASH'],['Rosa Huamán Cruz','09876543','rhuaman','Responsable del ATM','CUSCO'],['Jorge Torres Salas','40987123','jtorres','Operador','PUNO'],['Marta Ríos Pinedo','42310765','mrios','Operador','SAN MARTÍN'],['Carlos Díaz León','28764512','cdiaz','Operador','CAJAMARCA'],['Elena Vargas Soto','44120987','evargas','Operador','HUANCAVELICA'],['Pedro Ccori Apaza','43982017','pccori','Operador','CUSCO'],['Ana Flores Rojas','45671230','aflores','Operador','ANCASH'],['Carmen Rojas Vera','46012384','crojas','Equipo del ATM','ANCASH'],['Luis Cárdenas','10234678','lcardenas','Jefe inmediato del ATM','CAJAMARCA'],['Gladys Torres','07654321','gtorres','Especialista PNSR','CAJAMARCA'],['Milagros Paredes','06543210','mparedes','Funcionario DS','CAJAMARCA']].map(function(u){return{nom:u[0],dni:u[1],mail:u[2]+'@'+(/PNSR|DS/.test(u[3])?'mvcs.gob.pe':'datass.pe'),cargo:u[3],dep:u[4]}});
  var aud=[[2,'validacion','Rosa Huamán Cruz','validó el registro R-1042 de Huancané','Registro de Jorge Torres Salas. Cloro dentro de rango.'],[5,'carga','Luis Cárdenas','aprobó a Marta Ríos Pinedo en el sistema Lamas','Cumplía los requisitos: reservorio registrado y padrón completo.'],[20,'sync','Rosa Huamán Cruz','avisó a Pedro Ccori Apaza que tiene registros sin enviar','Aviso enviado al móvil del operador: 2 registros sin enviar.'],[26,'validacion','Rosa Huamán Cruz','observó el registro R-1044 de Chota','Motivo: «Falta la foto del punto de muestreo.»'],[30,'reportes','Gladys Torres','exportó el reporte «Cloro por sistema» a CSV','Archivo con 8 sistemas del ámbito de la persona.'],[48,'usuarios','Administrador DATASS','registró a Ana Flores Rojas como Operador','Rol Operador asignado automáticamente por el cargo.'],[52,'anulacion','Rosa Huamán Cruz','aprobó la anulación del registro R-1060 de Chota','Motivo del operador: «Visita en otro sistema.»'],[75,'validacion','Luis Cárdenas','validó el registro R-1049 de Cajabamba','Registro de la Responsable del ATM, validado por su jefe inmediato.'],[100,'carga','Rosa Huamán Cruz','aprobó a Jorge Torres Salas en el sistema Huancané','Cumplía los requisitos.']].map(function(e,k){return{h:e[0],n:k,tipo:e[1],quien:e[2],texto:e[3],det:e[4]}});
  var sx={};try{sx=JSON.parse(localStorage.getItem('datass.offx')||'{}')||{}}catch(e){}
+ (function(){var N=['Rosario Mendoza Alva','Víctor Huanca Choque','Julia Pinedo Saldaña','Segundo Vásquez Cubas','Nelly Ccente Huamán','Edgar Quispe Ttito','Teófilo Maguiña Rosales','Hilda Coila Mamani','Wilder Tuanama Sangama','Doris Cieza Bustamante','Fredy Taipe Matamoros','Yolanda Huallpa Condori','Percy Cadillo Espinoza','Rufina Apaza Ticona','Lady Ishuiza Tapullima','Gilmer Tarrillo Rojas','Máximo Ñahui Paytán','Nilda Champi Quispe','Santiago Melgarejo Vega','Wilfredo Yucra Calsín','Roger Salas Pinchi','Elita Idrogo Campos','Zenón Escobar Lizana','Lucio Mamani Auccapuma','Graciela Obregón Flores','Eusebio Larico Quea','Karina Shupingahua Ríos','Elmer Guevara Díaz','Paulina Soto Riveros','Abelardo Puma Huillca','Delia Tarazona León','Benita Chambi Luque','Jhony Amasifuén Cachique','Orfelinda Burga Medina','Marcelino Ramos Crispín','Felícitas Cusi Yupanqui','Rómulo Alegre Milla','Saturnino Parí Humpiri'],
+  D=['ANCASH','PUNO','SAN MARTÍN','CAJAMARCA','HUANCAVELICA','CUSCO'],B={};asg.forEach(function(o){if(!B[o.dep])B[o.dep]=o.nom});
+  N.forEach(function(n,k){var d=D[k%6],ss=sys.filter(function(s){return s.dep===d}),q=Math.floor(k/6);if(!ss.length)return;var pick=ss.length>1&&q%3===2?ss.slice(0,2):[ss[q%ss.length]];
+   asg.push({id:'p'+(k+1),nom:n,dep:d,dm:1,b:B[d],sist:pick.map(function(s,j){var h=6+(k*7)%60,r=[h,'Registrado en el formulario de asignación'];
+    if(oxReq(s))return{s:s.id,est:'No cumple',hist:[r]};if((q+j+k)%4===1)return{s:s.id,est:'Por aprobar',hist:[r]};
+    return{s:s.id,est:'Aprobado',hist:[[h+150,r[1]],[h+120,'Aprobado por '+(d==='ANCASH'||d==='CAJAMARCA'?'Luis Cárdenas':'Administrador DATASS')]]}})})})})();
  (sx.asg||[]).forEach(function(a){var o=asg.find(function(x){return x.id===a.id});if(o&&a.sist)o.sist=a.sist});
  (sx.usr||[]).slice().reverse().forEach(function(u){users.unshift(u)});
  tec.forEach(function(t){if(sx.tec&&sx.tec[t.op])t.av=true});
@@ -2715,7 +2721,7 @@ function oxM5Series(D,act){var K=['mon','clo','lyd','mnt','alc'],rs=D.R.filter(f
 function oxM5Data(D,O){var K=['mon','clo','lyd','mnt','alc'],ll=[],PF=OFFPR[OFFP],can=function(r){if(!PF.val)return true;if(r.op===PF.nom)return false;var sy=D.SY.filter(function(z){return z.s.nom===r.sis})[0];return!!sy&&O.asg.some(function(o){return o.nom===r.op&&o.sist.some(function(y){return y.s===sy.s.id&&y.est==='Aprobado'})})},SY=D.SY.map(function(x){var s=x.s,a={},fpid={},ids={},ev={};
   K.forEach(function(k,m){var rs=D.RP.filter(function(r){return r.sis===s.nom&&r.mod===m&&can(r)}),pv=rs.filter(offRevb).length,fp=D.R.filter(function(r){return r.sis===s.nom&&r.mod===m&&offFp(r)&&can(r)}).sort(function(p,q){return offT(q)-offT(p)});
    a[k]=[Math.max(rs.length,pv),Math.max(pv,fp.length),fp.length];if(fp[0])fpid[k]=fp[0].id;var seen={},li=[];fp.forEach(function(r){seen[r.id]=1;li.push({id:r.id,f:true})});rs.filter(offRevb).forEach(function(r){if(!seen[r.id]){seen[r.id]=1;li.push({id:r.id,f:false})}});ids[k]=li;var r0=li[0]&&D.R.filter(function(r){return r.id===li[0].id})[0];ev[k]=r0?{cl:m===0&&r0.pts&&r0.pts.length?Math.min.apply(null,r0.pts.map(function(q){return q.v})):null,fo:r0.fotos?r0.fotos.length:null,ag:r0.cont?!!r0.cont[0]:null}:null});
-  var any=K.some(function(k){return a[k][0]>0}),rc=oxLast(s.nom),c=OXIMC[s.cp],op=O.asg.filter(function(o){return o.sist.some(function(y){return y.s===s.id&&y.est==='Aprobado'})}).map(function(o){return o.nom});
+  var any=K.some(function(k){return a[k][0]>0}),rc=oxLast(s.nom),c=OXIMC[s.cp],op=O.asg.filter(function(o){return !o.dm&&o.sist.some(function(y){return y.s===s.id&&y.est==='Aprobado'})}).map(function(o){return o.nom});
   return{id:String(s.id),sid:s.id,n:s.cp,full:s.nom,d:oxDn(s.dep),cl:(x.w==null||!any)?null:x.w,out:!!x.o&&any,op:op.length?op.join(', '):'sin operador aprobado',rc:rc?rc.id:null,ll:c||null,a:a,fpid:fpid,ids:ids,ev:ev}});
  var pl=SY.filter(function(y){return y.ll});if(pl.length){var la=pl.map(function(y){return y.ll[0]}),lo=pl.map(function(y){return y.ll[1]}),a0=Math.min.apply(null,la),a1=Math.max.apply(null,la),o0=Math.min.apply(null,lo),o1=Math.max.apply(null,lo);pl.forEach(function(y){y.u=o1>o0?(y.ll[1]-o0)/(o1-o0):.5;y.v=a1>a0?1-(y.ll[0]-a0)/(a1-a0):.5})}
  var OP=O.tec.filter(function(t){return offIn(t.dep)}).map(function(t){return{n:t.op,s:oxDn(t.dep),q:t.n,h:t.h,av:!!t.av}});
@@ -3068,9 +3074,9 @@ setTimeout(function(){
      row.innerHTML='<div class="oxh"><button type="button" class="oxn" aria-expanded="false" aria-label="Ver detalle de '+nb.textContent.replace(/"/g,'')+'"><span class="oxnn">'+nb.innerHTML+'</span><svg class="oxcv" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button><span class="oxsl"></span></div>'+(bl?bl.outerHTML:'')+'<div class="oxdt"><div class="oxdi">'+det+'</div></div>';
      var sl=row.querySelector('.oxsl');if(btn)sl.appendChild(btn);else if(pill)sl.appendChild(pill);
      if(lk){lk.className='ox-lk oxhi';lk.setAttribute('aria-label','Ver historial');lk.setAttribute('title','Ver historial');lk.innerHTML=ic('hist');row.querySelector('.oxh').appendChild(lk)}})}
-   var ops=O.asg.filter(function(o){return offIn(o.dep)&&offOpOk(o.nom)}),ns=0,np=0;ops.forEach(function(o){ns+=o.sist.length;np+=o.sist.filter(function(x){return x.est==='Por aprobar'}).length});
-   var kp=document.createElement('div');kp.className='oxk';kp.innerHTML='<div><b>'+ops.length+'</b><span>Operadores</span></div><div><b>'+ns+'</b><span>Sistemas</span></div><div'+(np?' class="w"':'')+'><b>'+np+'</b><span>Por aprobar</span></div>';
-   var old=v.querySelector('.oxk');if(old)old.remove();two.before(kp);
+   var ops=O.asg.filter(function(o){return offIn(o.dep)&&offOpOk(o.b||o.nom)}),ns=0,np=0;ops.forEach(function(o){ns+=o.sist.length;np+=o.sist.filter(function(x){return x.est==='Por aprobar'}).length});
+   var KP=function(k,icn,n,t,cl,kc){return'<div class="kpi bump" style="--i:'+k+';--kc:'+kc+'"><div class="ic">'+ic(icn)+'</div><div><b class="num'+(cl?' '+cl:'')+'">'+n+'</b><span>'+t+'</span></div></div>'},kp=document.createElement('section');kp.className='kpis ox-k3 ox-kp';kp.innerHTML=KP(0,'ppl',ops.length,'Operadores','','#2563A8')+KP(1,'pin',ns,'Sistemas','','#C8102E')+KP(2,'warn',np,'Por aprobar',np?'w':'','var(--warn)');
+   var old=v.querySelector('.ox-kp,.oxk');if(old)old.remove();two.before(kp);
    ST.body=tmp.innerHTML;ST.opId=O.ox.op;r.remove();two.classList.add('ox-one');fillOp();if(window.oxCargaL)window.oxCargaL(v,O,two,ops)}}
  OXA.op=function(d){var O=offInit();O.ox.op=d.id;offRender();var ov=document.querySelector('.oxmo[data-oxm="op"]');if(!ov)open('op',ST.hd,ST.sub,ST.body);fillOp()};
  OXA.hist=function(d){var O=offInit(),k=d.k,rows=null,nom='',sis='';O.asg.forEach(function(o){o.sist.forEach(function(x){if(o.id+'-'+x.s===k){rows=x.hist;nom=o.nom;sis=O.sys[x.s].nom}})});if(!rows)return;
@@ -3252,9 +3258,10 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.syt=function(d){var
   if(sy.length>1)FD.push(['s','Sistema','',op1(sy,short)]);
   if(op.length>1)FD.push(['o','Operador','',op1(op)]);
   FD.push(['d','Fechas',30,PER.map(function(p){return[String(p[0]),p[1]]})]);
+  if(!S.dep)S.prov='';if(!S.prov)S.dist='';
   var PQ={7:'Últimos 7 días',30:'Últimos 30 días',90:'Últimos 90 días',9999:'Todo el historial'},
    dq={id:'dv',q:S.q,quick:{k:'d',l:'Periodo',cur:String(S.d),def:'30',o:PER.map(function(p){return[String(p[0]),PQ[p[0]]]})},
-    fields:FD.filter(function(d){return d[0]!=='d'}).map(function(d){return{k:d[0],l:d[1],o:d[3],cur:String(S[d[0]]),def:''}})},
+    fields:FD.filter(function(d){return d[0]!=='d'}).map(function(d){return{k:d[0],l:d[1],o:d[3],cur:String(S[d[0]]),def:'',dis:BQDEP(d[0],S)}})},
    dad={put:function(m,cq){var X=st(offInit());if(m.dep!==undefined&&m.dep!==X.dep&&m.prov===X.prov)m.prov='';if(m.prov!==undefined&&m.prov!==X.prov&&m.dist===X.dist)m.dist='';Object.keys(m).forEach(function(k){X[k]=(k==='d')?+m[k]:m[k]});if(cq)X.q='';offRender()},q:function(x){st(offInit()).q=x;offRender()}},
    bq=BQ.ui(dq,dad);
   var fl='<div class="bq" data-id="dv"><div class="rg-tb dv-tb2 bq-tb"><label class="atm-s">'+ic('search')+'<input id="dvQ" type="search" placeholder="Buscar registro, sistema…" value="'+offE(S.q)+'" aria-label="Buscar"></label>'+bq.btn+'</div>'+bq.quick+bq.adv+bq.act+'</div>';
@@ -3684,6 +3691,9 @@ window.BQ=(function(){
  function cur(d){var o={};flds(d).forEach(function(f){o[f.k]=String(f.cur)});return o}
  function defs(d){var o={};flds(d).forEach(function(f){o[f.k]=String(f.def)});return o}
  function st(id){return ST[id]||(ST[id]={open:0,saving:0})}
+ window.__bqAnimate=function(sk){Object.keys(sk).forEach(function(id){var nb=document.querySelector('#vOff .bq[data-id="'+id+'"] .bq-fb'),o=sk[id];if(!nb)return;var n={on:nb.classList.contains('on'),ex:nb.getAttribute('aria-expanded')};if(n.on===o.on&&n.ex===o.ex)return;nb.classList.toggle('on',o.on);nb.setAttribute('aria-expanded',o.ex);nb.style.transition='none';void nb.offsetWidth;nb.style.transition='';requestAnimationFrame(function(){nb.classList.toggle('on',n.on);nb.setAttribute('aria-expanded',n.ex)})})};
+ window.BQDEP=function(k,S){return k==='prov'?!S.dep:k==='dist'?!S.prov:false};
+ window.__bqReset=function(){Object.keys(ST).forEach(function(k){ST[k].open=0});[].forEach.call(document.querySelectorAll('.bq-adv.open'),function(p){p.classList.remove('open')});[].forEach.call(document.querySelectorAll('.bq-fb[aria-expanded="true"]'),function(b){b.setAttribute('aria-expanded','false')})};
  function cust(id){try{return JSON.parse(localStorage.getItem('datass.ofv.'+id)||'[]')}catch(e){return[]}}
  function save(id,a){try{localStorage.setItem('datass.ofv.'+id,JSON.stringify(a))}catch(e){}}
  function lab(f,v){var x=f.o.filter(function(y){return String(y[0])===String(v)})[0];return x?x[1]:String(v)}
@@ -3693,10 +3703,10 @@ window.BQ=(function(){
    (s.saving?'<span class="bq-vf"><input class="bq-vn" maxlength="32" placeholder="Nombre de la vista" aria-label="Nombre de la vista"><button type="button" class="bq-b pr" data-bq="vok">Guardar</button><button type="button" class="bq-b" data-bq="vno">Cancelar</button></span>':
    '<button type="button" class="bq-lk" data-bq="vsave"'+(none?' disabled title="Aplica algún filtro para guardar una vista"':dup?' disabled':'')+'>'+ic('plus')+'Guardar vista actual</button>')}
  function ui(d,ad){LAST[d.id]=d;AD[d.id]=ad;var s=st(d.id),F=flds(d),act=F.filter(function(f){return String(f.cur)!==String(f.def)}),n=act.length,
-  chips=act.map(function(f){return[f.k,lab(f,f.cur)]});if(d.q)chips.unshift(['q','Búsqueda: '+d.q]);
-  var btn='<button type="button" class="bq-fb'+(n?' on':'')+'" data-bq="tog" aria-expanded="'+(!!s.open)+'" aria-controls="bqa-'+E(d.id)+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+FUN+'</svg>Filtros'+(n?'<span class="fn">'+n+'</span>':'')+'</button>';
+  chips=act.map(function(f){var v=lab(f,f.cur),n=f.cl||f.l;return[f.k,v.indexOf(n+': ')===0?v:n+': '+v]});if(d.q)chips.unshift(['q','Búsqueda: '+d.q]);
+  var btn='<button type="button" class="bq-fb'+(n?' on':'')+'" data-bq="tog" aria-expanded="'+(!!s.open)+'" aria-controls="bqa-'+E(d.id)+'"><svg class="i" viewBox="0 0 24 24" aria-hidden="true">'+FUN+'</svg><span class="bq-fl">Filtros</span>'+(n?'<span class="fn">'+n+'</span>':'')+'</button>';
   var q=d.quick,quick=q?'<div class="bq-seg" role="group" aria-label="Filtros rápidos"><span class="bq-vl">'+E(q.l)+'</span>'+q.o.map(function(x){var on=String(x[0])===String(q.cur);return'<button type="button" class="bq-sc'+(on?' on':'')+'" data-bq="qk" data-k="'+q.k+'" data-v="'+E(x[0])+'" aria-pressed="'+on+'">'+(x[3]?'<i class="bq-ci" aria-hidden="true">'+ic(x[3])+'</i>':'')+E(x[1])+(x[2]!=null?'<b class="num">'+x[2]+'</b>':'')+'</button>'}).join('')+'</div>':'';
-  var fs=(q?[q]:[]).concat(d.fields||[]),adv='<div class="bq-adv'+(s.open?' open':'')+'" id="bqa-'+E(d.id)+'"><div><div class="bq-advi">'+(fs.length?'<div class="bq-frow">'+fs.map(function(f){return'<div class="bq-f"><label for="bqs-'+E(d.id+f.k)+'">'+E(f.l)+'</label><select id="bqs-'+E(d.id+f.k)+'" data-bqs="'+f.k+'">'+f.o.map(function(x){return'<option value="'+E(x[0])+'"'+(String(x[0])===String(f.cur)?' selected':'')+'>'+E(x[1])+'</option>'}).join('')+'</select></div>'}).join('')+'</div>':'')+'<div class="bq-views" data-bqvw>'+views(d)+'</div></div></div></div>';
+  var fs=(q?[q]:[]).concat(d.fields||[]),adv='<div class="bq-adv'+(s.open?' open':'')+'" id="bqa-'+E(d.id)+'"><div><div class="bq-advi">'+(fs.length?'<div class="bq-frow">'+fs.map(function(f){return'<div class="bq-f"><label for="bqs-'+E(d.id+f.k)+'">'+E(f.l)+'</label><select id="bqs-'+E(d.id+f.k)+'" data-bqs="'+f.k+'"'+(f.dis?' disabled data-bqh="'+E(f.hint||'')+'"':'')+'>'+f.o.map(function(x){return'<option value="'+E(x[0])+'"'+(String(x[0])===String(f.cur)?' selected':'')+'>'+E(x[1])+'</option>'}).join('')+'</select>'+(f.dis&&f.hint?'<small class="bq-ht">'+E(f.hint)+'</small>':'')+'</div>'}).join('')+'</div>':'')+'<div class="bq-views" data-bqvw>'+views(d)+'</div></div></div></div>';
   var actH=chips.length?'<div class="bq-act"><span class="note">Filtros activos:</span>'+chips.map(function(c){return'<button type="button" class="bq-ch" data-bq="x" data-k="'+c[0]+'" aria-label="Quitar filtro '+E(c[1])+'">'+E(c[1])+ic('x')+'</button>'}).join('')+'<button type="button" class="bq-lk" data-bq="all">Limpiar todo</button></div>':'';
   return{btn:btn,quick:quick,adv:adv,act:actH,n:n}}
  function syncAct(){Object.keys(LAST).forEach(function(id){var d=LAST[id],q=d&&d.quick;if(!q)return;var sl=document.querySelector('.bq[data-id="'+id+'"] .bq-adv select[data-bqs="'+q.k+'"]');if(sl&&sl.value!==String(q.cur))sl.value=String(q.cur)})}
@@ -3881,25 +3891,28 @@ window.offBQ=function(O,sy,R){var cm=function(m){return R.filter(function(r){ret
   var uq=function(a){return a.filter(function(x,i){return x&&a.indexOf(x)===i}).sort()},inDep=function(x){return!S.dep||x.dn===S.dep},lDep=function(l){return!S.dep||oxDn(l[0])===S.dep};
   var provs=uq([].concat.apply([],R.filter(inDep).map(function(x){return x.loc.filter(lDep).map(function(l){return l[1]})}))),
    dists=uq([].concat.apply([],R.filter(inDep).map(function(x){return x.loc.filter(function(l){return lDep(l)&&(!S.prov||l[1]===S.prov)}).map(function(l){return l[2]})})));
-  if(S.prov&&provs.indexOf(S.prov)<0)S.prov='';if(S.dist&&dists.indexOf(S.dist)<0)S.dist='';
+  if(!S.dep)S.prov='';if(S.prov&&provs.indexOf(S.prov)<0)S.prov='';if(!S.prov)S.dist='';if(S.dist&&dists.indexOf(S.dist)<0)S.dist='';
   var allP=uq([].concat.apply([],R.map(function(x){return x.loc.map(function(l){return l[1]})}))),allD=uq([].concat.apply([],R.map(function(x){return x.loc.map(function(l){return l[2]})})));
   var f=R.filter(function(x){return(S.apr==='all'||(S.apr==='por'?x.p>0:x.p===0))&&(!S.dep||x.dn===S.dep)&&(!S.prov&&!S.dist||x.loc.some(function(l){return lDep(l)&&(!S.prov||l[1]===S.prov)&&(!S.dist||l[2]===S.dist)}))&&(!q||(x.o.nom+' '+x.dn+' '+x.nm).toLowerCase().indexOf(q)>-1)});
+  var sgc=[S.q,S.apr,S.dep,S.prov,S.dist].join('|');if(S.sg!==sgc){S.sg=sgc;S.pg=1}S.pg=S.pg||1;var fa=f,fv=f.slice(0,S.pg*20),rmn=f.length-fv.length;
   var dq={id:'cg',q:S.q,quick:{k:'apr',l:'Solicitudes',cur:S.apr,def:'all',o:[['all','Todas',null,'rows'],['por','Por aprobar',null,'warn'],['sin','Sin pendientes',null,'okc']]},
-   fields:[{k:'dep',l:'Departamento',o:[['','Todos']].concat(deps.map(function(x){return[x,x]})),cur:S.dep,def:''}].concat(allP.length>1?[{k:'prov',l:'Provincia',o:[['','Todas']].concat(provs.map(function(x){return[x,x]})),cur:S.prov||'',def:''}]:[],allD.length>1?[{k:'dist',l:'Distrito',o:[['','Todos']].concat(dists.map(function(x){return[x,x]})),cur:S.dist||'',def:''}]:[])},
+   fields:[{k:'dep',l:'Departamento',o:[['','Todos']].concat(deps.map(function(x){return[x,x]})),cur:S.dep,def:''}].concat(allP.length>1?[{k:'prov',l:'Provincia',o:[['','Todas']].concat(provs.map(function(x){return[x,x]})),cur:S.prov||'',def:'',dis:BQDEP('prov',S)}]:[],allD.length>1?[{k:'dist',l:'Distrito',o:[['','Todos']].concat(dists.map(function(x){return[x,x]})),cur:S.dist||'',def:'',dis:BQDEP('dist',S)}]:[])},
    dad={put:function(m,cq){Object.keys(m).forEach(function(k){S[k]=m[k]});if(cq)S.q='';offRender()},q:function(x){S.q=x;offRender()}},bq=BQ.ui(dq,dad);
   var fl='<div class="bq" data-id="cg"><div class="rg-tb dv-tb2 bq-tb"><label class="atm-s">'+ic('search')+'<input id="cgQ" type="search" placeholder="Buscar operador o sistema…" value="'+offE(S.q)+'" aria-label="Buscar"></label>'+bq.btn+'</div>'+bq.quick+bq.adv+bq.act+'</div>';
   var pill=function(x){return x.p?'<span class="of-st obs">'+x.p+' por aprobar</span>':'<span class="of-st val">Sin pendientes</span>'};
   var sn=function(x){return x.n+(x.n===1?' sistema':' sistemas')};
   var ap=function(x){return x.a+' de '+x.n+(x.n===1?' aprobado':' aprobados')};
   var tag=function(x,k){return' data-oxa="op" data-id="'+x.o.id+'" tabindex="0" role="button" aria-label="Ver sistemas de '+offE(x.o.nom)+'"'};
-  var body=!f.length?'<div class="list"><div class="empty"><b>Sin operadores con estos filtros</b><span>Prueba con otra solicitud o quita algún filtro.</span></div></div>'
+  var body=!f.length?'<div class="list"><div class="empty"><i class="pvx-ei" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></i><b>Sin operadores con estos filtros</b><span>Prueba con otra solicitud o quita algún filtro.</span>'+(bq.act?'<button type="button" class="pv-rv pv-cl" data-pvce><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"/></svg>Limpiar búsqueda y filtros</button>':'')+'</div></div>'
    :(vw==='t'
-    ?'<div class="rgtw cg-lt"><table class="rgt"><thead><tr><th>Operador</th><th>Departamento</th><th class="cg-hm">Sistemas</th><th>Aprobados</th><th>Solicitudes</th></tr></thead><tbody>'+f.map(function(x){return'<tr'+tag(x)+'><td><b>'+offE(x.o.nom)+'</b><span class="mono"><span class="cg-mo">'+offE(x.dn)+' · </span>'+sn(x)+'</span></td><td class="cg-hm"><span class="cg-dp">'+offE(x.dn)+'</span></td><td class="cg-hm cg-mu">'+offE(x.nm)+'</td><td>'+x.a+' de '+x.n+'</td><td>'+pill(x)+'</td></tr>'}).join('')+'</tbody></table></div>'
-    :'<div class="list dv-ls"><div class="atm-sc"><table class="atm-tb of-tb ox-tb dv-tb sy-ct"><tbody>'+f.map(function(x){return'<tr class="'+(x.p?'cg-am':'')+'"'+tag(x)+'><td>'+offE(x.o.nom)+'</td><td>'+ic('pin')+sn(x)+'</td><td>'+offE(x.dn)+'</td><td>'+pill(x)+'</td><td><span class="cg-sn">'+offE(x.nm)+'</span><span>'+ap(x)+'</span></td></tr>'}).join('')+'</tbody></table></div></div>');
+    ?'<div class="rgtw cg-lt"><table class="rgt"><thead><tr><th>Operador</th><th>Departamento</th><th class="cg-hm">Sistemas</th><th>Aprobados</th><th>Solicitudes</th></tr></thead><tbody>'+fv.map(function(x){return'<tr'+tag(x)+'><td><b>'+offE(x.o.nom)+'</b><span class="mono"><span class="cg-mo">'+offE(x.dn)+' · </span>'+sn(x)+'</span></td><td class="cg-hm"><span class="cg-dp">'+offE(x.dn)+'</span></td><td class="cg-hm cg-mu">'+offE(x.nm)+'</td><td>'+x.a+' de '+x.n+'</td><td>'+pill(x)+'</td></tr>'}).join('')+'</tbody></table></div>'
+    :'<div class="list dv-ls"><div class="atm-sc"><table class="atm-tb of-tb ox-tb dv-tb sy-ct"><tbody>'+fv.map(function(x){return'<tr class="'+(x.p?'cg-am':'')+'"'+tag(x)+'><td>'+offE(x.o.nom)+'</td><td>'+ic('pin')+sn(x)+'</td><td>'+offE(x.dn)+'</td><td>'+pill(x)+'</td><td><span class="cg-sn">'+offE(x.nm)+'</span><span>'+ap(x)+'</span></td></tr>'}).join('')+'</tbody></table></div></div>');
+  if(f.length>20)body+='<div class="atm-pager pvx-vmr"><span class="atm-pi">'+(rmn?'Mostrando '+fv.length+' de '+f.length+' operadores':'Mostrando los '+f.length+' operadores')+'</span>'+(rmn?'<button type="button" class="pvx-vm" data-cpg="1">Ver '+Math.min(20,rmn)+' más</button>':'')+'</div>';
   var cn=f.length+(f.length===1?' operador':' operadores');
   var sec=document.createElement('section');sec.className='panel dv-p oxsn sy-p cg-p';
-  sec.innerHTML=fl+'<div class="meta mrow"><p aria-live="polite">'+cn+'</p>'+(f.length?'<span class="atm-vt of-vt dv-vt" role="group" aria-label="Tipo de vista"><button type="button" data-pvsm="t" data-ovw="t" aria-pressed="'+(vw==="t")+'" title="Ver como tabla" aria-label="Tabla">'+ic("rows")+'</button><button type="button" data-pvsm="c" data-ovw="c" aria-pressed="'+(vw!=="t")+'" title="Ver como tarjetas" aria-label="Tarjetas">'+ic("grid")+'</button></span>':'')+'</div>'+body;
+  sec.innerHTML=fl+'<div class="meta mrow"><p aria-live="polite"'+(f.length<R.length?' data-tt="'+R.length+'"':'')+'>'+cn+'</p>'+(f.length?'<span class="atm-vt of-vt dv-vt" role="group" aria-label="Tipo de vista"><button type="button" data-pvsm="t" data-ovw="t" aria-pressed="'+(vw==="t")+'" title="Ver como tabla" aria-label="Tabla">'+ic("rows")+'</button><button type="button" data-pvsm="c" data-ovw="c" aria-pressed="'+(vw!=="t")+'" title="Ver como tarjetas" aria-label="Tarjetas">'+ic("grid")+'</button></span>':'')+'</div>'+body;
   two.replaceWith(sec)};
+ document.addEventListener('click',function(e){var t=e.target;if(!t.closest||!t.closest('[data-cpg]'))return;var O=offInit(),S=st(O);S.pg=(S.pg||1)+1;offRender()});
  document.addEventListener('input',function(e){if(e.target.id!=='cgQ')return;var O=offInit(),S=st(O),p=e.target.selectionStart;S.q=e.target.value;offRender();var i=document.getElementById('cgQ');if(i){i.focus();try{i.setSelectionRange(p,p)}catch(x){}}});
  document.addEventListener('keydown',function(e){var t=e.target;if((e.key==='Enter'||e.key===' ')&&t&&t.dataset&&t.dataset.oxa==='op'&&t.closest&&t.closest('.cg-p')){e.preventDefault();t.click()}});
 })();
@@ -4004,7 +4017,7 @@ window.offBQ=function(O,sy,R){var cm=function(m){return R.filter(function(r){ret
   var seen={};fo=fo.filter(function(x){if(seen[x[0]])return false;seen[x[0]]=1;return true});if(!seen[fcur])fo.push([fcur,'Filtro: '+fcur]);
   var d={id:'pv',q:q,quick:{k:'mod',l:'Actividad',cur:String(m0),def:'-1',o:[['-1','Todas']].concat(OFFMODA.map(function(a,i){return[String(i),a]}))},
    fields:[{k:'sysf',l:'Sistema',cur:O.sysf||'',def:'',o:[['','Todos']].concat(sy.map(function(x){return[x,x.replace('Sistema de agua ','')]}))},
-    {k:'cnd',l:'Condición del registro',cur:k0,def:'',o:[['','Todos'],['sub','Subsanados'],['anu','Anulación solicitada']]},
+    {k:'cnd',l:'Condición del registro',cl:'Condición',cur:k0,def:'',o:[['','Todos'],['sub','Subsanados'],['anu','Anulación solicitada']]},
     ].concat(p0==='3'?[{k:'res',l:'Resultado',cur:rs0,def:'',o:[['','Todos ('+c[3]+')'],['val','Validado ('+rc.val+')'],['obs','Observado ('+rc.obs+')'],['anu','Anulado ('+rc.anu+')']]}]:[]).concat([
     {k:'pri',l:'Plazo',cur:p0,def:'',o:[['','Todos']].concat(PR.map(function(p,i){return[String(i),p[0]]}))},
     {k:'grp',l:'Agrupar por',cur:g0,def:'none',o:gks.map(function(k){return[k,k==='none'?GN[k]:'Agrupado por '+GN[k].toLowerCase()]})},
@@ -4034,7 +4047,7 @@ window.offBQ=function(O,sy,R){var cm=function(m){return R.filter(function(r){ret
    var sl0=w0.querySelector('[data-pvg]'),tp0=sl0?sl0.getBoundingClientRect().top:0,sy0=window.scrollY;
    var put=function(el,h){if(el.__h===h&&el.innerHTML===el.__n)return false;el.innerHTML=h;el.__h=h;el.__n=el.innerHTML;return true};
    if(e=g('hl'))put(e,hl);
-   if(e=w0.querySelector('.bq-fb'))e.outerHTML=u.btn;
+   if(e=w0.querySelector('.bq-fb')){var bid=(e.closest('.bq')||{dataset:{}}).dataset.id,sk={};if(bid)sk[bid]={on:e.classList.contains('on'),ex:e.getAttribute('aria-expanded')};e.outerHTML=u.btn;window.__bqAnimate&&window.__bqAnimate(sk)}
    if(e=g('act'))put(e,u.act);
    var pa=w0.querySelector('.bq-adv');if(pa){var tm=document.createElement('div');tm.innerHTML=adv;var na=tm.firstElementChild;if(na&&na.querySelectorAll('select').length!==pa.querySelectorAll('select').length)pa.innerHTML=na.innerHTML}
    var vm=u.adv.match(/data-bqvw>([\s\S]*)<\/div><\/div><\/div><\/div>$/);if(vm&&(e=w0.querySelector('[data-bqvw]')))e.innerHTML=vm[1];
@@ -4384,7 +4397,7 @@ window.offBQ=function(O,sy,R){var cm=function(m){return R.filter(function(r){ret
   if(vt&&mr){var tpv=mob()||document.documentElement.hasAttribute('data-oly');if(tpv&&vt.parentNode!==mr)mr.appendChild(vt);else if(!tpv&&vt.parentNode===mr){var pb=w.querySelector('.pv-bar');if(pb)pb.appendChild(vt)}}
   var ac0=w.querySelector('[data-pvs="act"]');if(ac0){var Zs=offInit(),sn9=(document.documentElement.getAttribute('data-pvso')==='b'&&((Zs.srt||'plazo')!=='plazo'||Zs.sd==='d'))?'Orden: '+({plazo:'Plazo',sis:'Sistema',reg:'Registro'})[Zs.srt||'plazo']+(Zs.sd==='d'?' \u2193':' \u2191'):'',eo9=ac0.querySelector('.pvx-eoc');if(eo9&&eo9.getAttribute('data-w')!==sn9){if(sn9){eo9.setAttribute('data-w',sn9);var eb9=eo9.querySelector('.pvx-eo');if(eb9){eb9.setAttribute('aria-label','Quitar orden: '+sn9.slice(7));if(eb9.firstChild&&eb9.firstChild.nodeType===3)eb9.firstChild.nodeValue=sn9}}else{eo9.parentNode.removeChild(eo9);eo9=null}}if(sn9&&!eo9){eo9=document.createElement('div');eo9.className='bq-act pvx-eoc';eo9.setAttribute('data-w',sn9);eo9.innerHTML='<button type="button" class="bq-ch pvx-eo" aria-label="Quitar orden: '+sn9.slice(7)+'">'+sn9+'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></button>';ac0.appendChild(eo9)}}
   var ac=w.querySelector('[data-pvs="act"]');if(ac){var ea=ac.querySelector('.pvx-ec'),ec9=estCur(),want=ec9===''?'':'Estado: '+EN[+ec9];if(ea&&(ea.getAttribute('data-w')!==want)){ea.parentNode.removeChild(ea);ea=null}if(ec9!==''&&!ea){var ba=ac.querySelector('.bq-act');if(!ba){ba=document.createElement('div');ba.className='bq-act';ba.innerHTML='<button type="button" class="bq-lk" data-bq="all">Limpiar todo</button>';ac.appendChild(ba)}var cb=document.createElement('button');cb.type='button';cb.className='bq-ch pvx-ec';cb.setAttribute('data-bq','est');cb.setAttribute('data-k','est');cb.setAttribute('data-w',want);cb.setAttribute('aria-label','Quitar filtro '+EN[+ec9]);cb.innerHTML='Estado: '+EN[+ec9]+'<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg>';var lk=ba.querySelector('.bq-lk');if(lk)ba.insertBefore(cb,lk);else ba.appendChild(cb)}}
-  if(ac&&mob()){var sg0=w.querySelector('.pv-sg');if(sg0&&sg0.parentNode&&sg0.previousElementSibling!==ac)sg0.parentNode.insertBefore(ac,sg0)}if(ac&&!mob()){var bq0=w.querySelector('.bq[data-id="pv"]');if(bq0&&ac.parentNode!==bq0)bq0.appendChild(ac)}if(ac){[].forEach.call(ac.querySelectorAll('.bq-ch'),function(c){var k=c.getAttribute('data-k'),p=k==='sysf'?'Sistema: ':k==='cnd'?'Condición: ':k==='mod'?'Actividad: ':'',t=c.firstChild;if(p&&t&&t.nodeType===3&&t.nodeValue.indexOf(p)!==0)t.nodeValue=p+t.nodeValue});var cs=[].slice.call(ac.querySelectorAll('.bq-ch'));var rel=cs.filter(function(c){var k=c.getAttribute('data-k');return k!=='pri'});ac.classList.toggle('pvx-ah',!rel.length);cs.forEach(function(c){var k=c.getAttribute('data-k');c.classList.toggle('pvx-hc',k==='pri')})}
+  if(ac&&mob()){var sg0=w.querySelector('.pv-sg');if(sg0&&sg0.parentNode&&sg0.previousElementSibling!==ac)sg0.parentNode.insertBefore(ac,sg0)}if(ac&&!mob()){var bq0=w.querySelector('.bq[data-id="pv"]');if(bq0&&ac.parentNode!==bq0)bq0.appendChild(ac)}if(ac){[].forEach.call(ac.querySelectorAll('.bq-ch'),function(c){var k=c.getAttribute('data-k'),p='',t=c.firstChild;if(p&&t&&t.nodeType===3&&t.nodeValue.indexOf(p)!==0)t.nodeValue=p+t.nodeValue});var cs=[].slice.call(ac.querySelectorAll('.bq-ch'));var rel=cs.filter(function(c){var k=c.getAttribute('data-k');return k!=='pri'});ac.classList.toggle('pvx-ah',!rel.length);cs.forEach(function(c){var k=c.getAttribute('data-k');c.classList.toggle('pvx-hc',k==='pri')})}
  }
  function sched(){if(!raf)raf=requestAnimationFrame(ensure)}
  window.__pvEns=sched;try{var ov0=localStorage.getItem('datass.ovw2');document.documentElement.setAttribute('data-pvsm',ov0==='b'||ov0==='c'?ov0:'a')}catch(e){document.documentElement.setAttribute('data-pvsm','a')}
@@ -4398,7 +4411,7 @@ window.offBQ=function(O,sy,R){var cm=function(m){return R.filter(function(r){ret
  function gic(l){return/sistema/i.test(l)?'drop':/operador|persona/i.test(l)?'user':/periodo|fecha/i.test(l)?'cal':/actividad|tipo|estado/i.test(l)?'layers':/departamento|provincia|distrito/i.test(l)?'flag':/espacio/i.test(l)?'grid':'list'}
  function gRows(){var r=GR(),o=[];if(!r)return o;
   [].forEach.call(r.querySelectorAll('.bq-seg'),function(g){var l=g.querySelector('.bq-vl'),b=[].slice.call(g.querySelectorAll('.bq-sc'));if(b.length)o.push({l:l?l.textContent.trim():'Filtro',b:b,seg:b.length<=3})});
-  [].forEach.call(r.querySelectorAll('select[data-bqs]'),function(s){var lb=document.querySelector('label[for="'+s.id+'"]');o.push({l:lb?lb.textContent.trim():'Filtro',s:s})});
+  [].forEach.call(r.querySelectorAll('select[data-bqs]'),function(s){var lb=document.querySelector('label[for="'+s.id+'"]');o.push({l:lb?lb.textContent.trim():'Filtro',s:s,dis:s.disabled,ht:s.getAttribute('data-bqh')||''})});
   var vb=[].slice.call(r.querySelectorAll('[data-bq="view"]'));if(vb.length)o.push({l:'Vista guardada',b:vb,vw:1});
   if(gm==='cg'||gm==='pa:Auditoría'||gm==='sy'||gm==='dp'||gm==='dv'||gm==='pa:Usuarios y perfiles')o=o.filter(function(g){return!(g.s&&o.some(function(h){return h.b&&!h.vw&&h.l===g.l}))});
   return o}
@@ -4407,7 +4420,7 @@ window.offBQ=function(O,sy,R){var cm=function(m){return R.filter(function(r){ret
  function drawGen(){if(!sh)return;var qi=sh.querySelector('.pvx-q input'),pq=GQ();if(qi&&pq&&qi!==document.activeElement)qi.value=pq.value;
   var html='';gRows().forEach(function(g,i){var c=gCur(g);
    if(g.seg){html='<p class="pvx-fl">'+g.l+'</p><div class="pvx-sg" role="group" aria-label="'+g.l+'">'+g.b.map(function(b,k){return'<button type="button" data-sgi="'+i+'" data-sg="'+k+'" aria-pressed="'+(k===c.i)+'" class="'+(k===c.i?'on':'')+'">'+btxt(b)+'</button>'}).join('')+'</div>'+html}
-   else html+='<button type="button" class="pvx-rw" data-pr="'+i+'" aria-haspopup="dialog">'+'<span>'+g.l+'</span><em'+(c.d?'':' class="act"')+'>'+c.t+'</em>'+CDN+'</button>'});
+   else html+='<button type="button" class="pvx-rw" data-pr="'+i+'" aria-haspopup="dialog"'+(g.dis?' disabled':'')+'>'+'<span>'+g.l+(g.dis&&g.ht?'<small class="pvx-ht">'+g.ht+'</small>':'')+'</span><em'+(c.d?'':' class="act"')+'>'+c.t+'</em>'+CDN+'</button>'});
   sh.querySelector('.pvx-rs').innerHTML=html;
   var m=document.querySelector('#vOff .meta.mrow'),t='';if(m&&m.firstChild)t=(m.firstChild.textContent||'').trim();sh.querySelector('.pvx-ok').textContent=(gm==='tb'||gm==='rp'||gm==='hd')?'Listo':(t?'Ver '+t:'Ver resultados');
   var r=GR(),sv=r&&r.querySelector('[data-bq="vsave"]'),lk=sh.querySelector('.pvx-sv');if(lk)lk.hidden=!sv||sv.disabled}
@@ -4468,7 +4481,7 @@ window.offBQ=function(O,sy,R){var cm=function(m){return R.filter(function(r){ret
   if(t.closest('.pvx-sv')){var v=document.querySelector('[data-bq="vsave"]');if(v&&!v.disabled){closeS();v.click()}}
  },true);
  document.addEventListener('input',function(e){var t=e.target;if(!t.closest)return;
-  if(pk&&t.closest('.pvx-pk .pvx-sq')){var v=t.value.trim().toLowerCase(),n=0;[].forEach.call(pk.querySelectorAll('.pvx-it'),function(b){var m=!v||b.textContent.toLowerCase().indexOf(v)>=0;b.hidden=!m;if(m)n++});pk.querySelector('.pvx-em').hidden=n>0;return}
+  if(pk&&t.closest('.pvx-pk .pvx-sq')){var v=t.value.trim().toLowerCase(),n=0;[].forEach.call(pk.querySelectorAll('.pvx-it'),function(b){var m=!v||b.textContent.toLowerCase().indexOf(v)>=0;b.hidden=!m;if(m)n++});pk.querySelector('.pvx-em').hidden=n>0;window.__hlList&&window.__hlList(pk,v);return}
   if(sh&&t.closest('.pvx-q')){var q=gm?GQ():document.getElementById('offQ');if(q){q.value=t.value;fire(q,'input');setTimeout(function(){drawMain()},150)}}},true);
  document.addEventListener('keydown',function(e){if(e.key==='Escape'){if(cf)closeC();else if(pk)closeP();else if(sh)closeS()}},true);
 window.__sheetFx={
@@ -4512,7 +4525,7 @@ window.__sheetFx={
  function pgT(b,dk,k,v){var h=hx2hsl(b)[0];return dk?(PGD[k]||hsl2hx(h,18,8)):v===2?hsl2hx(h,40,91):v===1?hsl2hx(h,38,95):hsl2hx(h,40,98)}
  function stT(b,p,dk){var B=hx2hsl(b),P=hx2hsl(p),d=((P[0]-B[0]+540)%360)-180,k=.3,sh=Math.max(-12,Math.min(12,d*k*.35)),sa=B[1]*(1-k)+Math.max(P[1],45)*k,l=B[2]*(1-k*.5)+P[2]*k*.5;l=dk?Math.max(55,Math.min(75,l)):Math.max(30,Math.min(46,l));return hsl2hx((B[0]+sh+360)%360,sa,l)}
  function stCss(p,dk){var b=dk?['#F97066','#E6AE45','#45C58C']:['#B42318','#B7791F','#18794E'];return';--pv-r:'+stT(b[0],p,dk)+';--ox-a:'+stT(b[1],p,dk)+';--pv-g:'+stT(b[2],p,dk)}
- function palCssFor(k,tk){var a=function(t,bg){return stCss(t.brand,bg).slice(1)+';--pgt:'+pgT(t.brand,bg,k,0)+';--pgt2:'+pgT(t.brand,bg,k,1)+';--pgt3:'+pgT(t.brand,bg,k,2)+';--brand:'+t.brand+';--brand-soft:'+t.soft+';--brand-ink:'+t.ink+';--pal-ac:'+t.brand+';--pal-bar:'+t.bar+(bg?';--bar-bg:'+t.bar:'')},q='html:root:root[data-pal="'+k+'"]';return q+'{'+a(tk.l)+'}'+q+'[data-theme="dark"]{'+a(tk.d,1)+'}@media (prefers-color-scheme:dark){'+q+':not([data-theme="light"]){'+a(tk.d,1)+'}}'}
+ function palCssFor(k,tk){var a=function(t,bg){return stCss(t.brand,bg).slice(1)+';--pgt:'+pgT(t.brand,bg,k,0)+';--pgt2:'+pgT(t.brand,bg,k,1)+';--pgt3:'+pgT(t.brand,bg,k,2)+';--brand:'+t.brand+';--brand-soft:'+t.soft+';--brand-ink:'+t.ink+';--pal-ac:'+t.brand+';--pal-bar:'+t.bar+';--pal-bar-ink:'+(crat(t.bar,'#ffffff')>=3?'#FFFFFF':t.ink)+(bg?';--bar-bg:'+t.bar:'')},q='html:root:root[data-pal="'+k+'"]';return q+'{'+a(tk.l)+'}'+q+'[data-theme="dark"]{'+a(tk.d,1)+'}@media (prefers-color-scheme:dark){'+q+':not([data-theme="light"]){'+a(tk.d,1)+'}}'}
  function palcOk(){var c=lsg('datass.palc','');return/^#[0-9a-fA-F]{6}$/.test(c)?c:''}
  var SIFTP={azul:['#eaf2fd','#6ea8f0','#1d2f47','#10213a'],menta:['#e3f5ee','#4cc9a0','#17352b','#08241a'],violeta:['#efeafd','#9d86f5','#2a2352','#1a1240'],coral:['#fdeae6','#ff8a73','#43211b','#2e0f09'],grafito:['#eef0f3','#d1d5db','#2a2d33','#111214'],ambar:['#fdf1de','#f0a040','#3d2c12','#2a1a05']};
  function palSift(k,hex){var tk=palTok(hex,1),q=SIFTP[k];if(q){tk.l.soft=q[0];tk.l.ink='#FFFFFF';tk.d={brand:q[1],soft:q[2],ink:q[3],bar:q[1]}}else{var t=hx2hsl(hex),h=t[0],s=Math.max(35,Math.min(90,t[1])),cd=hsl2hx(h,Math.min(80,s),Math.max(60,Math.min(70,t[2]+18)));tk.l.soft=hsl2hx(h,65,95);tk.d={brand:cd,soft:hsl2hx(h,40,18),ink:hsl2hx(h,60,9),bar:cd}}return tk}
@@ -4627,7 +4640,7 @@ window.__sheetFx={
   if(a==='br'){v=['a','b','c'].indexOf(v)<0?'d':v;lss('datass.pvbar',v);document.documentElement.setAttribute('data-pvbar',v);try{window.__pvEns&&window.__pvEns()}catch(_){}refresh(top);return}
   if(a==='fl'){v=v==='b'?'b':'i';lss('datass.pvfl',v);document.documentElement.setAttribute('data-pvfl',v);refresh(top);return}
   if(a==='bs'){lss('datass.pvbs',v);document.documentElement.setAttribute('data-pvbs',v==='c'?'c':'d');try{window.__pvEns&&window.__pvEns()}catch(_){}refresh(top);return}
-  if(a==='ly'){lss('datass.oly',v);var hl=document.documentElement;if(v==='g'){hl.setAttribute('data-oly','c');hl.setAttribute('data-olyk','g')}else{hl.removeAttribute('data-olyk');if(v==='a'||v==='b'||v==='c')hl.setAttribute('data-oly',v);else hl.removeAttribute('data-oly')}try{window.__pvEns&&window.__pvEns()}catch(_){}try{offRender()}catch(_){}refresh(top);return}
+  if(a==='ly'){lss('datass.oly',v);var hl=document.documentElement;if(v==='g'){hl.setAttribute('data-oly','c');hl.setAttribute('data-olyk','g')}else{hl.removeAttribute('data-olyk');if(v==='a'||v==='b'||v==='c')hl.setAttribute('data-oly',v);else hl.removeAttribute('data-oly')}try{window.__bqReset&&window.__bqReset()}catch(_){}try{window.__pvEns&&window.__pvEns()}catch(_){}try{offRender()}catch(_){}refresh(top);return}
   if(a==='ov'){lss('datass.ovw2',v);document.documentElement.setAttribute('data-pvsm',v);try{window.__pvEns&&window.__pvEns()}catch(_){}refresh(top);return}
   if(a==='bc'){lss('datass.barc',v);if(v==='rojo')document.documentElement.setAttribute('data-barc','rojo');else document.documentElement.removeAttribute('data-barc');refresh(top);return}
   if(a==='pf'){[].forEach.call(top.s.querySelectorAll('.pvx-it'),function(x){x.classList.toggle('on',x===b)});try{offSetPf(v);chipSync()}catch(_){}setTimeout(function(){closeTop();st.forEach(refresh)},170);return}
@@ -5081,15 +5094,17 @@ window.__sheetFx={
  q();setTimeout(q,600)
 })();
 
-/* ===== Selectores con buscador: apertura corta, altura suave y coincidencia resaltada (no aplica a Carga operativa) ===== */
+/* ===== Selectores con buscador: apertura corta, altura suave y coincidencia resaltada (el resaltado aplica a todas las páginas y también a la ventana de lista del móvil) ===== */
 ;(function(){
  function off(){try{return curItem==='Carga operativa'||document.body.getAttribute('data-oxcg')==='1'}catch(e){return false}}
  function rm(){try{return window.matchMedia('(prefers-reduced-motion:reduce)').matches}catch(e){return false}}
- function hl(p,q){q=(q||'').trim().toLowerCase();if(!q)return;
-  [].forEach.call(p.querySelectorAll('.nsx-o>span'),function(sp){var t=sp.textContent,i=t.toLowerCase().indexOf(q);if(i<0||sp.querySelector('mark'))return;
+ function hl(p,q){q=(q||'').trim().toLowerCase();
+  [].forEach.call(p.querySelectorAll('.nsx-o>span,.pvx-it>.t'),function(sp){var mk=sp.querySelector('mark');if(mk){sp.textContent=sp.textContent;mk=null}if(!q)return;var t=sp.textContent,i=t.toLowerCase().indexOf(q);if(i<0)return;
    var m=document.createElement('mark');m.textContent=t.slice(i,i+q.length);sp.textContent='';sp.appendChild(document.createTextNode(t.slice(0,i)));sp.appendChild(m);sp.appendChild(document.createTextNode(t.slice(i+q.length)))})}
+ window.__hlList=hl;
  document.addEventListener('input',function(e){var t=e.target;if(!(t&&t.classList&&t.classList.contains('nsx-s')))return;
-  var p=t.closest('.nsx-p');if(!p||p.classList.contains('ocg')||off())return;
+  var p=t.closest('.nsx-p');if(!p)return;
+  if(p.classList.contains('ocg')||off()){requestAnimationFrame(function(){hl(p,t.value)});return}
   var h0=p.offsetHeight,q=t.value;
   requestAnimationFrame(function(){
    if(p._ha){try{p._ha.cancel()}catch(x){}p._ha=null}
@@ -5108,6 +5123,7 @@ window.__sheetFx={
  var v=document.getElementById('vOff');if(v)new MutationObserver(ask).observe(v,{childList:true,subtree:true});
  window.addEventListener('resize',ask);ask()
 })();
+;(function(){try{var _r=offRender;offRender=function(){var sk={};[].forEach.call(document.querySelectorAll('#vOff .bq[data-id]'),function(b){var f=b.querySelector('.bq-fb');if(f)sk[b.dataset.id]={on:f.classList.contains('on'),ex:f.getAttribute('aria-expanded')}});var r=_r.apply(this,arguments);try{window.__bqAnimate(sk)}catch(e){}return r}}catch(e){}})();
 function oxTablero(v,O,R){if(oxTv()!=='D')oxImOff();var D=oxTabData(O),tv=oxTv(),X=O.ox,body='',tb=X.tb||'res';
  if(tv==='A')body=oxAtt(D)+'<div class="ox-g2">'+oxEstado(D)+oxAvance(D)+'</div>'+oxCloroCard(D)+oxRepCard(O);
  else if(tv==='D')body='<section class="panel of-pn ox-cd"><h3 class="ox-h">Mapa inmersivo abierto</h3><p class="ox-pp0">Se ve a pantalla completa. Usa «Salir» o la tecla Esc para volver al tablero.</p></section>';
@@ -5125,13 +5141,13 @@ function oxTec(O){var T=O.tec.filter(function(t){return offIn(t.dep)&&offOpOk(t.
  return'<section class="panel of-pn"><div class="atm-bar"><div class="atm-t"><b class="atm-tt">Operadores con registros sin enviar</b><span class="num">('+tot+' registros)</span>'+(P2.avisar?'':'<span class="of-ro">Solo consulta</span>')+'</div><div class="atm-tools">'+offVt()+'</div></div>'+body+'<div class="note">Se marca en rojo cuando pasan 48 horas sin enviar. «Avisar» envía un aviso al móvil del operador.</div></section>'}
 /* ---------- Carga operativa ---------- */
 function oxReq(s){return!s.reg?'Falta registrar el reservorio del sistema.':!s.pad?'El padrón de usuarios está incompleto.':''}
-function oxCarga(v,O){var P2=OFFPR[OFFP],ops=O.asg.filter(function(o){return offIn(o.dep)&&offOpOk(o.nom)}),X=O.ox;
+function oxCarga(v,O){var P2=OFFPR[OFFP],ops=O.asg.filter(function(o){return offIn(o.dep)&&offOpOk(o.b||o.nom)}),X=O.ox;
  if(!ops.length){v.innerHTML=offHead('Carga operativa','Carga operativa','Sistemas a cargo de cada operador.')+'<section class="panel of-pn"><div class="empty"><b>Sin operadores</b><span>No hay operadores en tu ámbito.</span></div></section>';return}
  if(!ops.some(function(o){return o.id===X.op}))X.op=ops[0].id;
  var o=O.asg.find(function(x){return x.id===X.op}),SY=O.sys;
  var left=ops.map(function(x){var n=x.sist.filter(function(s){return s.est==='Por aprobar'}).length;return'<button type="button" class="ox-opi'+(x.id===X.op?' on':'')+'" data-oxa="op" data-id="'+x.id+'" aria-pressed="'+(x.id===X.op)+'"><span class="ox-av2">'+oxIni(x.nom)+'</span><span><b>'+offE(x.nom)+'</b><small>'+x.sist.length+' sistema'+(x.sist.length===1?'':'s')+' · '+offE(oxDn(x.dep))+'</small></span>'+(n?'<span class="ox-bd" title="Por aprobar">'+n+'</span>':'')+'</button>'}).join('');
  var taken=o.sist.map(function(s){return s.s}),avail=oxSys().filter(function(s){return taken.indexOf(s.id)<0});
- var rows=o.sist.map(function(x,i){var s=SY[x.s],k=o.id+'-'+x.s,otros=O.asg.filter(function(q){return q.id!==o.id&&q.sist.some(function(y){return y.s===x.s&&y.est!=='No cumple'})}).map(function(q){return q.nom}),tg=x.est==='Aprobado'?'val':x.est==='Por aprobar'?'obs':'anu',op=O.ox.hist[k];
+ var rows=o.sist.map(function(x,i){var s=SY[x.s],k=o.id+'-'+x.s,otros=O.asg.filter(function(q){return q.id!==o.id&&!q.dm&&q.sist.some(function(y){return y.s===x.s&&y.est!=='No cumple'})}).map(function(q){return q.nom}),tg=x.est==='Aprobado'?'val':x.est==='Por aprobar'?'obs':'anu',op=O.ox.hist[k];
   return'<div class="ox-sy'+(X.flash===k?' fl':'')+'"><div><b>'+offE(s.nom)+'</b> <span class="of-st '+tg+'">'+x.est+'</span><div class="ox-sm">'+(s.reg?'✓ Reservorio registrado':'✗ Sin reservorio registrado')+' · '+(s.pad?'✓ Padrón completo':'✗ Padrón incompleto')+'</div>'+(x.est==='No cumple'?'<div class="ox-bl">Bloqueado: '+oxReq(s)+' El móvil no lo descargará.</div>':'')+(otros.length?'<small>También a cargo de: '+offE(otros.join(', '))+'</small>':'')+'<button type="button" class="ox-lk" data-oxa="hist" data-k="'+k+'">'+(op?'Ocultar historial':'Ver historial')+'</button>'+(op?'<div class="ox-det">'+x.hist.map(function(h){return'<div>'+offFmt(h[0])+' — '+offE(h[1])+'</div>'}).join('')+'</div>':'')+'</div><div class="ox-ac">'+(x.est==='Por aprobar'?(P2.val?'<button type="button" class="btn sm ox-g" data-oxa="apr" data-i="'+i+'">'+ic('ok')+'Aprobar</button>':'<small>Lo aprueba quien valida</small>'):x.est==='Aprobado'?'<small>El móvil lo descarga en la próxima sincronización</small>':'')+'</div></div>'}).join('');
  v.innerHTML=offHead('Carga operativa','Carga operativa','Sistemas que cada operador tiene a su cargo (se registran en el formulario de asignación). Aprueba los que cumplen los requisitos.')+'<div class="ox-two"><section class="panel of-pn ox-lf"><div class="atm-bar"><div class="atm-t"><b class="atm-tt">Operadores</b><span class="num">('+ops.length+')</span></div></div><div class="ox-ls">'+left+'</div></section>'+
   '<section class="panel of-pn"><div class="atm-bar"><div class="atm-t"><b class="atm-tt">'+offE(o.nom)+'</b><span class="of-ro">'+offE(oxDn(o.dep))+'</span>'+(P2.val?'':'<span class="of-ro">Solo visualización</span>')+'</div></div><div class="ox-bd2">'+rows+(P2.val&&avail.length?'<div class="ox-add"><label>Agregar un sistema a '+offE(o.nom.split(' ')[0])+'<select id="oxAdd" class="atm-sel">'+avail.map(function(s){return'<option value="'+s.id+'">'+offE(s.nom)+(oxReq(s)?' (no cumple)':'')+'</option>'}).join('')+'</select></label><button type="button" class="btn primary sm" data-oxa="add">'+ic('plus')+'Agregar</button></div><small>Si cumple, queda aprobado con tu nombre en el historial. Si no, queda bloqueado con el motivo.</small>':'')+'</div></section></div>'}
@@ -5139,7 +5155,7 @@ function oxCarga(v,O){var P2=OFFPR[OFFP],ops=O.asg.filter(function(o){return off
 function oxVisor(v,O){var SY=oxSys(),X=O.ox,sel=SY.find(function(s){return s.id===X.sap});
  var pins=SY.map(function(s,i){var p=oxPts(s),c=!p?'var(--neutral)':oxOut(p)?'var(--brand)':'var(--good)';return'<button type="button" class="ox-pin'+(sel&&sel.id===s.id?' sel':'')+'" style="left:'+s.x+'%;top:'+s.y+'%;animation-delay:'+(i*70)+'ms" data-oxa="pin" data-id="'+s.id+'" aria-label="'+offE(s.nom)+'" aria-pressed="'+(!!sel&&sel.id===s.id)+'"><svg width="30" height="38" viewBox="0 0 30 38" aria-hidden="true"><path d="M15 37C15 37 2 23 2 14a13 13 0 0126 0c0 9-13 23-13 23z" style="fill:'+c+'" stroke="#fff" stroke-width="2"/><circle cx="15" cy="14" r="5" fill="#fff"/></svg><span>'+offE(s.cp)+'</span></button>'}).join('');
  var panel='<section class="panel of-pn"><div class="empty"><b>Elige un sistema</b><span>Toca un pin del mapa para ver el detalle del sistema.</span></div></section>';
- if(sel){var ops=O.asg.filter(function(o){return o.sist.some(function(x){return x.s===sel.id&&x.est==='Aprobado'})}).map(function(o){return o.nom}),rc=oxLast(sel.nom),p=oxPts(sel),st=!p?['Sin monitoreo','']:oxOut(p)?['Fuera de rango','anu']:['En rango','val'],bad=oxOut(p)?p.filter(function(x){return x<0.5||x>1.5}):[];
+ if(sel){var ops=O.asg.filter(function(o){return !o.dm&&o.sist.some(function(x){return x.s===sel.id&&x.est==='Aprobado'})}).map(function(o){return o.nom}),rc=oxLast(sel.nom),p=oxPts(sel),st=!p?['Sin monitoreo','']:oxOut(p)?['Fuera de rango','anu']:['En rango','val'],bad=oxOut(p)?p.filter(function(x){return x<0.5||x>1.5}):[];
   panel='<section class="panel of-pn"><div class="atm-bar"><div class="atm-t"><b class="atm-tt">'+offE(sel.nom)+'</b><span class="of-ro">'+offE(oxDn(sel.dep))+'</span></div><span class="of-st '+st[1]+'">'+st[0]+'</span></div><div class="ox-bd2"><dl class="of-dl"><div><dt>Cloro mínimo</dt><dd>'+(p?oxN(Math.min.apply(null,p))+' mg/L':'—')+'</dd></div><div><dt>Reservorios</dt><dd>'+(sel.res||'Sin registrar')+'</dd></div><div><dt>Última limpieza</dt><dd>'+(sel.lim==null?'Sin dato':'hace '+sel.lim+' días')+'</dd></div><div><dt>Operador</dt><dd>'+(ops.length?offE(ops.join(', ')):'Sin operador aprobado')+'</dd></div></dl>'+(bad.length?'<div class="ox-nt bad">Hay un punto fuera de rango: '+bad.map(oxN).join(' y ')+' mg/L (lo ideal es 0,5 a 1,5).</div>':'')+(rc?'<button type="button" class="btn primary" data-oxa="abrir" data-id="'+rc.id+'">'+ic('eye')+'Abrir monitoreo '+rc.id+'</button>':'<div class="of-ro">Todavía no hay monitoreos de este sistema.</div>')+'</div></section>'}
  var bg='<svg class="ox-bg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 70 C20 55 35 75 55 60 S85 40 100 48 L100 100 L0 100Z" style="fill:var(--surface)" opacity=".7"/><path d="M-2 12 C18 20 30 8 50 16 S80 6 102 14" stroke="#5B9BD5" stroke-width="2.2" fill="none"/><path d="M8 0 C14 30 30 40 36 100" style="stroke:var(--line2)" stroke-width="1.2" fill="none"/><path d="M0 48 C30 44 60 52 100 36" style="stroke:var(--line2)" stroke-width="1.2" fill="none"/><path d="M60 0 C62 30 70 60 66 100" style="stroke:var(--line2)" stroke-width="1" fill="none"/><g style="stroke:var(--line)" stroke-width=".3">'+[10,20,30,40,50,60,70,80,90].map(function(n){return'<path d="M'+n+' 0V100M0 '+n+'H100"/>'}).join('')+'</g></svg>';
  v.innerHTML=offHead('Visor de SAP','Visor de SAP','Cada pin es un sistema. Rojo: algún punto del último monitoreo salió de rango. Verde: todo en rango. Gris: aún sin monitoreo.')+'<div class="ox-lg"><span><i style="background:var(--good)"></i>En rango</span><span><i style="background:var(--brand)"></i>Fuera de rango</span><span><i style="background:var(--neutral)"></i>Sin monitoreo</span></div><div class="ox-two ox-vz"><div class="ox-map" role="group" aria-label="Mapa esquemático de sistemas">'+bg+pins+'</div>'+panel+'</div><div class="note ox-nm">Mapa esquemático de los sistemas.</div>'}
@@ -8037,7 +8053,7 @@ body{
  --dt-touch:44px;--dt-r-pill:99px;--dt-r-sheet:26px;
  --dt-ring-w:2px;--dt-ring-off:2px;--dt-tint:8%;
  --dt-modal-r:24px;--dt-ctl-h:40px;--dt-ctl-r:12px;--dt-modal-close:44px;--dt-dur-pop:.36s;--dt-dur-pop-out:.2s;--dt-ease-pop:cubic-bezier(.16,1,.3,1);--dt-ease-pop-out:cubic-bezier(.5,0,.9,.4);--dt-dur-kid:.32s;--dt-kid-rise:12px;--dt-modal-scrim:rgba(20,20,18,.16);--dt-modal-shadow:0 10px 40px rgba(20,20,18,.14),0 0 0 1px rgba(20,20,18,.07);--dt-modal-shadow-up:0 -10px 40px rgba(20,20,18,.14),0 0 0 1px rgba(20,20,18,.07);
- --dt-total-fs:17px;--dt-total-fw:600;--dt-search-border:var(--dt-line);--dt-search-shadow:0 1px 3px rgba(20,30,45,.12);--dt-press:.975;--dt-press-row:.98;--dt-press-sm:.94;--dt-press-wash:5%;--dt-press-light:1.12;--dt-hover-light:1.06;
+ --dt-total-fs:17px;--dt-total-fw:600;--dt-search-border:var(--dt-line);--dt-search-shadow:0 1px 3px rgba(20,30,45,.12);--dt-press:.975;--dt-bar-ink:var(--pal-bar-ink,#fff);--dt-ctl-open:var(--brand-soft,var(--surface2));--dt-ctl-open-ink:var(--brand);--dt-ico-ctl:18px;--dt-ico-solo:22px;--dt-ico-open-fill:currentColor;--dt-ctl-open-bd:transparent;--dt-btn-solo:44px;--dt-fil-act-bg:var(--brand-soft,var(--surface2));--dt-fil-act-ink:var(--brand);--dt-fil-act-bd:var(--brand);--dt-dis-op:.5;--dt-press-row:.98;--dt-press-sm:.94;--dt-press-wash:5%;--dt-press-light:1.12;--dt-hover-light:1.06;
  --dt-spring:cubic-bezier(.2,1.3,.4,1);--dt-ease-out:cubic-bezier(.2,.8,.2,1);--dt-ease-in:cubic-bezier(.4,0,1,1);--dt-dur-sheet:.3s;--dt-dur-sheet-out:.26s;--dt-dur-scrim:.2s;--dt-dur-expand:.4s;--dt-dur-enter:.32s;--dt-dur-field:.24s;--dt-stagger:.06s;--dt-dur-press:.08s;--dt-dur-spring:.4s;--dt-scrim:rgba(10,15,25,.42)
 }
 @keyframes oxsheet{from{transform:translateY(100%)}}
@@ -9571,14 +9587,14 @@ html[data-theme="dark"]:not([data-ofbg="azul"]):not([data-barc="rojo"]) body:has
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]):not([data-ofbg="azul"]):not([data-barc="rojo"]) body:has(#vOff:not([hidden])){--bar-bg:linear-gradient(180deg,color-mix(in srgb,var(--ink) 13%,var(--bg)),var(--bg))}}
 
 @media (max-width:640px){
-html[data-barc="rojo"]{--bar-bg:var(--pal-bar,#C8102E);--bar-ink:#fff}
+html[data-barc="rojo"]{--bar-bg:var(--pal-bar,#C8102E);--bar-ink:var(--pal-bar-ink,#fff)}
 html[data-barc="rojo"][data-theme="dark"]{--bar-bg:#7F0E1D}
 @media (prefers-color-scheme:dark){html[data-barc="rojo"]:not([data-theme="light"]){--bar-bg:#7F0E1D}}
-html[data-barc="rojo"] .top .menu,html[data-barc="rojo"] .top .bell,html[data-barc="rojo"] .top .uchip,html[data-barc="rojo"] .top .chev{color:#fff!important}
-html[data-barc="rojo"] .top .crest{border-color:rgba(255,255,255,.7)!important;background:#fff!important}
+html[data-barc="rojo"] .top .menu,html[data-barc="rojo"] .top .bell,html[data-barc="rojo"] .top .uchip,html[data-barc="rojo"] .top .chev{color:var(--dt-bar-ink)!important}
+html[data-barc="rojo"] .top .crest{border-color:color-mix(in srgb,var(--dt-bar-ink) 70%,transparent)!important;background:var(--dt-bar-ink)!important}
 html[data-barc="rojo"] .top .bell{background:transparent!important;box-shadow:none;border-color:rgba(255,255,255,.75)!important}
-html[data-barc="rojo"] .top .bell b{background:#fff;color:var(--pal-bar,#C8102E)}
-html[data-barc="rojo"] .top .av{background:#fff;color:var(--pal-bar,#C8102E)}
+html[data-barc="rojo"] .top .bell b{background:var(--dt-bar-ink);color:var(--pal-bar,#C8102E)}
+html[data-barc="rojo"] .top .av{background:var(--dt-bar-ink);color:var(--pal-bar,#C8102E)}
 }
 html:not([data-ofbg="azul"]) body:has(#vOff:not([hidden])) .pv-sg{background:transparent}
 html[data-theme="dark"]:not([data-ofbg="azul"]) body:has(#vOff:not([hidden])) .pv-sg{background:var(--surface2)}
@@ -9628,8 +9644,8 @@ body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-sg.oxml.oxmr{-webkit-mask
 
 /* ===== Fondo blanco suave (por defecto en Offline); tarjetas siguen los ajustes de Preferencias > Tarjetas ===== */
 @media (prefers-color-scheme:light){
-html[data-ofbg="blanco"]:not([data-theme="dark"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]){background:#fff}
-html[data-ofbg="blanco"]:not([data-theme="dark"]):not([data-barc="rojo"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]){--bar-bg:linear-gradient(180deg,color-mix(in srgb,var(--ink) 13%,#fff),#fff)}
+html[data-ofbg="blanco"]:not([data-theme="dark"]) body:has(#vOff:not([hidden])){background:#fff}
+html[data-ofbg="blanco"]:not([data-theme="dark"]):not([data-barc="rojo"]) body:has(#vOff:not([hidden])){--bar-bg:linear-gradient(180deg,color-mix(in srgb,var(--ink) 13%,#fff),#fff)}
 html[data-ofbg="blanco"]:not([data-theme="dark"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]) :is(.bq-fb,.bq-sc:not(.on),.nsx-b,.pv-s:not([data-on="1"]),.pvx-g:not([data-on="1"]),.atm-s,#vOff select,.ox-in,.atm-sel){background:#F5F5F3;border-color:#E3E5E8}
 html[data-ofbg="blanco"]:not([data-theme="dark"]):not([data-card="flat"]):not([data-card="orig"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]){--card-bg:#fff}
 html[data-ofbg="blanco"]:not([data-theme="dark"]):not([data-card="flat"]):not([data-card="orig"]):not([data-cardu]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]){--card-bd:0 solid var(--line);--card-sh:0 1px 2px rgba(16,24,40,.06),0 12px 28px -16px rgba(16,24,40,.28);--card-r:20px}
@@ -9637,8 +9653,8 @@ html[data-ofbg="blanco"]:not([data-theme="dark"]):not([data-card="flat"]):not([d
 html[data-ofbg="blanco"]:not([data-theme="dark"]):not([data-card="flat"]):not([data-card="orig"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it{border-radius:var(--card-r);padding:var(--card-pad,16px)}
 @media (max-width:640px){html[data-ofbg="blanco"]:not([data-theme="dark"]):not([data-card="flat"]):not([data-card="orig"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff tr{background:var(--card-bg)}}
 }
-html[data-ofbg="blanco"][data-theme="light"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]){background:#fff}
-html[data-ofbg="blanco"][data-theme="light"]:not([data-barc="rojo"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]){--bar-bg:linear-gradient(180deg,color-mix(in srgb,var(--ink) 13%,#fff),#fff)}
+html[data-ofbg="blanco"][data-theme="light"] body:has(#vOff:not([hidden])){background:#fff}
+html[data-ofbg="blanco"][data-theme="light"]:not([data-barc="rojo"]) body:has(#vOff:not([hidden])){--bar-bg:linear-gradient(180deg,color-mix(in srgb,var(--ink) 13%,#fff),#fff)}
 html[data-ofbg="blanco"][data-theme="light"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) :is(.bq-fb,.bq-sc:not(.on),.nsx-b,.pv-s:not([data-on="1"]),.pvx-g:not([data-on="1"]),.atm-s,#vOff select,.ox-in,.atm-sel){background:#F5F5F3;border-color:#E3E5E8}
 html[data-ofbg="blanco"][data-theme="light"]:not([data-card="flat"]):not([data-card="orig"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]){--card-bg:#fff}
 html[data-ofbg="blanco"][data-theme="light"]:not([data-card="flat"]):not([data-card="orig"]):not([data-cardu]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]){--card-bd:0 solid var(--line);--card-sh:0 1px 2px rgba(16,24,40,.06),0 12px 28px -16px rgba(16,24,40,.28);--card-r:20px}
@@ -10501,23 +10517,23 @@ html:root[data-pal="grafito"][data-theme="dark"]{--brand:#AAB4C3;--brand-soft:#2
 
 /* Cabecera B (celular, Offline): avatar solo con la inicial, sin flecha; título que se compacta al bajar */
 @media (max-width:640px){
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .chev{display:none!important}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip{width:44px!important;min-width:44px;padding:0!important;justify-content:center;gap:0}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:34px!important;height:34px!important;border-radius:50%;background:var(--brand-soft)!important;color:var(--brand)!important;border:1.5px solid var(--brand);box-sizing:border-box;font-weight:600;transition:transform .12s}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip:active .av{transform:scale(.92)}
-html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:#fff}
+html body:has(#vOff:not([hidden])) .top #uchip .chev{display:none!important}
+html body:has(#vOff:not([hidden])) .top #uchip{width:44px!important;min-width:44px;padding:0!important;justify-content:center;gap:0}
+html body:has(#vOff:not([hidden])) .top #uchip .av{width:34px!important;height:34px!important;border-radius:50%;background:var(--brand-soft)!important;color:var(--brand)!important;border:1.5px solid var(--brand);box-sizing:border-box;font-weight:600;transition:transform .12s}
+html body:has(#vOff:not([hidden])) .top #uchip:active .av{transform:scale(.92)}
+html[data-barc="rojo"] body:has(#vOff:not([hidden])) .top #uchip .av{background:rgba(255,255,255,.16)!important;color:#fff!important;border-color:#fff}
 }
 
 /* Cabecera A (celular, Offline): escudo, título, filtro y perfil en una sola fila, sin barra aparte */
 @media (max-width:640px){
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .in{height:48px;padding:0 16px;display:flex;align-items:center;justify-content:space-between}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .crest,html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip{pointer-events:auto}
+html body:has(#vOff:not([hidden])) .top .crest,html body:has(#vOff:not([hidden])) .top #uchip{pointer-events:auto}
 }
 
 /* Cabecera: filtro y perfil del mismo tamaño (46 px); buscador visible junto al botón de filtros (modo D) */
 @media (max-width:640px){
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip{width:46px!important;min-width:46px;height:46px}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:46px!important;height:46px!important;font-size:18px}
+html body:has(#vOff:not([hidden])) .top #uchip{width:46px!important;min-width:46px;height:46px}
+html body:has(#vOff:not([hidden])) .top #uchip .av{width:46px!important;height:46px!important;font-size:18px}
 html[data-pvbs="d"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .bq{display:contents}
 html[data-pvbs="d"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-bar{display:flex!important;order:-10;margin:8px 0 12px;gap:10px;align-items:center}
 html[data-pvbs="d"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-bar:not(.pvx-sx) .pv-s{flex:1;width:auto;padding:0 14px;justify-content:flex-start;height:46px;border-radius:23px;cursor:text}
@@ -10539,7 +10555,7 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::before,ht
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::before{content:attr(data-ey);top:-12px;font-size:12px;line-height:14px;font-weight:400;color:var(--muted)}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::after{content:attr(data-pt);top:3px;font-size:19px;line-height:22px;font-weight:600}
 html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top{background:var(--bar-bg)!important}
-html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::before,html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::after{color:#fff}
+html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::before,html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::after{color:var(--dt-bar-ink)}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .head{padding-top:0}
 }
 
@@ -10589,8 +10605,8 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbfl .pvx-sd{top:7p
 }
 
 /* Perfil: un solo color (fondo de la paleta, letra en tinta de la paleta), sin borde */
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{background:var(--brand)!important;color:var(--brand-ink,#fff)!important;border:0!important}
-html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{background:#fff!important;color:var(--pal-bar,#C8102E)!important;border:0!important}
+html body:has(#vOff:not([hidden])) .top #uchip .av{background:var(--brand)!important;color:var(--brand-ink,#fff)!important;border:0!important}
+html[data-barc="rojo"] body:has(#vOff:not([hidden])) .top #uchip .av{background:#fff!important;color:var(--pal-bar,#C8102E)!important;border:0!important}
 
 
 /* Barra al bajar: transición ligada al desplazamiento (sin saltos) y sin línea inferior */
@@ -10598,7 +10614,7 @@ html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top{background:color-mix(in srgb,var(--surface) calc(var(--pvx-b,0)*100%),transparent)!important;box-shadow:none!important;transition:none!important}
 html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top{background:var(--bar-bg)!important}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname{transition:none;color:color-mix(in srgb,var(--ink) calc((1 - min(1, var(--pvx-t,0)*2))*100%),transparent)!important}
-html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname{color:color-mix(in srgb,#fff calc((1 - min(1, var(--pvx-t,0)*2))*100%),transparent)!important}
+html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname{color:color-mix(in srgb,var(--dt-bar-ink) calc((1 - min(1, var(--pvx-t,0)*2))*100%),transparent)!important}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::before,html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::after{transition:none;opacity:max(0, calc((var(--pvx-t,0) - .5)*2));transform:translateY(calc((1 - var(--pvx-t,0))*5px))}
 }
 
@@ -10631,8 +10647,8 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-sbi{padding:0 4px 0
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top{height:56px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .in{height:56px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user{gap:8px}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip{width:40px!important;min-width:40px;height:40px}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:36px!important;height:36px!important;font-size:15px;margin:0 auto}
+html body:has(#vOff:not([hidden])) .top #uchip{width:40px!important;min-width:40px;height:40px}
+html body:has(#vOff:not([hidden])) .top #uchip .av{width:36px!important;height:36px!important;font-size:15px;margin:0 auto}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user .pvx-hf{width:40px;height:40px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user .pvx-hf svg.i{width:20px;height:20px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user .pvx-hf::after{content:"";position:absolute;inset:-2px}
@@ -10872,9 +10888,9 @@ html[data-theme="dark"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-
 
 /* Avatar de perfil como en Sift: círculo liso del mismo tamaño que el botón de filtros, sin fondo ni sombra al tocar */
 @media (max-width:640px){
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip{width:44px!important;min-width:44px;height:44px;padding:0!important;border-radius:50%;background:none!important;box-shadow:none;-webkit-tap-highlight-color:transparent}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:44px!important;height:44px!important;font-size:16px!important;box-shadow:0 2px 8px rgba(0,0,0,.18)}
-html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av,html[data-ofbg="azul"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{box-shadow:0 2px 8px rgba(0,0,0,.32)}
+html body:has(#vOff:not([hidden])) .top #uchip{width:44px!important;min-width:44px;height:44px;padding:0!important;border-radius:50%;background:none!important;box-shadow:none;-webkit-tap-highlight-color:transparent}
+html body:has(#vOff:not([hidden])) .top #uchip .av{width:44px!important;height:44px!important;font-size:16px!important;box-shadow:0 2px 8px rgba(0,0,0,.18)}
+html[data-barc="rojo"] body:has(#vOff:not([hidden])) .top #uchip .av,html[data-ofbg="azul"] body:has(#vOff:not([hidden])) .top #uchip .av{box-shadow:0 2px 8px rgba(0,0,0,.32)}
 }
 
 /* Listas de selección (Sistema, Estado, Ordenar…): tamaño y color como en Sift, con la paleta elegida */
@@ -10906,8 +10922,8 @@ html:has(.pvx-sh.on) .pvx-up{opacity:0!important;pointer-events:none!important}
 
 /* Perfil en la cabecera móvil: el nombre y el cargo no se muestran (solo el avatar) y el avatar nunca se achata */
 @media (max-width:640px){
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .who{display:none!important}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{flex:none}
+html body:has(#vOff:not([hidden])) .top #uchip .who{display:none!important}
+html body:has(#vOff:not([hidden])) .top #uchip .av{flex:none}
 }
 
 /* Cabecera móvil de Offline: solo escudo, título y avatar en todo el rango (sin la palabra DATASS ni el separador) */
@@ -11099,8 +11115,8 @@ html body:not([data-oxcg="1"]) #vOff.pvx-tbin [style*="--i:"]{animation:pvxRiseS
 
 /* Barra superior (Offline): el nombre del perfil nunca se parte en dos líneas; el nombre de la entidad es el que se recorta */
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .user{flex:none}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip :is(.who,.who b,.who small){white-space:nowrap}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{flex:none}
+html body:has(#vOff:not([hidden])) .top #uchip :is(.who,.who b,.who small){white-space:nowrap}
+html body:has(#vOff:not([hidden])) .top #uchip .av{flex:none}
 
 /* Ventanas flotantes: cada fila de la lista entra por separado, una tras otra (como Sift) */
 .pvx-sh.pvx-cas>.pvx-bd2{animation:none!important}
@@ -11164,14 +11180,14 @@ html[data-oly][data-oly] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx
 html[data-oly][data-oly] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-mr .pv-gsel{display:none!important}
 
 /* ===== Mensaje vacío de la Bandeja (propuesta B): icono neutro, texto y botón de contorno ===== */
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 16px 32px}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .empty .pvx-ei{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 0 14px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--muted)}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .empty .pvx-ei svg{width:26px;height:26px}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .empty b{display:block;font-size:17px;font-weight:600;color:var(--ink);margin:0 0 6px}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .empty span{display:block;font-size:14px;line-height:1.5;color:var(--muted);max-width:300px;margin:0 0 18px}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .empty .pv-cl{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--line,#D0D5DD);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .12s,transform .1s}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .empty .pv-cl svg{width:16px;height:16px;flex:none}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .empty .pv-cl:active{transform:scale(.98);background:color-mix(in srgb,var(--ink) 6%,transparent)}
+html body:has(#vOff:not([hidden])) .empty{display:flex;flex-direction:column;align-items:center;text-align:center;padding:40px 16px 32px}
+html body:has(#vOff:not([hidden])) .empty .pvx-ei{width:56px;height:56px;border-radius:50%;display:grid;place-items:center;margin:0 0 14px;background:color-mix(in srgb,var(--ink) 6%,transparent);color:var(--muted)}
+html body:has(#vOff:not([hidden])) .empty .pvx-ei svg{width:26px;height:26px}
+html body:has(#vOff:not([hidden])) .empty b{display:block;font-size:17px;font-weight:600;color:var(--ink);margin:0 0 6px}
+html body:has(#vOff:not([hidden])) .empty span{display:block;font-size:14px;line-height:1.5;color:var(--muted);max-width:300px;margin:0 0 18px}
+html body:has(#vOff:not([hidden])) .empty .pv-cl{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 18px;border-radius:99px;border:1px solid var(--line,#D0D5DD);background:transparent;color:var(--ink);font:inherit;font-size:14px;font-weight:500;cursor:pointer;transition:background .12s,transform .1s}
+html body:has(#vOff:not([hidden])) .empty .pv-cl svg{width:16px;height:16px;flex:none}
+html body:has(#vOff:not([hidden])) .empty .pv-cl:active{transform:scale(.98);background:color-mix(in srgb,var(--ink) 6%,transparent)}
 
 /* La modal bloquea el scroll con overflow:hidden en el cuerpo; eso rompía la cabecera pegada de Offline. Con clip se bloquea igual y la cabecera conserva su estado. */
 html body[style*="overflow: hidden"]:has(#vOff:not([hidden])):not([data-oxcg="1"]){overflow:clip!important}
@@ -11219,7 +11235,6 @@ html[data-oly][data-oly] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .bq 
 html[data-oly][data-oly] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .bq .bq-fb svg.i{width:22px;height:22px}
 html[data-oly][data-oly] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .bq .bq-fb:active{transform:scale(.92);background:color-mix(in srgb,var(--ink) 6%,var(--surface))}
 html[data-oly][data-oly] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .bq .bq-fb .fn{position:absolute;top:-5px;right:-5px;min-width:18px;height:18px;padding:0 5px;border-radius:99px;background:var(--brand);color:var(--on-brand,#fff);font-size:11px;font-weight:600;line-height:18px;text-align:center}
-html:has(.pvx-sh.on[aria-label="Buscar y filtrar"]) html[data-oly][data-oly] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .bq .bq-fb{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);box-shadow:0 0 0 3px color-mix(in srgb,var(--brand) 16%,transparent)}
 html[data-oly][data-oly] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-mr .atm-vt{display:flex!important;gap:2px;padding:3px;border:0!important;border-radius:var(--dt-r-pill)!important;background:color-mix(in srgb,var(--dt-sel) 7%,var(--dt-surface))!important;box-shadow:none!important;overflow:visible!important;height:auto}
 html[data-oly][data-oly] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-mr .atm-vt button{width:40px;height:34px;padding:0;border:0!important;border-radius:var(--dt-r-pill)!important;background:transparent!important;color:var(--muted)!important;box-shadow:none!important;display:flex;align-items:center;justify-content:center}
 html[data-oly][data-oly] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-mr .atm-vt button[aria-pressed="true"]{background:var(--surface)!important;color:var(--dt-sel)!important;box-shadow:0 0 0 .5px var(--dt-line),0 1px 4px rgba(20,30,45,.1)!important}
@@ -11400,10 +11415,10 @@ html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv
 #vOff .bq-act.oxgrow{height:0!important;margin-top:0!important;overflow:hidden!important;opacity:0!important}
 
 /* Avatar del perfil en la barra superior (móvil y web): círculo con contorno y silueta de usuario en líneas (opción D); sigue la paleta, y en barra roja va en blanco */
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{font-size:0!important;line-height:0;position:relative;background:color-mix(in srgb,var(--brand) 10%,var(--surface,#fff))!important;color:var(--brand)!important;border:0!important;box-shadow:inset 0 0 0 1.5px var(--brand)!important}
- html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.5 20c.6-3.6 3.6-5.6 7.5-5.6s6.900 2 7.500 5.600'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.5 20c.6-3.6 3.6-5.6 7.5-5.6s6.900 2 7.500 5.600'/%3E%3C/svg%3E") center/contain no-repeat}
- html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)!important}
-@media (max-width:640px){html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av::before{width:24px;height:24px}}
+html:root:root body:has(#vOff:not([hidden])) .top #uchip .av{font-size:0!important;line-height:0;position:relative;background:color-mix(in srgb,var(--brand) 10%,var(--surface,#fff))!important;color:var(--brand)!important;border:0!important;box-shadow:inset 0 0 0 1.5px var(--brand)!important}
+ html:root:root body:has(#vOff:not([hidden])) .top #uchip .av::before{content:"";position:absolute;left:50%;top:50%;width:20px;height:20px;transform:translate(-50%,-50%);background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.5 20c.6-3.6 3.6-5.6 7.5-5.6s6.900 2 7.500 5.600'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.9' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='8' r='3.6'/%3E%3Cpath d='M4.5 20c.6-3.6 3.6-5.6 7.5-5.6s6.900 2 7.500 5.600'/%3E%3C/svg%3E") center/contain no-repeat}
+ html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])) .top #uchip .av{background:transparent!important;color:#fff!important;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.9)!important}
+@media (max-width:640px){html:root:root body:has(#vOff:not([hidden])) .top #uchip .av::before{width:24px;height:24px}}
 
 /* Avatares de perfil (Perfil y Cambiar de perfil): mismo estilo que la barra superior (contorno y fondo suave de la paleta), conservando la letra */
 html:root:root body .pfx-av,html:root:root body .pvx-pk .pvx-it .pfx-in{background:color-mix(in srgb,var(--brand) 10%,var(--surface,#fff))!important;color:var(--brand)!important;box-shadow:inset 0 0 0 1.5px var(--brand)!important;border:0!important}
@@ -11478,34 +11493,34 @@ html:root:root:root[data-pvcard="f"]:not([data-pvfc="1"]) body:has(#vOff:not([hi
 html:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-r.pvx-ma.pvx-mt{grid-template-columns:70px minmax(68px,.85fr) minmax(108px,1.3fr) 64px;column-gap:6px}
 
 /* Barra superior: ícono de perfil con tamaño normalizado en Offline */
-@media (max-width:640px){html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip,html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:32px;height:32px;min-width:32px}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av svg{width:18px;height:18px}}
+@media (max-width:640px){html:root:root body:has(#vOff:not([hidden])) .top #uchip,html:root:root body:has(#vOff:not([hidden])) .top #uchip .av{width:32px;height:32px;min-width:32px}
+html:root:root body:has(#vOff:not([hidden])) .top #uchip .av svg{width:18px;height:18px}}
 /* Tarjeta Con foto: sin círculo de estado (ya lo dicen el color y el texto); actividad como segunda etiqueta arriba a la derecha en 1 por fila */
 html:root:root:root[data-pvcard="f"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-fp>.pvx-fi{display:none!important}
 html:root:root:root[data-pvcard="f"][data-pvfc="1"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-fp>.pvx-fa{display:flex;align-items:center;gap:4px;position:absolute;top:10px;right:10px;max-width:46%;padding:3px 9px;border-radius:12px;background:rgba(20,30,45,.55);color:#fff;font-size:12px;font-weight:600;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html:root:root:root[data-pvcard="f"][data-pvfc="1"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-fa svg{width:14px;height:14px;flex:none}
-@media (max-width:640px){html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip{width:32px!important;min-width:32px!important;height:32px!important}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{width:32px!important;height:32px!important}}
+@media (max-width:640px){html:root:root body:has(#vOff:not([hidden])) .top #uchip{width:32px!important;min-width:32px!important;height:32px!important}
+html:root:root body:has(#vOff:not([hidden])) .top #uchip .av{width:32px!important;height:32px!important}}
 
 /* Color propio claro: la letra y los íconos sobre el color de la paleta pasan a oscuros cuando hace falta para que se lean */
-html:root[data-barc="rojo"]{--bar-ink:var(--brand-ink,#fff)}
-html:root[data-barc="rojo"] .top :is(.menu,.bell,.uchip,.chev,.word,.entname,.entlnk,.modtitle,.user,.who b,.who small){color:var(--brand-ink,#fff)!important}
-html:root[data-barc="rojo"] .top .crest{border-color:color-mix(in srgb,var(--brand-ink,#fff) 70%,transparent)!important}
-html:root[data-barc="rojo"] .top .bell{border-color:color-mix(in srgb,var(--brand-ink,#fff) 75%,transparent)!important}
-html:root[data-barc="rojo"] .top #uchip .av{border-color:var(--brand-ink,#fff)}
+html:root[data-barc="rojo"]{--bar-ink:var(--pal-bar-ink,#fff)}
+html:root[data-barc="rojo"] .top :is(.menu,.bell,.uchip,.chev,.word,.entname,.entlnk,.modtitle,.user,.who b,.who small){color:var(--dt-bar-ink)!important}
+html:root[data-barc="rojo"] .top .crest{border-color:color-mix(in srgb,var(--dt-bar-ink) 70%,transparent)!important}
+html:root[data-barc="rojo"] .top .bell{border-color:color-mix(in srgb,var(--dt-bar-ink) 75%,transparent)!important}
+html:root[data-barc="rojo"] .top #uchip .av{border-color:var(--dt-bar-ink)}
 html:root .pvx-ok{color:var(--dt-brand-ink,var(--brand-ink,#fff))}
-html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #uchip .av{color:var(--brand-ink,#fff)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--brand-ink,#fff) 90%,transparent)!important}
-html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .modtitle,html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .modtitle *{color:var(--brand-ink,#fff)!important}
-html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname{color:color-mix(in srgb,var(--brand-ink,#fff) calc((1 - min(1, var(--pvx-t,0)*2))*100%),transparent)!important}
+html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])) .top #uchip .av{color:var(--dt-bar-ink)!important;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--dt-bar-ink) 90%,transparent)!important}
+html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .modtitle,html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .modtitle *{color:var(--dt-bar-ink)!important}
+html:root:root[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname{color:color-mix(in srgb,var(--dt-bar-ink) calc((1 - min(1, var(--pvx-t,0)*2))*100%),transparent)!important}
 
 /* Barra superior (combinar con el fondo): al bajar toma el color real del fondo de la página, no el blanco de las tarjetas */
 html body:has(#vOff:not([hidden])){--ofpg:var(--bg)}
 html:not([data-ofbg="azul"]) body:has(#vOff:not([hidden])){--ofpg:#EDEDEB}
 html[data-theme="dark"]:not([data-ofbg="azul"]) body:has(#vOff:not([hidden])){--ofpg:var(--bg)}
 @media (prefers-color-scheme:dark){html:not([data-theme="light"]):not([data-ofbg="azul"]) body:has(#vOff:not([hidden])){--ofpg:var(--bg)}}
-html[data-ofbg="blanco"]:not([data-theme="dark"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]){--ofpg:#fff}
-html[data-ofbg="blanco"][data-theme="light"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]){--ofpg:#fff}
-html:not([data-barc="rojo"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top{background:color-mix(in srgb,var(--ofpg,var(--surface)) calc(var(--pvx-b,0)*100%),transparent)!important}
+html[data-ofbg="blanco"]:not([data-theme="dark"]) body:has(#vOff:not([hidden])){--ofpg:#fff}
+html[data-ofbg="blanco"][data-theme="light"] body:has(#vOff:not([hidden])){--ofpg:#fff}
+html:not([data-barc="rojo"]) body:has(#vOff:not([hidden])) .top{background:color-mix(in srgb,var(--ofpg,var(--surface)) calc(var(--pvx-b,0)*100%),transparent)!important}
 
 /* Tu color: muestra con avance del color elegido */
 .pfx2 .pvx-cpb{display:flex;flex-direction:column;gap:6px}
@@ -11522,7 +11537,7 @@ html:root:root .pvx-cl:active{border-color:transparent!important}
 :root{--pgt:#fcf8f9;--pgt2:#f7edef;--pgt3:#f1dfe2}
 :root[data-theme="dark"]{--pgt:#181112;--pgt2:#181112;--pgt3:#181112}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--pgt:#181112;--pgt2:#181112;--pgt3:#181112}}
-html[data-ofpal="1"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]){background:var(--pgt)!important;--ofpg:var(--pgt)}
+html[data-ofpal="1"] body:has(#vOff:not([hidden])){background:var(--pgt)!important;--ofpg:var(--pgt)}
 
 /* Pastilla lista/tarjeta, buscador, botón de filtro y línea de pestañas: tinte suave de la paleta elegida (antes gris fijo) */
 html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-mr .atm-vt{background:color-mix(in srgb,var(--brand) 12%,var(--surface))!important}
@@ -11530,8 +11545,8 @@ html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) :is(.pvx-
 html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-sg{border-bottom-color:color-mix(in srgb,var(--brand) 22%,var(--surface))!important}
 
 /* Intensidad del fondo «Paleta»: Sutil (por defecto), Suave y Marcada */
-html[data-ofpal="1"][data-pgi="suave"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]){background:var(--pgt2)!important;--ofpg:var(--pgt2)}
-html[data-ofpal="1"][data-pgi="marcada"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]){background:var(--pgt3)!important;--ofpg:var(--pgt3)}
+html[data-ofpal="1"][data-pgi="suave"] body:has(#vOff:not([hidden])){background:var(--pgt2)!important;--ofpg:var(--pgt2)}
+html[data-ofpal="1"][data-pgi="marcada"] body:has(#vOff:not([hidden])){background:var(--pgt3)!important;--ofpg:var(--pgt3)}
 
 /* Tarjeta con foto, 1 por fila (propuesta A): título con el código a la derecha, SAP y fecha, y una fila de etiquetas con la actividad y el estado */
 .pvx-fch{display:none}
@@ -11549,15 +11564,15 @@ html:root:root:root[data-pvcard="f"][data-pvfc="1"] body:has(#vOff:not([hidden])
 html:root:root:root[data-pvcard="f"][data-pvfc="1"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-fa2 svg{width:14px;height:14px;flex:none}
 
 /* Paginado de la bandeja: «Mostrando X de N registros» y enlace «Ver K más» (en lugar de páginas con flechas) */
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-vmr{display:flex!important;flex-direction:column;align-items:center;gap:2px;padding:14px 0 18px;margin:0}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-vmr .atm-pi{font-size:12px;color:var(--muted);text-align:center}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-vm{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:10px 16px;font-size:14px;font-weight:500;color:var(--brand);text-decoration:underline;text-underline-offset:4px;-webkit-tap-highlight-color:transparent;transition:opacity .12s,transform .12s}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-vm:active{opacity:.55;transform:scale(.97)}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-vm:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
+html body:has(#vOff:not([hidden])) #vOff .pvx-vmr{display:flex!important;flex-direction:column;align-items:center;gap:2px;padding:14px 0 18px;margin:0}
+html body:has(#vOff:not([hidden])) #vOff .pvx-vmr .atm-pi{font-size:12px;color:var(--muted);text-align:center}
+html body:has(#vOff:not([hidden])) #vOff .pvx-vm{all:unset;box-sizing:border-box;cursor:pointer;min-height:44px;padding:10px 16px;font-size:14px;font-weight:500;color:var(--brand);text-decoration:underline;text-underline-offset:4px;-webkit-tap-highlight-color:transparent;transition:opacity .12s,transform .12s}
+html body:has(#vOff:not([hidden])) #vOff .pvx-vm:active{opacity:.55;transform:scale(.97)}
+html body:has(#vOff:not([hidden])) #vOff .pvx-vm:focus-visible{outline:2px solid var(--brand);outline-offset:2px;border-radius:8px}
 
 /* Barra superior «Combinar con el fondo» en web: fondo sólido del color de la página (el degradado por scroll solo aplica en el móvil) */
-@media (min-width:641px){html:not([data-barc="rojo"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top{background:var(--ofpg,var(--surface))!important}}
-@media (min-width:641px){html:not([data-barc="rojo"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]){--bar-ink:var(--ink,#1F2933)}}
+@media (min-width:641px){html:not([data-barc="rojo"]) body:has(#vOff:not([hidden])) .top{background:var(--ofpg,var(--surface))!important}}
+@media (min-width:641px){html:not([data-barc="rojo"]) body:has(#vOff:not([hidden])){--bar-ink:var(--ink,#1F2933)}}
 
 /* Tarjeta con foto, 1 por fila: en pantallas grandes pasa a columnas automáticas (en el móvil sigue 1 por fila) */
 @media (min-width:641px){html:root:root:root[data-pvcard="f"][data-pvfc="1"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-ls{grid-template-columns:repeat(auto-fill,minmax(340px,1fr))!important}}
@@ -11566,10 +11581,10 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-vm:focus-visi
 html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #side .tcnt.oxbd{background:var(--brand)!important;color:var(--brand-ink,#fff)!important}
 
 /* Barra superior «Color de la paleta» en web: toma el color de la paleta elegida (antes quedaba en el rojo base) */
-@media (min-width:641px){html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top{background:var(--pal-bar,#C8102E)!important}}
+@media (min-width:641px){html[data-barc="rojo"] body:has(#vOff:not([hidden])) .top{background:var(--pal-bar,#C8102E)!important}}
 
 /* Escudo con la barra «Color de la paleta» en web: toma el color del texto de la barra (antes quedaba del mismo color que la barra y no se veía con paletas claras) */
-@media (min-width:641px){html[data-barc="rojo"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top .crest{background:var(--bar-ink,#fff)!important}}
+@media (min-width:641px){html[data-barc="rojo"] body:has(#vOff:not([hidden])) .top .crest{background:var(--dt-bar-ink)!important}}
 
 /* Espacio bajo «Ordenar por» cuando la Bandeja se ve en tarjetas (con foto o compacta): web 16 px, móvil 12 px hasta la primera tarjeta */
 @media (min-width:641px){html:root:root:root:is([data-pvcard="f"],[data-pvcard="k"]) body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pvx-so{margin-bottom:10px}}
@@ -11751,15 +11766,12 @@ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .nsx-sb:not(:f
 @media (min-width:641px){html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-sr{display:none!important}}
 /* Buscador del menú desplegable en foco: mismo borde y anillo (token --dt-ring-w) que el buscador principal */
 html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .nsx-sb:focus-within{border-color:var(--dt-brand)}
-/* Botón Filtros con los filtros desplegados: ícono relleno y texto del color de la paleta (fondo sin cambios) */
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .bq-fb[aria-expanded="true"]{color:var(--dt-brand)}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .bq-fb[aria-expanded="true"] svg.i path{fill:currentColor;stroke-linejoin:round}
 
 /* Selectores con buscador: opciones sin movimiento al escribir, apertura corta en web y coincidencia resaltada (no aplica a Carga operativa) */
 html body .nsx-p:not(.ocg) .nsx-o{animation:none!important}
 @keyframes nsxpin{from{opacity:0;transform:translateY(-4px) scale(.985)}to{opacity:1;transform:none}}
 @media (min-width:641px){html body .nsx-p:not(.ocg):not(.out):not(.nax){animation:nsxpin .18s cubic-bezier(.2,.9,.25,1) both!important}}
-html body .nsx-p:not(.ocg) .nsx-o mark{background:var(--brand-soft);color:var(--dt-brand,var(--brand));font-weight:600;border-radius:3px;padding:0 1px}
+html body .nsx-p .nsx-o mark,html body .pvx-pk .pvx-it .t mark{background:var(--brand-soft);color:var(--dt-brand,var(--brand));font-weight:600;border-radius:3px;padding:0 1px}
 
 /* Botón Ordenar en web: mismo punto indicador que en móvil cuando hay un orden distinto al inicial */
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pvx-wso .pvx-sd{position:absolute;top:6px;right:6px;width:8px;height:8px;border-radius:50%;background:var(--pal-ac,#C8102E);box-shadow:0 0 0 2px var(--surface)}
@@ -11858,5 +11870,45 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) :is(.atm-vt,.pvx-so) but
 /* Contador de Historial/Usuarios: el contenedor vacío de herramientas no debe quitarle ancho al texto */
 .pa-w .meta.mrow .mrt:empty{display:none}
 /* Contador "de N en total" en listas de Offline (Sincronización, Dispositivos, Registros, Historial): mismo estilo que la Bandeja */
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .meta.mrow p[data-tt]::after{content:"de " attr(data-tt) " en total";display:block;font-size:12px;font-weight:400;color:var(--muted);line-height:1.2}
+html body:has(#vOff:not([hidden])) #vOff .meta.mrow p[data-tt]::after{content:"de " attr(data-tt) " en total";display:block;font-size:12px;font-weight:400;color:var(--muted);line-height:1.2}
+/* Filtros dependientes inactivos: pista corta con el mismo gris de apoyo; el inactivo usa el estilo de deshabilitado ya existente */
+.bq-ht,.pvx-ht{display:block;font-size:12px;font-weight:400;color:var(--muted);line-height:1.3;margin-top:2px}
+.pvx-rw:disabled{cursor:not-allowed}
+
+/* Controles inactivos de Offline: misma opacidad (token --dt-dis-op) */
+body:has(#vOff:not([hidden])) #vOff :is(select:disabled,.nsx-b:disabled,.pvx-rw:disabled){opacity:var(--dt-dis-op);cursor:not-allowed}
+
+/* Íconos de los controles de la barra (Filtros, Ordenar, Tabla/Tarjetas): un solo tamaño, token --dt-ico-ctl */
+html:root:root:root body:has(#vOff:not([hidden])) #vOff :is(.bq-fb svg.i,.pvx-g svg.i,.pv-w .pvx-wso svg,:is(.atm-vt,.pvx-so) button svg){width:var(--dt-ico-ctl);height:var(--dt-ico-ctl)}
+
+/* Botón Filtros: un solo comportamiento en las 7 páginas y ambas disposiciones (tokens --dt-fil-act-*) */
+html:root:root:root:root body:has(#vOff:not([hidden])) #vOff .bq-fb:not(.on):not([aria-expanded="true"]){background:var(--dt-surface,#fff)!important}
+html:root:root:root:root body:has(#vOff:not([hidden])) #vOff .bq-fb.on{background:var(--dt-fil-act-bg)!important;color:var(--dt-fil-act-ink)!important;border-color:var(--dt-fil-act-bd)!important}
+/* Móvil: solo ícono, igual que la Bandeja de validación (el nombre «Filtros» sigue disponible para lectores de pantalla) */
+@media (max-width:640px){
+html:root:root:root:root body:has(#vOff:not([hidden])) #vOff .bq-fb{width:var(--dt-btn-solo)!important;min-width:var(--dt-btn-solo);height:var(--dt-btn-solo)!important;min-height:var(--dt-btn-solo)!important;padding:0!important;gap:0;justify-content:center!important;border-radius:14px}
+html:root:root:root:root body:has(#vOff:not([hidden])) #vOff .bq-fb svg.i{width:var(--dt-ico-solo);height:var(--dt-ico-solo)}
+html body:has(#vOff:not([hidden])) #vOff .bq-fb .bq-fl{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+}
+
+
+/* Móvil, Bandeja de validación: bordes de reposo en el neutro común (token --dt-search-border), igual que las demás páginas; el color de paleta queda para foco y estados activos */
+@media (max-width:640px){
+html:root:root:root:root body:has(#vOff:not([hidden])) #vOff :is(.pvx-sbi:not(:focus-within),.pvx-tfl,.pvx-tso){border-color:var(--dt-search-border)!important}
+}
+
+
+/* Carga operativa: tarjetas de resumen con el mismo componente .kpi de Sincronización y Dispositivos */
+.kpis.ox-k3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:14px 0 6px;padding:0;background:none;box-shadow:none;border-radius:0;overflow:visible}
+.kpis.ox-k3 .kpi .num.w{color:var(--warn)}
+@media (max-width:640px){.kpis.ox-k3{grid-template-columns:1fr 1fr}.kpis.ox-k3 .kpi:last-child{grid-column:1/-1}}
+
+/* Encabezado: textos, escudo, usuario e íconos salen de un solo token */
+html:root:root[data-barc="rojo"] .top .crest{background:var(--dt-bar-ink)!important}
+/* Botón Filtros al pulsar y mientras está abierto, web y móvil: mismo estado que el menú inferior (fondo suave de la paleta + ícono sólido). Todo sale de --dt-ctl-open, --dt-ctl-open-ink, --dt-ctl-open-bd y --dt-ico-open-fill. Con filtros aplicados (.on) manda el borde --dt-fil-act-bd */
+html:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .bq-fb:is(:active,[aria-expanded="true"]),html:root:root:root:root:root:has(.pvx-sh.on[aria-label="Buscar y filtrar"]) body:has(#vOff:not([hidden])) #vOff .bq .bq-fb,html:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .pvx-tfl:active,html:root:root:root:root:root:has(.pvx-sh.on[aria-label="Buscar y filtrar"]) body:has(#vOff:not([hidden])) #vOff .pvx-tfl{background:var(--dt-ctl-open)!important;color:var(--dt-ctl-open-ink)!important;box-shadow:none!important}
+html:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .bq-fb:is(:active,[aria-expanded="true"]):not(.on),html:root:root:root:root:root:has(.pvx-sh.on[aria-label="Buscar y filtrar"]) body:has(#vOff:not([hidden])) #vOff .bq .bq-fb:not(.on),html:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .pvx-tfl:active:not(.on),html:root:root:root:root:root:has(.pvx-sh.on[aria-label="Buscar y filtrar"]) body:has(#vOff:not([hidden])) #vOff .pvx-tfl:not(.on){border-color:var(--dt-ctl-open-bd)!important}
+html:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .bq-fb:is(:active,[aria-expanded="true"]) svg.i path,html:root:root:root:root:root:has(.pvx-sh.on[aria-label="Buscar y filtrar"]) body:has(#vOff:not([hidden])) #vOff .bq .bq-fb svg.i path,html:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .pvx-tfl:active svg.i path,html:root:root:root:root:root:has(.pvx-sh.on[aria-label="Buscar y filtrar"]) body:has(#vOff:not([hidden])) #vOff .pvx-tfl svg.i path{fill:var(--dt-ico-open-fill);stroke-linejoin:round}
+/* Bandeja en móvil con filtros aplicados: mismo estado que .bq-fb.on (tokens --dt-fil-act-*) */
+html:root:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .pvx-tfl:has(.pvx-sd:not([hidden])){background:var(--dt-fil-act-bg)!important;color:var(--dt-fil-act-ink)!important;border-color:var(--dt-fil-act-bd)!important}
 </style>
