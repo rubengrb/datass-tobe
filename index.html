@@ -2393,7 +2393,15 @@ function offInit(){if(OFF)return OFF;
   {id:'o7',nom:'Ana Flores Rojas',dep:'ANCASH',sist:[{s:7,est:'Aprobado',hist:[[220,'Aprobado por Administrador DATASS']]}]}];
  var tec=[['Carlos Díaz León','CAJAMARCA',3,55],['Elena Vargas Soto','HUANCAVELICA',1,20],['Jorge Torres Salas','PUNO',2,10],['Marta Ríos Pinedo','SAN MARTÍN',1,3],['Luis Quispe Mamani','ANCASH',0,0],['Ana Flores Rojas','ANCASH',0,0],['Pedro Ccori Apaza','CUSCO',2,51]].map(function(t){return{op:t[0],dep:t[1],n:t[2],h:t[3],av:false}});
  var users=[['Luis Quispe Mamani','41253876','lquispe','Operador','ANCASH'],['Rosa Huamán Cruz','09876543','rhuaman','Responsable del ATM','CUSCO'],['Jorge Torres Salas','40987123','jtorres','Operador','PUNO'],['Marta Ríos Pinedo','42310765','mrios','Operador','SAN MARTÍN'],['Carlos Díaz León','28764512','cdiaz','Operador','CAJAMARCA'],['Elena Vargas Soto','44120987','evargas','Operador','HUANCAVELICA'],['Pedro Ccori Apaza','43982017','pccori','Operador','CUSCO'],['Ana Flores Rojas','45671230','aflores','Operador','ANCASH'],['Carmen Rojas Vera','46012384','crojas','Equipo del ATM','ANCASH'],['Luis Cárdenas','10234678','lcardenas','Jefe inmediato del ATM','CAJAMARCA'],['Gladys Torres','07654321','gtorres','Especialista PNSR','CAJAMARCA'],['Milagros Paredes','06543210','mparedes','Funcionario DS','CAJAMARCA']].map(function(u){return{nom:u[0],dni:u[1],mail:u[2]+'@'+(/PNSR|DS/.test(u[3])?'mvcs.gob.pe':'datass.pe'),cargo:u[3],dep:u[4]}});
- var aud=[[2,'validacion','Rosa Huamán Cruz','validó el registro R-1042 de Huancané','Registro de Jorge Torres Salas. Cloro dentro de rango.'],[5,'carga','Luis Cárdenas','aprobó a Marta Ríos Pinedo en el sistema Lamas','Cumplía los requisitos: reservorio registrado y padrón completo.'],[20,'sync','Rosa Huamán Cruz','avisó a Pedro Ccori Apaza que tiene registros sin enviar','Aviso enviado al móvil del operador: 2 registros sin enviar.'],[26,'validacion','Rosa Huamán Cruz','observó el registro R-1044 de Chota','Motivo: «Falta la foto del punto de muestreo.»'],[30,'reportes','Gladys Torres','exportó el reporte «Cloro por sistema» a CSV','Archivo con 8 sistemas del ámbito de la persona.'],[48,'usuarios','Administrador DATASS','registró a Ana Flores Rojas como Operador','Rol Operador asignado automáticamente por el cargo.'],[52,'anulacion','Rosa Huamán Cruz','aprobó la anulación del registro R-1060 de Chota','Motivo del operador: «Visita en otro sistema.»'],[75,'validacion','Luis Cárdenas','validó el registro R-1049 de Cajabamba','Registro de la Responsable del ATM, validado por su jefe inmediato.'],[100,'carga','Rosa Huamán Cruz','aprobó a Jorge Torres Salas en el sistema Huancané','Cumplía los requisitos.']].map(function(e,k){return{h:e[0],n:k,tipo:e[1],quien:e[2],texto:e[3],det:e[4]}});
+ var aud=[[2,'validacion','Rosa Huamán Cruz','validó el registro R-1042 de Huancané','Registro de Jorge Torres Salas. Cloro dentro de rango.'],[5,'carga','Luis Cárdenas','aprobó a Marta Ríos Pinedo en el sistema Lamas','Cumplía los requisitos: reservorio registrado y padrón completo.'],[20,'sync','Rosa Huamán Cruz','avisó a Pedro Ccori Apaza que tiene registros sin enviar','Aviso enviado al móvil del operador: 2 registros sin enviar.'],[26,'validacion','Rosa Huamán Cruz','observó el registro R-1044 de Chota','Motivo: «Falta la foto del punto de muestreo.»'],[30,'reportes','Gladys Torres','exportó el reporte «Cloro por sistema» a CSV','Archivo con 8 sistemas del ámbito de la persona.'],[48,'usuarios','Administrador DATASS','dio acceso a Ana Flores Rojas como Operador','Ámbito: Áncash.'],[52,'anulacion','Rosa Huamán Cruz','aprobó la anulación del registro R-1060 de Chota','Motivo del operador: «Visita en otro sistema.»'],[75,'validacion','Luis Cárdenas','validó el registro R-1049 de Cajabamba','Registro de la Responsable del ATM, validado por su jefe inmediato.'],[100,'carga','Rosa Huamán Cruz','aprobó a Jorge Torres Salas en el sistema Huancané','Cumplía los requisitos.']].map(function(e,k){return{h:e[0],n:k,tipo:e[1],quien:e[2],texto:e[3],det:e[4]}});
+ /* datos de prueba de Auditoría: 36 movimientos ficticios anteriores */
+ (function(){var R='Rosa Huamán Cruz',C='Luis Cárdenas',A='Administrador DATASS',G='Gladys Torres',D=[7,8,9,10,11,14,15,16,17,18,21,22],
+  T=[['validacion',R,'validó el registro R-0987 de Huancané','Registro de Jorge Torres Salas. Cloro dentro de rango.'],['sync',C,'avisó a Carlos Díaz León que tiene registros sin enviar','Aviso enviado al móvil del operador: 3 registros sin enviar.'],['reportes',G,'exportó el reporte «Cloro por sistema» a CSV','Archivo con 8 sistemas del ámbito de la persona.'],
+  ['validacion',C,'observó el registro R-0981 de Cajabamba','Motivo: «La hora de la muestra no coincide con la visita.»'],['carga',A,'aprobó a Rosario Mendoza Alva en el sistema Pomabamba','Cumplía los requisitos: reservorio registrado y padrón completo.'],['usuarios',A,'dio acceso a Carmen Rojas Vera como Equipo del ATM','Perfil y ámbito asignados por el Administrador.'],
+  ['validacion',R,'validó el registro R-0974 de Lamas','Registro de Marta Ríos Pinedo. Cloro dentro de rango.'],['anulacion',C,'aprobó la anulación del registro R-0970 de Chota','Motivo del operador: «Registro repetido por error.»'],['validacion',C,'validó el registro R-0968 de Pomabamba','Registro de Luis Quispe Mamani. Cloro dentro de rango.'],
+  ['sync',R,'avisó a Marta Ríos Pinedo que tiene registros sin enviar','Aviso enviado al móvil del operador: 1 registro sin enviar.'],['validacion',R,'observó el registro R-0962 de Huancané','Motivo: «Falta la foto del reservorio.»'],['reportes',G,'exportó el reporte «Actividades por mes» a CSV','Archivo con los registros validados del mes.']];
+  D.forEach(function(d,i){[16,11,8].forEach(function(hr,j){var x=i*3+j,t=T[x%12],v=Math.floor(x/12);
+   aud.push({h:d*24+9-hr-(x%4)*0.25,n:9+x,tipo:t[0],quien:t[1],texto:t[2].replace(/R-0(\d+)/,function(m,c){return'R-0'+(c-v*31)}).replace(/Rosario Mendoza Alva|Carmen Rojas Vera como Equipo del ATM/,function(m){return m[1]==='o'?[m,'Teófilo Maguiña Rosales','Percy Cadillo Espinoza'][v]:[m,'Milagros Paredes como Funcionario DS','Elena Vargas Soto como Operador'][v]}),det:t[3]})})})})();
  var sx={};try{sx=JSON.parse(localStorage.getItem('datass.offx')||'{}')||{}}catch(e){}
  (function(){var N=['Rosario Mendoza Alva','Víctor Huanca Choque','Julia Pinedo Saldaña','Segundo Vásquez Cubas','Nelly Ccente Huamán','Edgar Quispe Ttito','Teófilo Maguiña Rosales','Hilda Coila Mamani','Wilder Tuanama Sangama','Doris Cieza Bustamante','Fredy Taipe Matamoros','Yolanda Huallpa Condori','Percy Cadillo Espinoza','Rufina Apaza Ticona','Lady Ishuiza Tapullima','Gilmer Tarrillo Rojas','Máximo Ñahui Paytán','Nilda Champi Quispe','Santiago Melgarejo Vega','Wilfredo Yucra Calsín','Roger Salas Pinchi','Elita Idrogo Campos','Zenón Escobar Lizana','Lucio Mamani Auccapuma','Graciela Obregón Flores','Eusebio Larico Quea','Karina Shupingahua Ríos','Elmer Guevara Díaz','Paulina Soto Riveros','Abelardo Puma Huillca','Delia Tarazona León','Benita Chambi Luque','Jhony Amasifuén Cachique','Orfelinda Burga Medina','Marcelino Ramos Crispín','Felícitas Cusi Yupanqui','Rómulo Alegre Milla','Saturnino Parí Humpiri'],
   D=['ANCASH','PUNO','SAN MARTÍN','CAJAMARCA','HUANCAVELICA','CUSCO'],B={};asg.forEach(function(o){if(!B[o.dep])B[o.dep]=o.nom});
@@ -3054,6 +3062,7 @@ setTimeout(function(){
   var ov=document.createElement('div');ov.className='mscrim oxmo on oxfirst';setTimeout(function(){ov.classList.remove('oxfirst')},1400);ov.dataset.oxm=kind;
   ov.innerHTML='<div class="modal oxmd" role="dialog" aria-modal="true" aria-label="'+offE(title)+'"><div class="mhead"><div class="oxmh"><h2 class="oxmt">'+offE(title)+'</h2><div class="oxms">'+(sub||'')+'</div></div><button type="button" class="xbtn" data-oxmx aria-label="Cerrar">'+ic('x')+'</button></div><div class="mbody oxmb">'+body+'</div></div>';
   document.body.appendChild(ov);lock();return ov}
+ window.__oxOpen=open;window.__oxClose=close;
  function fillOp(){var ov=document.querySelector('.oxmo[data-oxm="op"]');if(!ov)return;var tt=ov.querySelector('.oxmt');tt.textContent=ST.hd;tt.dataset.ini=ST.ini||'';ov.querySelector('.oxms').innerHTML=ST.sub;ov.querySelector('.oxmb').innerHTML=ST.body}
  oxCarga=function(v,O){_c(v,O);
   var two=v.querySelector('.ox-two'),s=two&&two.querySelectorAll(':scope>.of-pn');
@@ -3328,10 +3337,10 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.syt=function(d){var
   if(has('Sincronizaciones'))tr.push(lk('Sincronizaciones','nup','Sincronización',0,curItem==='Sincronizaciones'));
   if(has('Dispositivos'))tr.push(lk('Dispositivos','phone','Dispositivos',0,curItem==='Dispositivos'));
   if(has('Tablero'))tr.push(lk('Tablero','act','Tablero',0,curItem==='Tablero'));
-  var tabs=['Usuarios y perfiles','Auditoría'].filter(has),at=tabs.indexOf(O.ox.adm)>-1?O.ox.adm:tabs[0];
-  if(tabs.indexOf('Auditoría')>-1)tr.push(lk('Administración','hist','Historial','Auditoría',curItem==='Administración'&&at==='Auditoría'));
+  var tabs=['Usuarios y perfiles','Auditoría'].filter(has);if(OFFPR[OFFP].users==='all')tabs.push('Perfiles');var at=tabs.indexOf(O.ox.adm)>-1?O.ox.adm:tabs[0];
+  if(tabs.indexOf('Auditoría')>-1)tr.push(lk('Administración','hist','Auditoría','Auditoría',curItem==='Administración'&&at==='Auditoría'));
   if(tr.length)h+=gGrp('trab','Offline',tr.length,tr.join(''));
-  if(tabs.indexOf('Usuarios y perfiles')>-1)h+='<div class="grp push">'+lk('Administración','usr','Administración','Usuarios y perfiles',curItem==='Administración'&&at==='Usuarios y perfiles')+'</div>';
+  if(tabs.indexOf('Usuarios y perfiles')>-1)h+='<div class="grp push">'+lk('Administración','usr','Usuarios','Usuarios y perfiles',curItem==='Administración'&&at==='Usuarios y perfiles')+(tabs.indexOf('Perfiles')>-1?lk('Administración','lock','Perfiles y permisos','Perfiles',curItem==='Administración'&&at==='Perfiles'):'')+'</div>';
   return h};
  oxGenN=function(){return has('Datos validados')?1:0};
  oxGenLk=function(){return has('Datos validados')?lk('Datos validados','okc','Registros',0,curItem==='Datos validados'):''};
@@ -3586,11 +3595,11 @@ applyMini();
    at:function(h){return h.querySelector('.of-cg')||h.querySelector('.atm-sc')},tools:function(h){return h.querySelector('.atm-bar .atm-tools')},
    F:function(its){return[{k:'est',l:'Estado',d:'',o:[['','Todos'],['dia','Al día'],['env','Sin enviar']]},{k:'ver',l:'Versión del app',d:'',o:Z('Todas',U(its.map(function(i){return(T(i).match(/v\d+\.\d+\.\d+/)||[''])[0]})).sort())},{k:'esp',l:'Espacio libre',d:'',o:[['','Todos'],['bajo','Bajo'],['ok','Suficiente']]}]},
    V:function(i,k){var s=T(i);return k==='est'?(/Al día/.test(s)?'dia':'env'):k==='ver'?(s.match(/v\d+\.\d+\.\d+/)||[''])[0]:(/bajo/.test(s)?'bajo':'ok')}},
-  'Usuarios y perfiles':{n:['persona registrada','personas registradas'],ph:'Buscar persona, DNI o correo…',
-   host:function(v){var u=v.querySelector('.ox-ul');return u&&u.closest('section')},items:function(h){return L(h.querySelectorAll('.ox-ul>.ox-u'))},
+  'Usuarios y perfiles':{n:['persona','personas'],ph:'Buscar persona, DNI o correo…',
+   host:function(v){var u=v.querySelector('.ox-ul');return u&&u.closest('section')},items:function(h){return L(h.querySelectorAll('.ox-ul>.us-i'))},
    at:function(h){return h.querySelector('.ox-ul')},tools:function(h){return null},
-   F:function(its){return[{k:'car',l:'Cargo',d:'',o:Z('Todos',U(its.map(function(i){return T(i.querySelector('.ox-ur .of-st'))})).sort())},{k:'per',l:'Permisos',d:'',o:Z('Todos',U(its.map(function(i){return(T(i.querySelector('.ox-ur small')).split('·')[1]||'').trim()})).sort())}]},
-   V:function(i,k){return k==='car'?T(i.querySelector('.ox-ur .of-st')):(T(i.querySelector('.ox-ur small')).split('·')[1]||'').trim()}},
+   F:function(its){return[{k:'car',l:'Perfil',d:'',o:Z('Todos',U(its.map(function(i){return i.dataset.car})).sort())},{k:'amb',l:'Ámbito',d:'',o:Z('Todos',U(its.map(function(i){return i.dataset.amb})).sort())},{k:'est',l:'Estado',d:'',o:[['','Todos'],['ok','Con acceso'],['pen','Pendiente de confirmar']]}]},
+   V:function(i,k){return i.dataset[k]}},
   'Auditoría':{n:['movimiento','movimientos'],ph:'Buscar un registro, un sistema, una persona…',proxy:1,
    host:function(v){var a=v.querySelector('.ox-fc');return a&&a.closest('section')},items:function(h){return[]},
    at:function(h){return h.querySelector('.atm-bar')},tools:function(h){return null},
@@ -3607,6 +3616,8 @@ applyMini();
    set:function(k,v){if(k==='act'){OXA.rpm({k:v})}else{var s=document.getElementById('rpPer');if(s){s.value=v;s.dispatchEvent(new Event('change',{bubbles:true}))}}}}
  };
  CFG['Carga operativa'].qk='apr';CFG['Sincronizaciones'].qk='est';CFG['Sincronizaciones2'].qk='res';CFG.Dispositivos.qk='est';CFG['Usuarios y perfiles'].qk='car';CFG['Auditoría'].qk='mod';
+ /* íconos por tipo de movimiento: misma fuente para la lista y para los filtros de Auditoría */
+ window.AUIC={validacion:'okc',anulacion:'x',carga:'ppl',usuarios:'usr',sync:'nup',reportes:'rep'};CFG['Auditoría'].qic=function(v){return AUIC[v]||'rows'};
  CFG.Reportes.qk='act';CFG.Reportes.qic=function(v){return OFFMODI[+v]};CFG.Reportes.qlb=function(v,l){return OFFMODA[+v]||l};
  CFG['Historial']=CFG['Auditoría'];
 
@@ -3620,7 +3631,7 @@ applyMini();
  function syOrder(A){var ls=A.h.querySelector('.sy-ls');if(!ls)return;var o=A.S.sort||'u',it=A.its.slice();it.sort(function(a,b){return o==='a'?a.dataset.nm.localeCompare(b.dataset.nm,'es'):(+b.dataset.h)-(+a.dataset.h)});it.forEach(function(i){ls.appendChild(i)});[].forEach.call(A.w.querySelectorAll('[data-pasort]'),function(b){b.classList.toggle('on',b.dataset.pasort===o)})}
  function syVer(nm){var O=offInit(),k=O.op.indexOf(nm),rows=[];O.dev.forEach(function(d,i){if(O.op[i]===nm){var n=2+i%4,fo=n*3+i;rows.push('<div class="sy-r"><div class="sy-rh"><b>'+d[0]+'</b><span class="of-st '+(i===4?'obs':i===7?'anu':'val')+'">'+(i===4?'Parcial':i===7?'Fallida':'Exitosa')+'</span></div><small>'+E(d[1])+' · '+offFmt(d[5])+'</small><dl><div><dt>Registros</dt><dd>'+n+'</dd></div><div><dt>Fotos enviadas</dt><dd>'+fo+'</dd></div><div><dt>Espacio libre</dt><dd>'+d[4].toFixed(1)+' GB'+(d[4]<1?' · bajo':'')+'</dd></div></dl></div>')}});
   var ov=document.createElement('div');ov.className='mscrim oxmo on';ov.dataset.oxm='sy';ov.innerHTML='<div class="modal oxmd" role="dialog" aria-modal="true" aria-label="Últimos envíos"><div class="mhead"><div class="oxmh"><h2 class="oxmt">Últimos envíos</h2><div class="oxms"><span class="of-ro">'+E(nm)+'</span></div></div><button type="button" class="xbtn" data-oxmx aria-label="Cerrar">'+ic('x')+'</button></div><div class="mbody oxmb">'+(rows.length?rows.join(''):'<p class="pa-none">Este operador aún no tiene envíos registrados.</p>')+'</div></div>';document.body.appendChild(ov);document.body.style.overflow='hidden'}
- function keyOf(v){var tab=v.querySelector('.oxadm button.on');if(tab)return T(tab);var a=document.querySelector('#side a[aria-current="page"] .tx'),k=a?T(a).replace(/\d+$/,'').trim():'';if(k==='Sincronización'){var b=L(v.querySelectorAll('.oxsy .oxtab.on'));if(b[0]&&b[0].dataset.t==='sy')return'Sincronizaciones2'}return k}
+ function keyOf(v){if(curItem==='Administración')return offInit().ox.adm;var tab=v.querySelector('.oxadm button.on');if(tab)return T(tab);var a=document.querySelector('#side a[aria-current="page"] .tx'),k=a?T(a).replace(/\d+$/,'').trim():'';if(k==='Sincronización'){var b=L(v.querySelectorAll('.oxsy .oxtab.on'));if(b[0]&&b[0].dataset.t==='sy')return'Sincronizaciones2'}return k}
  function S0(k){return ST[k]||(ST[k]={q:'',f:{},fso:0,fsd:null})}
  function lab(F,S,f){var c=String(S.f[f.k]==null?f.d:S.f[f.k]),x=f.o.filter(function(y){return String(y[0])===c})[0]||f.o[0]||['',''];return x[1]}
  function act(A){return A.F.filter(function(f){return String(A.S.f[f.k]==null?f.d:A.S.f[f.k])!==String(f.d)})}
@@ -4408,7 +4419,7 @@ window.offBQ=function(O,sy,R){var cm=function(m){return R.filter(function(r){ret
  function GR(){return gm?document.querySelector('#vOff .bq[data-id="'+gm+'"],#vHome .bq[data-id="'+gm+'"]'):null}
  function GQ(){var r=GR();return r?r.querySelector('.bq-tb input[type="search"]'):null}
  function btxt(b){var c=b.cloneNode(true);[].forEach.call(c.querySelectorAll('.num,i'),function(x){x.remove()});return c.textContent.trim()}
- function gic(l){return/sistema/i.test(l)?'drop':/operador|persona/i.test(l)?'user':/periodo|fecha/i.test(l)?'cal':/actividad|tipo|estado/i.test(l)?'layers':/departamento|provincia|distrito/i.test(l)?'flag':/espacio/i.test(l)?'grid':'list'}
+ function gic(l){return/sistema/i.test(l)?'drop':/operador|persona|perfil/i.test(l)?'user':/periodo|fecha/i.test(l)?'cal':/actividad|tipo|estado/i.test(l)?'layers':/departamento|provincia|distrito|ámbito/i.test(l)?'flag':/espacio/i.test(l)?'grid':'list'}
  function gRows(){var r=GR(),o=[];if(!r)return o;
   [].forEach.call(r.querySelectorAll('.bq-seg'),function(g){var l=g.querySelector('.bq-vl'),b=[].slice.call(g.querySelectorAll('.bq-sc'));if(b.length)o.push({l:l?l.textContent.trim():'Filtro',b:b,seg:b.length<=3})});
   [].forEach.call(r.querySelectorAll('select[data-bqs]'),function(s){var lb=document.querySelector('label[for="'+s.id+'"]');o.push({l:lb?lb.textContent.trim():'Filtro',s:s,dis:s.disabled,ht:s.getAttribute('data-bqh')||''})});
@@ -4439,7 +4450,7 @@ window.offBQ=function(O,sy,R){var cm=function(m){return R.filter(function(r){ret
  function openS(g){if(sh)return;gm=g||null;var gq=gm?GQ():null,hq=!gm||!!gq,ph=gm?(gq&&gq.placeholder||'Buscar').replace(/…$/,''):'Buscar sistema, registro u operador';var a=shell('Buscar y filtrar','<div class="pvx-th"><h3>Buscar y filtrar</h3><button type="button" class="pvx-x" aria-label="Cerrar">'+CX+'</button></div><div class="pvx-bd2">'+(hq?'<label class="pvx-q">'+SE+'<input type="search" placeholder="'+ph+'" aria-label="Buscar" autocomplete="off"></label>':'')+'<div class="pvx-rs"></div><button type="button" class="pvx-sv" hidden>Guardar vista actual</button></div><div class="pvx-ft"><button type="button" class="pvx-ok"></button><button type="button" class="pvx-cl">Limpiar</button></div>');
   ov=a[0];sh=a[1];if(gm){sh.setAttribute('data-g',gm);if(gm==='tb'||gm==='rp'||gm==='hd'){var tt=gm==='rp'?'Reporte':'Filtros';sh.setAttribute('aria-label',tt);var h3=sh.querySelector('.pvx-th h3');if(h3)h3.textContent=tt}}document.documentElement.classList.add('pvx-lock');drawMain();show(ov,sh);var f=document.querySelector('.pvx-hf');if(f)f.setAttribute('aria-expanded','true')}
  function closeS(){if(!sh)return;if(pk)closeP(true);var s=sh,o=ov,wg=gm;sh=null;ov=null;gm=null;hide(o,s);document.documentElement.classList.remove('pvx-lock');var f=document.querySelector(wg?'#vOff .bq-fb':'.pvx-hf');if(f){f.setAttribute('aria-expanded','false');if(!wg)f.focus()}}
- function openP(i){if(gm){var g=gRows()[i];if(!g)return;if(g.s){var s0=g.s,o0=[].slice.call(s0.options),c0=cur(s0);openPd({l:g.l,sel:o0.indexOf(c0),opts:o0.map(function(x){return{t:x.textContent,ic:(gm==='cg'&&g.l==='Solicitudes')?(/aprobar/i.test(x.textContent)?'clock':/sin pend/i.test(x.textContent)?'okc':'grid'):gic(g.l)}}),apply:function(k){s0.value=s0.options[k].value;fire(s0,'change')}})}else{var gc=gCur(g);openPd({l:g.l,sel:gc.i,opts:g.b.map(function(b){var nm=b.querySelector('.num');var dx=b.parentNode&&b.parentNode.querySelector?b.parentNode.querySelector('.bq-vd'):null;return{t:btxt(b),n:nm?nm.textContent:null,ic:g.vw?'bookmark':gic(g.l),dl:dx}}),apply:function(k){g.b[k].click()}})}return}var c=ctr()[i];if(!c)return;var s=c.s,o=[].slice.call(s.options),cr=cur(s),kk=s.getAttribute('data-bqs'),pc=window.__pvc||{s:{},c:{},t:0};
+ function openP(i){if(gm){var g=gRows()[i];if(!g)return;if(g.s){var s0=g.s,o0=[].slice.call(s0.options),c0=cur(s0);openPd({l:g.l,sel:o0.indexOf(c0),opts:o0.map(function(x){return{t:x.textContent,ic:(gm==='cg'&&g.l==='Solicitudes')?(/aprobar/i.test(x.textContent)?'clock':/sin pend/i.test(x.textContent)?'okc':'grid'):gic(g.l)}}),apply:function(k){s0.value=s0.options[k].value;fire(s0,'change')}})}else{var gc=gCur(g);openPd({l:g.l,sel:gc.i,opts:g.b.map(function(b){var nm=b.querySelector('.num');var dx=b.parentNode&&b.parentNode.querySelector?b.parentNode.querySelector('.bq-vd'):null;var ci=!g.vw&&(gm==='sy'||gm==='pa:Auditoría')?b.querySelector('.bq-ci'):null;return{t:btxt(b),n:nm?nm.textContent:null,ic:g.vw?'bookmark':gic(g.l),ih:ci?ci.innerHTML:'',dl:dx}}),apply:function(k){g.b[k].click()}})}return}var c=ctr()[i];if(!c)return;var s=c.s,o=[].slice.call(s.options),cr=cur(s),kk=s.getAttribute('data-bqs'),pc=window.__pvc||{s:{},c:{},t:0};
   openPd({l:c.l,sel:o.indexOf(cr),opts:o.map(function(x){var n=kk==='sysf'?(x.value?pc.s[x.value]:pc.t):kk==='cnd'?(x.value?pc.c[x.value==='anu'?'anu':'sub']:pc.t):null;var qi=kk==='mod'&&x.value!=='-1'?document.querySelector('#vOff .pv-sg button[data-rgom="'+x.value+'"] .pvx-ti'):null;return{t:x.textContent,n:n,ic:kk==='sysf'?(x.value?'drop':'grid'):kk==='mod'&&x.value==='-1'?'grid':GI[x.value]||'list',ih:qi?qi.innerHTML:''}}),apply:function(k){s.value=s.options[k].value;fire(s,'change')}})}
  function openE(){var w=W();if(!w)return;var cu=estCur();
   openPd({l:'Estado',sel:cu===''?0:+cu+1,opts:[{t:'Todos',ic:'grid'}].concat(EN.map(function(t,k){return{t:t,n:sv(w,k),ic:EI[k]}})),apply:function(k){var want=k===0?'':String(k-1),now=estCur();if(want===now)return;var b=w.querySelector('[data-pvp="'+(want===''?now:want)+'"]');if(b)b.click()}})}
@@ -4995,13 +5006,6 @@ window.__sheetFx={
 ;(function(){
  var CV='cubic-bezier(.2,.9,.25,1)',SP='cubic-bezier(.34,1.3,.64,1)',busy=false;
  function lst(){return document.querySelector('#vOff .pv-w .pv-ls,#vOff .pv-w .pv-lt')}
- function pill(fx){var vt=document.querySelector('#vOff .atm-vt');if(!vt||fx==null)return;vt.classList.add('vt-s');
-  var run=function(){var vt2=document.querySelector('#vOff .atm-vt');if(!vt2)return;var nb=vt2.querySelector('button[aria-pressed="true"]');if(!nb){vt2.classList.remove('vt-s');return}
-   var dx=fx-(nb.getBoundingClientRect().left-vt2.getBoundingClientRect().left);
-   if(Math.abs(dx)<2||Math.abs(dx)>200){vt2.classList.remove('vt-s');return}
-   vt2.classList.add('vt-s');var th=document.createElement('i');th.className='vt-th';th.style.cssText='left:'+nb.offsetLeft+'px;top:'+nb.offsetTop+'px;width:'+nb.offsetWidth+'px;height:'+nb.offsetHeight+'px';vt2.insertBefore(th,vt2.firstChild);
-   var a=th.animate([{transform:'translateX('+dx+'px)'},{transform:'none'}],{duration:280,easing:SP});a.onfinish=a.oncancel=function(){if(th.parentNode)th.parentNode.removeChild(th);vt2.classList.remove('vt-s')}};
-  run()}
  function lite(o){var K=8,c;
   if(o.classList.contains('pv-lt')){c=o.cloneNode(false);var t=o.querySelector('table');if(t){var tc=t.cloneNode(false),th=t.querySelector('thead'),tb=t.querySelector('tbody');if(th)tc.appendChild(th.cloneNode(true));if(tb){var bc=tb.cloneNode(false);[].slice.call(tb.children,0,K).forEach(function(r){bc.appendChild(r.cloneNode(true))});tc.appendChild(bc)}c.appendChild(tc)}return c}
   c=o.cloneNode(false);[].slice.call(o.children,0,K).forEach(function(x){c.appendChild(x.cloneNode(true))});return c}
@@ -5014,7 +5018,7 @@ window.__sheetFx={
   var fa=clone.animate([{opacity:1},{opacity:0}],{duration:110,easing:'ease-out',fill:'forwards'});
   fa.onfinish=fa.oncancel=function(){if(clone.parentNode)clone.parentNode.removeChild(clone);if(pp)n.style.position=''};
   kids.forEach(function(c,i){c.animate([{opacity:0,transform:'translateY(12px)'},{opacity:1,transform:'none'}],{duration:260,delay:80+i*38,easing:CV,fill:'backwards'})});
-  pill(fx);setTimeout(function(){busy=false},460)}
+  setTimeout(function(){busy=false},460)}
  document.addEventListener('click',function(e){
   var b=e.target&&e.target.closest&&e.target.closest('.atm-vt button');if(!b)return;
   var v=document.getElementById('vOff');if(!v||v.hidden||document.body.getAttribute('data-oxcg')==='1')return;
@@ -5124,6 +5128,193 @@ window.__sheetFx={
  window.addEventListener('resize',ask);ask()
 })();
 ;(function(){try{var _r=offRender;offRender=function(){var sk={};[].forEach.call(document.querySelectorAll('#vOff .bq[data-id]'),function(b){var f=b.querySelector('.bq-fb');if(f)sk[b.dataset.id]={on:f.classList.contains('on'),ex:f.getAttribute('aria-expanded')}});var r=_r.apply(this,arguments);try{window.__bqAnimate(sk)}catch(e){}return r}}catch(e){}})();
+
+/* Selector Lista/Tarjetas: el fondo se desliza de un ícono al otro, igual en todas las páginas de Offline, web y móvil.
+   La app redibuja estos botones al cambiar de vista; por eso el avance se guarda aparte (T.t0) y continúa sobre los botones nuevos.
+   Duración y curva: tokens --dt-dur-field y --dt-ease-out (los mismos del botón Filtros) */
+;(function(){
+ var v=document.getElementById('vOff');if(!v||!v.animate)return;
+ var T=null,rm=matchMedia('(prefers-reduced-motion:reduce)');
+ function box(){return [].filter.call(v.querySelectorAll('.atm-vt'),function(e){return e.getClientRects().length>0})[0]}
+ function tok(n,d){return getComputedStyle(document.body).getPropertyValue(n).trim()||d}
+ function drop(){if(!T)return;var h=T.host;if(h){h.classList.remove('vt-s')}T.an.forEach(function(a){try{a.cancel()}catch(e){}});if(T.th)T.th.remove();T.an=[];T.th=null;T.host=null}
+ function end(){if(!T)return;mo.disconnect();drop();T=null}
+ function put(){if(!T)return;var c=box();if(!c||(c===T.host&&T.th&&T.th.isConnected))return;
+  var bs=c.querySelectorAll(':scope>button'),n=bs[T.to],o=bs[T.from];if(!n||!o)return;
+  drop();c.classList.add('vt-s');var th=document.createElement('i');th.className='vt-th';th.setAttribute('aria-hidden','true');
+  th.style.cssText='left:'+n.offsetLeft+'px;top:'+n.offsetTop+'px;width:'+n.offsetWidth+'px;height:'+n.offsetHeight+'px;background:'+T.bg+';box-shadow:'+T.sh+';border-radius:'+T.rd;
+  c.appendChild(th);T.host=c;T.th=th;
+  var x=T.x!=null?T.x-n.offsetLeft:o.offsetLeft-n.offsetLeft,op={duration:T.d,easing:T.e,fill:'both'},el=performance.now()-T.t0;
+  T.an=[th.animate([{transform:'translateX('+x+'px)'},{transform:'none'}],op)];
+  [[n,T.cu,T.cp],[o,T.cp,T.cu]].forEach(function(k){var g=k[0].querySelector('svg');if(g)T.an.push(g.animate([{color:k[1]},{color:k[2]}],op))});
+  T.an.forEach(function(a){a.currentTime=Math.min(el,T.d)})}
+ var mo=new MutationObserver(put);
+ /* avance por cuadros: si redibujar la lista ocupa el equipo un instante, el deslizamiento espera en vez de saltar (tope 600 ms) */
+ function step(t,last,sum){requestAnimationFrame(function(){if(T!==t)return;var n=performance.now(),g=n-last;
+  if(g>45&&sum<600){var k=Math.min(g-16,600-sum);sum+=k;t.t0+=k;t.an.forEach(function(a){a.currentTime=Math.max(0,Math.min(n-t.t0,t.d))})}
+  if(n-t.t0>=t.d){var c=box(),b=c&&c.querySelectorAll(':scope>button')[t.to];if((b&&b.getAttribute('aria-pressed')==='true')||n-t.t0>1200){end();return}}
+  step(t,n,sum)})}
+ window.addEventListener('click',function(e){var b=e.target&&e.target.closest&&e.target.closest('#vOff .atm-vt>button');if(!b||rm.matches)return;
+  var c=b.parentNode,bs=[].slice.call(c.querySelectorAll(':scope>button')),to=bs.indexOf(b);
+  if(T&&T.to===to)return;
+  var x=null,p=null;
+  if(T){if(T.th){x=T.th.offsetLeft+(new DOMMatrixReadOnly(getComputedStyle(T.th).transform)).m41}end()}
+  p=c.querySelector(':scope>button[aria-pressed="true"]');if(!p||p===b)return;
+  var s=getComputedStyle(p),d=parseFloat(tok('--dt-dur-field','.24s'));
+  T={from:bs.indexOf(p),to:to,x:x,bg:s.backgroundColor,sh:s.boxShadow,rd:s.borderRadius,cp:s.color,cu:getComputedStyle(b).color,d:(d<10?d*1000:d)||240,e:tok('--dt-ease-out','ease-out'),t0:performance.now(),an:[],th:null,host:null};
+  put();mo.observe(v,{childList:true,subtree:true});step(T,T.t0,0)},true);
+})();
+
+/* Auditoría: abrir o cerrar el detalle de un movimiento sin redibujar la página, para que se expanda con suavidad */
+setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var X=offInit().ox;X.audPg=(X.audPg||1)+1;offRender()};OXA.det=function(d,b){var X=offInit().ox,op=X.audOpen[d.k]=!X.audOpen[d.k];if(!b)return;b.setAttribute('aria-expanded',op);var dt=b.nextElementSibling;if(dt)dt.inert=!op}},0);
+
+/* ===== Usuarios, Perfiles y permisos, y Auditoría: tres páginas independientes =====
+   La persona (DNI, nombre, correo, estado) viene del módulo principal de DATASS; aquí solo se gestiona su acceso a Offline: perfil y ámbito.
+   Los permisos se dan al perfil, no a cada persona. En el prototipo, la búsqueda en DATASS es simulada (DIR). */
+;(function(){
+ var KEY='datass.offacc',PM=['Registrar','Validar','Consultar y exportar'],
+  MD=['SIVICA','Diagnóstico','Conciliación','Telemetría IoT'],
+  /* perfiles de cada módulo: de ejemplo hasta tener los oficiales; reemplazar aquí la lista de cada módulo */
+  MPF={'SIVICA':['Perfil 1 (por definir)','Perfil 2 (por definir)'],'Diagnóstico':['Perfil 1 (por definir)','Perfil 2 (por definir)'],'Conciliación':['Perfil 1 (por definir)','Perfil 2 (por definir)'],'Telemetría IoT':['Perfil 1 (por definir)','Perfil 2 (por definir)']},
+  PD={'Registrar':'Enviar registros del trabajo de campo.','Validar':'Validar, observar y anular registros de la bandeja.','Consultar y exportar':'Ver la información del módulo y descargarla.'},
+  PF={'Operador':['Registrar'],'Equipo del ATM':['Registrar'],'Responsable del ATM':PM.slice(),'Jefe inmediato del ATM':['Validar','Consultar y exportar'],'Especialista PNSR':['Registrar','Consultar y exportar'],'Funcionario DS':['Consultar y exportar']},
+  DIR=[['Silvia Paucar Ninahuanca','42876510','spaucar',1],['Hernán Villegas Tello','40561239','hvillegas',1],['Noemí Cárdenas Ruiz','45190872','ncardenas',1],['Óscar Benites Luna','41327706','obenites',1],['Patricia Ayala Soria','43768215','payala',1],['Renzo Tafur Medrano','46093158','rtafur',1],['Luz Marina Quinto Poma','42015987','lquinto',1],['Iván Solano Reyes','44871023','isolano',0]].map(function(p){return{nom:p[0],dni:p[1],mail:p[2]+'@datass.pe',act:!!p[3]}}),
+  LUPA='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>';
+ function rd(){try{return JSON.parse(localStorage.getItem(KEY)||'{}')||{}}catch(e){return{}}}
+ function wr(O){try{localStorage.setItem(KEY,JSON.stringify({u:O.users.map(function(u){return{nom:u.nom,dni:u.dni,mail:u.mail,cargo:u.cargo,dep:u.dep,deps:u.deps,pend:u.pend,pt:u.pt}}),pf:PF,np:O.pers.filter(function(p){return p.nw}),ma:O.ma}))}catch(e){}}
+ function lis(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' y '+a[a.length-1]}
+ function low(p){return lis(p.map(function(x){return x.toLowerCase()})).replace('consultar y exportar',p.length>1?'consultar o exportar':'consultar y exportar')}
+ function apl(){Object.keys(PF).forEach(function(c){OXCARGOS[c][1]=PF[c].join(', ')});Object.keys(OFFPR).forEach(function(k){var P=OFFPR[k];if(PF[P.cargo]){P.perms=PF[P.cargo].slice();P.val=P.perms.indexOf('Validar')>-1}})}
+ (function(){var g=rd();if(g.pf)Object.keys(PF).forEach(function(c){if(Array.isArray(g.pf[c])&&g.pf[c].length)PF[c]=PM.filter(function(x){return g.pf[c].indexOf(x)>-1})});apl()})();
+ function acc(){var O=offInit();if(O.accOk)return O;O.accOk=1;
+  O.users.forEach(function(u){u.deps=u.cargo==='Jefe inmediato del ATM'?['ANCASH','CAJAMARCA']:/PNSR|DS/.test(u.cargo)?null:[u.dep]});
+  O.pers=DIR.concat(O.users.map(function(u){return{nom:u.nom,dni:u.dni,mail:u.mail,act:true}}));
+  var g=rd();if(Array.isArray(g.np))O.pers=g.np.concat(O.pers);O.ma=g.ma||{};(g.np||[]).forEach(function(p){if(!O.ma[p.dni]&&p.mods&&p.mods.length){O.ma[p.dni]={};p.mods.forEach(function(m){O.ma[p.dni][m]={per:MPF[m][0],amb:''}})}});if(Array.isArray(g.u))O.users=g.u;O.users.forEach(function(u){if(u.pend&&!u.pt)u.pt=Date.now()});return O}
+ var VIG=48; /* horas que dura el enlace del correo */
+ function qda(u){return VIG-(Date.now()-(u.pt||0))/3600000}
+ function vto(u){return qda(u)<=0}
+ function est(u){return vto(u)?'Enlace vencido':'Pendiente de confirmar'}
+ function amb(u){return u.deps?lis(u.deps.map(oxDn)):'Todos los departamentos'}
+ function adm(){return OFFPR[OFFP].users==='all'}
+ function cargos(){return adm()?Object.keys(PF):['Operador','Equipo del ATM']}
+ function deps(){return adm()?Object.keys(OXDN):(OFFPR[OFFP].dep||[])}
+ function mine(O){return O.users.filter(function(u){return adm()||((u.deps||[]).some(offIn)&&(u.cargo!=='Operador'||offOpOk(u.nom))&&cargos().indexOf(u.cargo)>-1)})}
+ function crumb(v,t){var c=v.querySelector('.crumb');if(c)c.innerHTML='Offline / <b>'+t+'</b>'}
+
+ oxUsuarios=function(v){var O=acc(),L=mine(O);
+  v.innerHTML=offHead('Usuarios','Usuarios',adm()?'Personas de DATASS con acceso al módulo Offline.':'Operadores y equipo del ATM de tu ámbito con acceso al módulo Offline.')+
+   '<section class="panel of-pn"><div class="ox-ul us-l">'+L.map(function(u){var a=amb(u);return'<div class="au-i us-i" data-car="'+offE(u.cargo)+'" data-amb="'+offE(a)+'" data-est="'+(u.pend?'pen':'ok')+'"><button type="button" class="au-r" data-oxa="used" data-k="'+u.dni+'" aria-haspopup="dialog"><span class="au-c us-av">'+oxIni(u.nom)+'</span><span class="au-x"><span class="au-t"><b>'+offE(u.nom)+'</b>'+(u.pend?' <span class="of-st '+(vto(u)?'obs':'pen')+' us-pe">'+est(u)+'</span>':'')+'</span><small class="us-m">'+offE(u.cargo)+', '+offE(a)+'</small><small>DNI '+u.dni+'<span class="us-w">, '+offE(u.mail)+'</span></small></span><span class="us-q"><span>'+offE(u.cargo)+'</span><small>'+offE(a)+'</small></span><span class="au-v">'+ic('chev')+'</span></button></div>'}).join('')+'</div></section>';
+  var h=v.querySelector('.head');if(h)h.insertAdjacentHTML('beforeend','<button type="button" class="btn primary us-add" data-oxa="usnew" aria-haspopup="dialog">'+ic('plus')+'Dar acceso</button>')};
+
+ function chk(on){return on?'<span class="pf-y">'+ic('ok')+'<span class="pf-sr">Sí</span></span>':'<span class="pf-n" aria-label="No">–</span>'}
+ function num(O,c){return O.users.filter(function(u){return u.cargo===c}).length}
+ function pers(n){return n===1?'1 persona':n+' personas'}
+ function oxPerf(v){var O=acc();
+  v.innerHTML=offHead('Perfiles y permisos','Perfiles y permisos','Lo que puede hacer cada perfil dentro del módulo Offline.')+
+   '<div class="pf-l"><div class="pf-g pf-h" aria-hidden="true"><span>Perfil</span><span>Personas</span>'+PM.map(function(p){return'<span>'+p+'</span>'}).join('')+'<span></span></div>'+
+   Object.keys(PF).map(function(c){var n=num(O,c);return'<button type="button" class="pf-g pf-r" data-oxa="pfed" data-k="'+offE(c)+'" aria-haspopup="dialog"><span class="pf-c"><b>'+offE(c)+'</b><small>'+PF[c].join(', ')+'</small><small>'+pers(n)+'</small></span><span class="pf-p">'+n+'</span>'+PM.map(function(p){return'<span class="pf-k">'+chk(PF[c].indexOf(p)>-1)+'</span>'}).join('')+'<span class="au-v">'+ic('chev')+'</span></button>'}).join('')+
+   '<div class="pf-g pf-r pf-lk"><span class="pf-c"><b>Administrador</b><small>Todos los permisos. No se edita.</small></span><span class="pf-p"></span>'+PM.map(function(){return'<span class="pf-k">'+chk(true)+'</span>'}).join('')+'<span class="au-v">'+ic('lock')+'</span></div></div>'}
+
+ oxAdmin=function(v,O){var T=['Usuarios y perfiles','Auditoría'].filter(function(n){return OFFPR[OFFP].it.some(function(x){return x[0]===n})});if(adm())T.push('Perfiles');
+  if(!T.length){v.innerHTML=offHead('Usuarios','Usuarios','Accesos de las personas al módulo Offline.')+'<section class="panel of-pn"><div class="empty"><b>Sin acceso</b><span>Tu perfil no administra usuarios ni auditoría.</span></div></section>';return}
+  acc();var t=T.indexOf(O.ox.adm)>-1?O.ox.adm:T[0];O.ox.adm=t;
+  if(t==='Auditoría')oxAudit(v,O);else if(t==='Perfiles')oxPerf(v);else oxUsuarios(v,O);
+  crumb(v,t==='Usuarios y perfiles'?'Usuarios':t==='Perfiles'?'Perfiles y permisos':t)};
+
+ /* ----- ventanas ----- */
+ var W=null; /* {ov,kind,u,car,deps,pf,ini} */
+ function open(kind,title,sub){var ov=window.__oxOpen(kind,title,sub||'','');ov.classList.add('usmo');return ov}
+ function snap(){return W?JSON.stringify([W.u&&W.u.dni,W.car,W.deps,W.pf,W.cr,W.pw&&(W.pw.a||W.pw.b)?1:0,W.ma]):''}
+ function dirty(){return!!W&&W.ov.isConnected&&!W.ov.classList.contains('out')&&snap()!==W.ini}
+ function shut(){if(!W)return;var o=W.ov;W=null;window.__oxClose(o)}
+ function who(u){return'<div class="us-who"><span class="au-c us-av">'+oxIni(u.nom)+'</span><span class="au-x"><span class="au-t"><b>'+offE(u.nom)+'</b></span><small>DNI '+u.dni+'</small><small>'+offE(u.mail)+'</small></span>'+(W.nw?'<button type="button" class="us-lk" data-us="chg">Cambiar</button>':'')+'</div>'}
+ function form(){var all=adm();return'<div class="us-f"><label class="us-lb" for="usCar">'+(all?'Perfil en Offline':'Perfil')+'</label><select class="atm-sel" id="usCar">'+cargos().map(function(c){return'<option'+(c===W.car?' selected':'')+'>'+offE(c)+'</option>'}).join('')+'</select><p class="us-hp">Permisos: '+PF[W.car].join(', ')+'</p>'+
+   '<span class="us-lb" id="usAmL">'+(all?'Ámbito en Offline':'Ámbito')+'</span><div class="us-ch" role="group" aria-labelledby="usAmL">'+(all?'<button type="button" class="bq-sc'+(W.deps?'':' on')+'" data-us="all" aria-pressed="'+!W.deps+'">Todos los departamentos</button>':'')+deps().map(function(d){var on=!!W.deps&&W.deps.indexOf(d)>-1;return'<button type="button" class="bq-sc'+(on?' on':'')+'" data-us="dep" data-k="'+d+'" aria-pressed="'+on+'">'+oxDn(d)+'</button>'}).join('')+'</div></div>'}
+ function maOf(dni){return JSON.parse(JSON.stringify((acc().ma||{})[dni]||{}))}
+ function mtx(M,m){return m+': '+M[m].per+', '+(M[m].amb?oxDn(M[m].amb):'todos los departamentos')}
+ function mbad(){return adm()&&!!W.ma&&MD.some(function(m){return W.ma[m]&&!W.ma[m].per})}
+ function mods(){if(!adm()||!W.ma)return'';return'<span class="us-lb us-hd">Otros módulos</span><p class="us-hp us-h0">Cada módulo tiene sus propios perfiles y ámbito.</p><div class="us-sw">'+MD.map(function(m,i){var a=W.ma[m],on=!!a;a=a||{per:'',amb:''};
+   return'<div class="us-mo"><label class="us-s us-s1"><span><b>'+m+'</b></span><input type="checkbox" role="switch" class="us-tg" data-umd="'+m+'" aria-controls="usMo'+i+'" aria-expanded="'+on+'"'+(on?' checked':'')+'></label><div class="us-mb'+(on?' on':'')+'" id="usMo'+i+'"'+(on?'':' inert')+'><div><label class="us-lb" for="usMp'+i+'">Perfil en '+m+'</label><select class="atm-sel" id="usMp'+i+'" data-ump="'+m+'"><option value="">Elige un perfil</option>'+MPF[m].map(function(p){return'<option'+(p===a.per?' selected':'')+'>'+offE(p)+'</option>'}).join('')+'</select><label class="us-lb" for="usMa'+i+'">Ámbito en '+m+'</label><select class="atm-sel" id="usMa'+i+'" data-uma="'+m+'"><option value="">Todos los departamentos</option>'+Object.keys(OXDN).map(function(d){return'<option value="'+d+'"'+(d===a.amb?' selected':'')+'>'+oxDn(d)+'</option>'}).join('')+'</select></div></div></div>'}).join('')+'</div><p class="us-hp us-mw" role="status">'+mwar()+'</p>'}
+ function mwar(){var f=MD.filter(function(m){return W.ma[m]&&!W.ma[m].per});return f.length?'Elige un perfil en '+lis(f)+' para continuar.':''}
+ function upb(){var bad=(!!W.deps&&!W.deps.length)||mbad(),b=W.ov.querySelector('[data-us="ok"]'),v=W.ov.querySelector('[data-us="sv"]'),w=W.ov.querySelector('.us-mw');if(b)b.disabled=bad;if(v)v.disabled=bad||snap()===W.ini;if(w)w.textContent=mwar();if(W.cr)cchk()}
+ function mdif(M0,M1){return MD.map(function(m){var a=M0[m],b=M1[m];if(!a&&b)return'Se agregó '+mtx(M1,m)+'.';if(a&&!b)return'Se quitó '+m+'.';if(a&&b&&JSON.stringify(a)!==JSON.stringify(b))return'Cambió '+mtx(M1,m)+'.';return''}).filter(Boolean)}
+ function foot(ok,lb,dis,lk){return'<div class="us-ft"><button type="button" class="btn primary" data-us="'+ok+'"'+(dis?' disabled':'')+'>'+lb+'</button><button type="button" class="btn" data-us="no">Cancelar</button>'+(lk?'<button type="button" class="us-lk" data-us="del">'+lk+'</button>':'')+'</div>'}
+ function ttl(t){var h=W.ov.querySelector('.oxmt');if(h)h.textContent=t;var m=W.ov.querySelector('.modal');if(m)m.setAttribute('aria-label',t)}
+ function per(d){return acc().pers.filter(function(p){return p.dni===d})[0]}
+ function cval(){var f=W.cr,e={},P=acc().pers,n=(f.nom||'').trim(),m=(f.mail||'').trim().toLowerCase();
+  if(f.dni&&!/^\d{8}$/.test(f.dni))e.dni=/^\d*$/.test(f.dni)?'El DNI tiene 8 dígitos (llevas '+f.dni.length+').':'El DNI solo lleva números.';else if(P.some(function(p){return p.dni===f.dni}))e.dni='Ese DNI ya existe en DATASS. Búscalo para darle acceso.';
+  if(n&&!/^\S{2,}(\s+\S{2,})+$/.test(n))e.nom='Escribe nombre y apellido.';
+  if(m&&!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(m))e.mail='Escribe un correo válido, por ejemplo nombre@dominio.pe.';else if(m&&P.some(function(p){return p.mail.toLowerCase()===m}))e.mail='Ese correo ya lo usa otra persona en DATASS.';
+  return{e:e,ok:!!f.dni&&!!n&&!!m&&!e.dni&&!e.nom&&!e.mail&&!(W.deps&&!W.deps.length)&&!mbad()}}
+ function cfl(k,l,ph,x){return'<label class="us-lb" for="usC'+k+'">'+l+'</label><input class="ox-in" id="usC'+k+'" data-uc="'+k+'" autocomplete="off" placeholder="'+ph+'" value="'+offE(W.cr[k]||'')+'" '+(x||'')+' aria-describedby="usE'+k+'"><p class="us-er" id="usE'+k+'" role="alert"></p>'}
+ function cchk(){var v=cval();['dni','nom','mail'].forEach(function(k){var p=document.getElementById('usE'+k),i=document.getElementById('usC'+k),m=v.e[k]||'',show=m&&(document.activeElement!==i||/ya /.test(m));if(p)p.textContent=show?m:'';if(i)i.classList.toggle('us-bad',!!show)});var b=W.ov.querySelector('[data-us="crok"]');if(b)b.disabled=!v.ok}
+ function crear(){ttl('Crear usuario');return cfl('dni','DNI','8 dígitos','inputmode="numeric" maxlength="8"')+cfl('nom','Nombre y apellido','Ejemplo: Ana Quispe')+cfl('mail','Correo','nombre@dominio.pe','type="email" inputmode="email"')+form()+
+   (adm()?mods():'<p class="us-hp">Tendrá acceso solo al módulo Offline.</p>')+
+   '<p class="us-hp">Le enviaremos un correo para que confirme su cuenta. Podrá entrar cuando la confirme.</p>'+
+   '<div class="us-ft"><button type="button" class="btn primary" data-us="crok">Crear usuario</button><button type="button" class="btn" data-us="no">Cancelar</button><button type="button" class="us-lk" data-us="chg">Volver a buscar</button></div>'}
+ function pend(){var u=W.u,v=vto(u),h=Math.max(1,Math.ceil(qda(u)));return'<div class="us-pn"><span class="of-st '+(v?'obs':'pen')+'">'+est(u)+'</span><p class="us-hp">'+(v?'El enlace que enviamos a '+offE(u.mail)+' venció a las '+VIG+' horas. Reenvía el correo para darle uno nuevo.':'Enviamos un correo a '+offE(u.mail)+'. Podrá entrar cuando confirme su cuenta. El enlace vence en '+(h===1?'1 hora':h+' horas')+'.')+'</p><div class="us-ls">'+(v?'':'<button type="button" class="us-lk" data-us="vmail">Ver el correo enviado →</button>')+'<button type="button" class="us-lk" data-us="rmail">Reenviar correo</button></div></div>'}
+ function pval(){var a=W.pw.a||'',b=W.pw.b||'',l=a.length>=8,n=/[A-Za-zÁÉÍÓÚÑáéíóúñ]/.test(a)&&/\d/.test(a);return{a:a&&!(l&&n)?'Usa al menos 8 caracteres, con letras y números.':'',b:b&&a!==b?'Las contraseñas no coinciden.':'',ok:l&&n&&a===b}}
+ function clave(){ttl('Crea tu contraseña');return'<p class="us-hp" style="margin-top:0">Solo tú la conocerás. Nadie en DATASS puede verla.</p>'+[['a','Contraseña','Al menos 8 caracteres'],['b','Repite la contraseña','']].map(function(x){return'<label class="us-lb" for="usP'+x[0]+'">'+x[1]+'</label><input type="password" class="ox-in" id="usP'+x[0]+'" data-up="'+x[0]+'" autocomplete="new-password" placeholder="'+x[2]+'" aria-describedby="usX'+x[0]+'"><p class="us-er" id="usX'+x[0]+'" role="alert"></p>'}).join('')+'<div class="us-ft"><button type="button" class="btn primary" data-us="pwok" disabled>Guardar y activar mi cuenta</button><button type="button" class="btn" data-us="mback2">Volver al correo</button></div><p class="us-hp us-ct">Simulación de lo que ve la persona. No se guarda ninguna contraseña.</p>'}
+ function pchk(){var v=pval();['a','b'].forEach(function(k){var i=document.getElementById('usP'+k),p=document.getElementById('usX'+k),m=document.activeElement===i&&k==='a'?'':v[k];if(p)p.textContent=m;if(i)i.classList.toggle('us-bad',!!m)});var b=W.ov.querySelector('[data-us="pwok"]');if(b)b.disabled=!v.ok}
+ function orig(){var p=per(W.u.dni);return p&&p.nw?'<p class="us-hp">Creado desde Offline por '+offE(p.by)+'.</p>':''}
+ function correo(){ttl('Correo enviado');var u=W.u,p=per(u.dni)||{};return'<div class="us-ml"><small>Para: '+offE(u.mail)+'</small><small>Asunto: Confirma tu cuenta de DATASS</small><p>Hola, '+offE(u.nom.split(' ')[0])+'.</p><p>'+offE(p.by||'DATASS')+' solicitó crear tu cuenta de DATASS con el perfil '+offE(u.cargo)+' en el módulo Offline.</p><p>Si reconoces esta solicitud, confirma tu cuenta y crea tu contraseña para poder entrar.</p><p>Este enlace vence en '+VIG+' horas.</p></div><div class="us-ft"><button type="button" class="btn primary" data-us="mok">Confirmar mi cuenta</button><button type="button" class="btn" data-us="mno">No reconozco esta solicitud</button><button type="button" class="us-lk" data-us="mback">Volver</button></div><p class="us-hp us-ct">Simulación del correo que recibe la persona.</p>'}
+ function draw(){if(!W)return;var b=W.ov.querySelector('.oxmb'),bad=!!W.deps&&!W.deps.length;
+  if(W.pw){b.innerHTML=clave();return}
+  if(W.vm){b.innerHTML=correo();return}
+  if(W.cr){b.innerHTML=crear();cchk();return}
+  if(W.pf){var n=num(offInit(),W.car);b.innerHTML='<div class="us-sw">'+PM.map(function(p){var on=W.pf.indexOf(p)>-1;return'<label class="us-s"><span><b>'+p+'</b><small>'+PD[p]+'</small></span><input type="checkbox" role="switch" class="us-tg" data-upm="'+offE(p)+'"'+(on?' checked':'')+'></label>'}).join('')+'</div><p class="us-hp">'+(W.pf.length?'El cambio se aplica a todas las personas con este perfil.':'Elige al menos un permiso.')+'</p>'+foot('pfok','Guardar cambios',!W.pf.length||snap()===W.ini);return}
+  if(!W.u){ttl('Dar acceso');b.innerHTML='<label class="us-lb" for="usQ">Buscar en DATASS por DNI o nombre</label><input type="search" class="ox-in" id="usQ" autocomplete="off" placeholder="Ejemplo: 42876510 o Silvia Paucar" value="'+offE(W.q||'')+'"><div class="us-rs" aria-live="polite"></div>';res();return}
+  if(!W.nw)ttl('Acceso de la persona');b.innerHTML=who(W.u)+(W.nw?'':(W.u.pend?pend():'<p class="us-hp">Sus datos personales se gestionan en el módulo principal de DATASS.</p>')+orig())+form()+mods()+(W.nw?foot('ok','Dar acceso',bad||mbad()):foot('sv','Guardar cambios',bad||mbad()||snap()===W.ini,W.u.pend?'Cancelar la solicitud':'Quitar acceso'))}
+ function nrm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
+ function res(){var h=W.ov.querySelector('.us-rs'),q=nrm(W.q||'').trim(),O=acc();if(!h)return;
+  if(q.length<3){h.innerHTML='<p class="us-hp">Escribe al menos 3 letras o números.</p>';return}
+  var R=O.pers.filter(function(p){return nrm(p.nom).indexOf(q)>-1||p.dni.indexOf(q)===0}).slice(0,6);
+  h.innerHTML=R.length?R.map(function(p){var ya=O.users.some(function(u){return u.dni===p.dni}),no=ya?'Ya tiene acceso':!p.act?'Inactivo en DATASS':'';return'<button type="button" class="au-r" data-us="pick" data-k="'+p.dni+'"'+(no?' disabled':'')+'><span class="au-c us-av">'+oxIni(p.nom)+'</span><span class="au-x"><span class="au-t"><b>'+offE(p.nom)+'</b></span><small>DNI '+p.dni+(no?', '+no.toLowerCase().replace('datass','DATASS'):'')+'</small></span>'+(no?'':'<span class="au-v">'+ic('chev')+'</span>')+'</button>'}).join(''):'<div class="empty"><i class="pvx-ei" aria-hidden="true">'+LUPA+'</i><b>Sin coincidencias en DATASS</b><span>Revisa el DNI o el nombre. Si la persona aún no existe, puedes crearla.</span><button type="button" class="pv-rv pv-cl" data-us="cre">'+ic('plus')+'Crear usuario</button></div>'}
+ function defD(c){return adm()&&/PNSR|DS/.test(c)?null:adm()?[]:deps().slice(0,1)}
+ function done(msg){var O=acc();wr(O);shut();renderNav();offRender();toast(msg)}
+
+ setTimeout(function(){
+  OXA.usnew=function(){W={ov:open('us','Dar acceso'),nw:1,ma:{},q:'',u:null,car:cargos()[0],deps:null};W.deps=defD(W.car);W.ini=snap();draw();var i=document.getElementById('usQ');if(i&&matchMedia('(hover:hover)').matches)i.focus()};
+  OXA.used=function(d){var u=acc().users.filter(function(x){return x.dni===d.k})[0];if(!u)return;W={ov:open('us','Acceso de la persona'),u:u,car:u.cargo,deps:u.deps?u.deps.slice():null,ma:maOf(u.dni)};W.ini=snap();draw()};
+  OXA.pfed=function(d){if(!adm()||!PF[d.k])return;var n=num(acc(),d.k);W={ov:open('pf',d.k,n===1?'1 persona tiene este perfil':n+' personas tienen este perfil'),car:d.k,pf:PF[d.k].slice()};W.ini=snap();draw()}},0);
+
+ function firma(O,n){var e=O.aud.filter(function(x){return x.n===O.seq})[0];if(e){e.quien=n;oxSave()}}
+ function fuera(O,u){O.users=O.users.filter(function(y){return y.dni!==u.dni});O.pers=O.pers.filter(function(y){return y.dni!==u.dni});delete O.ma[u.dni]}
+ function leave(){window.__pvAsk('Salir sin guardar','Los cambios que hiciste se van a perder.','Salir sin guardar','alert',shut)}
+ window.addEventListener('click',function(e){var t=e.target;if(!W||!t||!t.closest)return;
+  if(W.ov.contains(t)&&(t===W.ov||t.closest('[data-oxmx]'))&&dirty()){e.preventDefault();e.stopImmediatePropagation();leave();return}
+  var b=t.closest('.usmo [data-us]');if(!b||b.disabled)return;var a=b.dataset.us,O=acc(),u=W.u;
+  if(a==='no'){if(dirty())leave();else shut()}
+  else if(a==='pick'){W.u=O.pers.filter(function(p){return p.dni===b.dataset.k})[0];W.ma=maOf(W.u.dni);draw()}
+  else if(a==='chg'){W.u=null;W.cr=null;W.ma={};draw()}
+  else if(a==='cre'){var q0=(W.q||'').trim();W.cr={dni:/^\d{1,8}$/.test(q0)?q0:'',nom:/\d/.test(q0)?'':q0.replace(/(^|\s)\S/g,function(m){return m.toUpperCase()}),mail:''};W.ma={};draw();var mb=W.ov.querySelector('.oxmb');if(mb)mb.scrollTop=0}
+  else if(a==='crok'){if(!cval().ok)return;var f=W.cr,by=OFFPR[OFFP].nom,np={nom:f.nom.trim().replace(/\s+/g,' '),dni:f.dni,mail:f.mail.trim().toLowerCase(),act:true,nw:1,by:by};O.pers.unshift(np);if(adm())O.ma[np.dni]=W.ma;
+   var cu={nom:np.nom,dni:np.dni,mail:np.mail,cargo:W.car,deps:W.deps,dep:W.deps?W.deps[0]:Object.keys(OXDN)[0],pend:1,pt:Date.now()};O.users.unshift(cu);oxLog('usuarios','creó a '+np.nom+' en DATASS como '+W.car,'Ámbito: '+amb(cu)+'. '+(adm()?mdif({},W.ma).join(' ')+' ':'')+'Pendiente de confirmar por correo.');done('Enviamos un correo a '+np.mail+' para que confirme su cuenta.')}
+  else if(a==='vmail'){W.vm=1;draw()}
+  else if(a==='mback'){W.vm=0;draw()}
+  else if(a==='rmail'){O.users.forEach(function(y){if(y.dni===u.dni)y.pt=Date.now()});u.pt=Date.now();oxLog('usuarios','reenvió el correo de confirmación a '+u.nom,'Correo enviado a '+u.mail+'.');wr(O);draw();offRender();toast('Correo reenviado a '+u.mail+'.')}
+  else if(a==='mok'){W.pw={a:'',b:''};draw()}
+  else if(a==='mback2'){W.pw=null;draw()}
+  else if(a==='pwok'){if(!pval().ok)return;W.pw=null;var pu=O.users.filter(function(y){return y.dni===u.dni})[0];delete pu.pend;delete pu.pt;delete u.pend;oxLog('usuarios','confirmó su cuenta desde su correo','Creó su contraseña. Ya puede entrar al módulo Offline como '+pu.cargo+'.');firma(O,u.nom);done(u.nom+' confirmó su cuenta y ya puede entrar.')}
+  else if(a==='mno'){window.__pvAsk('No reconozco esta solicitud','La cuenta de '+u.nom+' no se va a crear y la solicitud quedará anulada.','Anular solicitud','alert',function(){fuera(O,u);oxLog('usuarios','no reconoció la solicitud de su cuenta','La solicitud quedó anulada y no se creó la cuenta.');firma(O,u.nom);done('La solicitud de '+u.nom+' quedó anulada.')})}
+  else if(a==='del'&&u.pend){window.__pvAsk('Cancelar la solicitud','Vas a cancelar la solicitud de '+u.nom+'. El correo que recibió dejará de funcionar y la cuenta no se creará.','Cancelar la solicitud','trash',function(){fuera(O,u);oxLog('usuarios','canceló la solicitud de cuenta de '+u.nom,'La persona no había confirmado su correo.');done('Solicitud de '+u.nom+' cancelada.')})}
+  else if(a==='all'){W.deps=null;draw()}
+  else if(a==='dep'){var k=b.dataset.k,D=W.deps||[],i=D.indexOf(k);if(!adm()){W.deps=[k]}else{i>-1?D.splice(i,1):D.push(k);W.deps=Object.keys(OXDN).filter(function(x){return D.indexOf(x)>-1})}draw()}
+  else if(a==='ok'){var nu={nom:u.nom,dni:u.dni,mail:u.mail,cargo:W.car,deps:W.deps,dep:W.deps?W.deps[0]:Object.keys(OXDN)[0]};O.users.unshift(nu);oxLog('usuarios','dio acceso a '+u.nom+' como '+W.car,'Ámbito: '+amb(nu)+'.'+(adm()?' '+mdif(maOf(u.dni),W.ma).join(' '):''));if(adm())O.ma[u.dni]=W.ma;done(u.nom+' ya tiene acceso como '+W.car+'.')}
+  else if(a==='sv'){var c0=u.cargo,a0=amb(u),x=O.users.filter(function(y){return y.dni===u.dni})[0];x.cargo=W.car;x.deps=W.deps;x.dep=W.deps?W.deps[0]:x.dep;var a1=amb(x),ch=[];if(c0!==x.cargo)ch.push('Perfil: antes '+c0+', ahora '+x.cargo+'.');if(a0!==a1)ch.push('Ámbito: antes '+a0+', ahora '+a1+'.');if(adm()){ch=ch.concat(mdif(maOf(u.dni),W.ma));O.ma[u.dni]=W.ma}oxLog('usuarios','cambió el acceso de '+u.nom,ch.join(' '));done('Cambios guardados para '+u.nom+'.')}
+  else if(a==='del'){window.__pvAsk('Quitar acceso','Vas a quitar el acceso de '+u.nom+' al módulo Offline. Sus otros módulos, su cuenta de DATASS y su historial se conservan.','Quitar acceso','trash',function(){O.users=O.users.filter(function(y){return y.dni!==u.dni});oxLog('usuarios','quitó el acceso a '+u.nom,'Tenía el perfil '+u.cargo+'. Su cuenta de DATASS y su historial se conservan.');done(u.nom+' ya no tiene acceso al módulo Offline.')})}
+  else if(a==='pfok'){var c=W.car,np=W.pf.slice(),op=PF[c],n=num(O,c);window.__pvAsk('Cambiar permisos','Vas a cambiar los permisos del perfil '+c+'. Afecta a '+pers(n)+', que podrá'+(n===1?'':'n')+' '+low(np)+'.','Guardar cambios','okc',function(){PF[c]=np;apl();oxLog('usuarios','cambió los permisos del perfil '+c,'Antes: '+op.join(', ')+'. Ahora: '+np.join(', ')+'.');done('Permisos del perfil '+c+' actualizados.')})}
+ },true);
+ window.addEventListener('keydown',function(e){if(e.key!=='Escape'||!W||document.querySelector('.pvx-cf.on,.nsx-p:not(.out)'))return;if(dirty()){e.preventDefault();e.stopImmediatePropagation();leave()}},true);
+ document.addEventListener('input',function(e){if(W&&e.target.id==='usQ'){W.q=e.target.value;res()}else if(W&&W.cr&&e.target.dataset&&e.target.dataset.uc){W.cr[e.target.dataset.uc]=e.target.value;cchk()}else if(W&&W.pw&&e.target.dataset&&e.target.dataset.up){W.pw[e.target.dataset.up]=e.target.value;pchk()}});
+ document.addEventListener('focusout',function(e){if(W&&W.cr&&e.target.dataset&&e.target.dataset.uc)setTimeout(function(){if(W&&W.cr)cchk()},0);else if(W&&W.pw&&e.target.dataset&&e.target.dataset.up)setTimeout(function(){if(W&&W.pw)pchk()},0)});
+ document.addEventListener('change',function(e){var t=e.target;if(!W||!t.closest||!t.closest('.usmo'))return;
+  if(t.id==='usCar'){var o=W.car;W.car=t.value;if(W.nw&&JSON.stringify(W.deps)===JSON.stringify(defD(o)))W.deps=defD(W.car);draw()}
+  else if(t.dataset.umd){var m=t.dataset.umd,mb=t.closest('.us-mo').querySelector('.us-mb');W.mk=W.mk||{};if(t.checked)W.ma[m]=W.mk[m]||{per:'',amb:''};else{W.mk[m]=W.ma[m];delete W.ma[m]}var o2={};MD.forEach(function(x){if(W.ma[x])o2[x]=W.ma[x]});W.ma=o2;mb.classList.toggle('on',t.checked);mb.inert=!t.checked;t.setAttribute('aria-expanded',t.checked);upb()}
+  else if(t.dataset.ump){W.ma[t.dataset.ump].per=t.value;upb()}
+  else if(t.dataset.uma){W.ma[t.dataset.uma].amb=t.value;upb()}
+  else if(t.dataset.upm){var p=t.dataset.upm;W.pf=PM.filter(function(x){return x===p?t.checked:W.pf.indexOf(x)>-1});var b=W.ov.querySelector('[data-us="pfok"]'),h=W.ov.querySelector('.us-hp');if(b)b.disabled=!W.pf.length||snap()===W.ini;if(h)h.textContent=W.pf.length?'El cambio se aplica a todas las personas con este perfil.':'Elige al menos un permiso.'}});
+})();
 function oxTablero(v,O,R){if(oxTv()!=='D')oxImOff();var D=oxTabData(O),tv=oxTv(),X=O.ox,body='',tb=X.tb||'res';
  if(tv==='A')body=oxAtt(D)+'<div class="ox-g2">'+oxEstado(D)+oxAvance(D)+'</div>'+oxCloroCard(D)+oxRepCard(O);
  else if(tv==='D')body='<section class="panel of-pn ox-cd"><h3 class="ox-h">Mapa inmersivo abierto</h3><p class="ox-pp0">Se ve a pantalla completa. Usa «Salir» o la tecla Esc para volver al tablero.</p></section>';
@@ -5192,10 +5383,11 @@ function oxAudit(v,O){var X=O.ox,P2=OFFPR[OFFP],L=O.aud.filter(function(e){retur
  if(X.audP)L=L.filter(function(e){return e.quien===X.audP});
  if(X.audQ)L=L.filter(function(e){return(e.texto+' '+e.quien).toLowerCase().indexOf(X.audQ.toLowerCase())>-1});
  var quien=O.aud.reduce(function(a,e){if(a.indexOf(e.quien)<0)a.push(e.quien);return a},[]),today=oxDate(0).toDateString(),yd=oxDate(24).toDateString(),last='',body='';
- L.forEach(function(e){var d=oxDate(e.h),k=d.toDateString(),id=e.n+'-'+e.h;if(k!==last){last=k;body+='<div class="ox-dy">'+(k===today?'Hoy':k===yd?'Ayer':d.getDate()+'/'+(d.getMonth()+1))+'</div>'}
-  var t=OXTIPOS[e.tipo],op=X.audOpen[id];body+='<div class="ox-ev" style="--c:'+t[1]+'"><div class="ox-evh"><span><b>'+offE(e.quien)+'</b> '+offE(e.texto)+'.</span><small>'+oxHm(d)+'</small></div><span class="of-st">'+t[0]+'</span> <button type="button" class="ox-lk" data-oxa="det" data-k="'+id+'">'+(op?'Ocultar detalle':'Ver detalle')+'</button>'+(op?'<div class="ox-det">'+offE(e.det||'Sin más detalle.')+'</div>':'')+'</div>'});
+ var sg=JSON.stringify([X.audT,X.audP,X.audQ]);if(X.audSg!==sg){X.audSg=sg;X.audPg=1}var LV=L.slice(0,(X.audPg||1)*20),rmn=L.length-LV.length,np=L.length;
+ LV.forEach(function(e){var d=oxDate(e.h),k=d.toDateString(),id=e.n+'-'+e.h;if(k!==last){last=k;body+='<div class="ox-dy">'+(k===today?'Hoy':k===yd?'Ayer':d.getDate()+'/'+(d.getMonth()+1))+'</div>'}
+  var t=OXTIPOS[e.tipo],op=!!X.audOpen[id],hm=oxHm(d);body+='<div class="au-i"><button type="button" class="au-r" data-oxa="det" data-k="'+id+'" aria-expanded="'+op+'"><span class="au-c" style="--c:'+t[1]+'">'+ic((window.AUIC||{})[e.tipo]||'hist')+'</span><span class="au-x"><span class="au-t"><b>'+offE(e.quien)+'</b> '+offE(e.texto).replace(/R-[0-9]+/g,'<span class="au-n">$&</span>')+'.</span><small>'+t[0]+'<em>, '+hm+'</em></small></span><time class="au-h">'+hm+'</time><span class="au-v">'+ic('chev')+'</span></button><div class="au-dt"'+(op?'':' inert')+'><div><p>'+offE(e.det||'Sin más detalle.')+'</p></div></div></div>'});
  v.innerHTML=offHead('Auditoría','Auditoría','Quién hizo qué y cuándo, contado en palabras sencillas. Nada de aquí se puede editar.')+'<section class="panel of-pn"><div class="atm-bar"><div class="atm-t"><b class="atm-tt">Movimientos</b><span class="num">('+L.length+')</span><span class="of-ro">'+(P2.dep?'Ámbito: '+offE(P2.amb):'Todos los departamentos')+'</span></div></div><div class="ox-fc">'+Object.keys(OXTIPOS).map(function(k){return'<button type="button" class="ox-chip'+(X.audT[k]?' on':'')+'" data-oxa="aft" data-k="'+k+'" aria-pressed="'+(!!X.audT[k])+'"><i style="background:'+OXTIPOS[k][1]+'"></i>'+OXTIPOS[k][0]+'</button>'}).join('')+'</div><div class="ox-fb"><input type="search" class="ox-in" id="oxAq" data-oxin="aq" placeholder="Buscar: un registro, un sistema, una persona…" value="'+offE(X.audQ)+'" aria-label="Buscar"><select class="atm-sel" id="oxAp" data-oxsel="ap" aria-label="Persona"><option value="">Todas las personas</option>'+quien.map(function(q){return'<option'+(q===X.audP?' selected':'')+'>'+offE(q)+'</option>'}).join('')+'</select></div></section>'+
-  '<div class="ox-tm">'+(body||'<div class="empty"><b>Sin movimientos</b><span>No hay movimientos con esos filtros.</span></div>')+'</div><div class="note ox-nm">Se muestra el último año. Lo anterior queda archivado.</div>'}
+  '<div class="ox-tm">'+(body||'<div class="empty"><b>Sin movimientos</b><span>No hay movimientos con esos filtros.</span></div>')+'</div>'+(np>20?'<div class="atm-pager pvx-vmr"><span class="atm-pi">'+(rmn?'Mostrando '+LV.length+' de '+np+' movimientos':'Mostrando los '+np+' movimientos')+'</span>'+(rmn?'<button type="button" class="pvx-vm" data-oxa="apg">Ver '+Math.min(20,rmn)+' más</button>':'')+'</div>':'')+'<div class="note ox-nm">Se muestra el último año. Lo anterior queda archivado.</div>'}
 /* ---------- Acciones (data-oxa) ---------- */
 var OXA={
  rep:function(d){offInit().ox.rep=d.k;offRender()},
@@ -11357,10 +11549,10 @@ html[data-oly][data-oly][data-olyk="g"] body:has(#vOff:not([hidden])):not([data-
 html[data-oly][data-oly][data-olyk="g"] body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-kt .pv-ti{margin-bottom:4px}
 }
 
-/* cambio Tabla/Tarjetas: el selector se desliza junto con el contenido */
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .atm-vt.vt-s{position:relative}
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .atm-vt.vt-s>button[aria-pressed]{position:relative;z-index:1;background:transparent!important;box-shadow:none!important}
-.atm-vt .vt-th{position:absolute;z-index:0;border-radius:var(--dt-r-pill,99px);background:var(--surface);box-shadow:0 0 0 .5px var(--dt-line),0 1px 4px rgba(20,30,45,.1);pointer-events:none}
+/* cambio Lista/Tarjetas: el fondo del selector se desliza (la animación vive en ph.js; aspecto copiado del botón seleccionado) */
+#vOff .atm-vt.vt-s{position:relative}
+html:root:root:root:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .atm-vt.vt-s>button[aria-pressed]{position:relative;z-index:1;background:transparent!important;box-shadow:none!important}
+#vOff .atm-vt .vt-th{position:absolute;z-index:0;pointer-events:none}
 
 /* Caja de búsqueda estándar (página y ventanas del panel): usa los tokens --dt-search-border y --dt-search-shadow */
 html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) :is(.pv-s,.pvx-sbi,.pvx-q,.pvx-sq):not(:focus-within){border-color:var(--dt-search-border)!important;box-shadow:var(--dt-search-shadow)!important}
@@ -11373,7 +11565,7 @@ html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .bq .bq-fb:not
 html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-bar .pvx-g{display:none!important}
 
 /* Selector Lista/Tarjetas: el fondo y la sombra del botón seleccionado cambian al instante (sin desvanecido) para que no parpadee cuando termina el deslizamiento */
-html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .atm-vt>button{transition-property:transform,color!important}
+html:root:root body:has(#vOff:not([hidden])) .atm-vt>button{transition-property:transform,color!important}
 
 /* Botones secundarios (Revisar, Observar, Cancelar...): con borde en reposo; al pulsar el borde se desvanece junto con el hundido (propuesta C) */
 html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .pv-it .pv-rv,html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) :is(#vOff,#offM,.in-ask) .btn:not(.primary):not(.link):not(.sm){transition-property:transform,background-color,border-color,color!important}
@@ -11911,4 +12103,94 @@ html:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .bq-fb:is(:act
 html:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .bq-fb:is(:active,[aria-expanded="true"]) svg.i path,html:root:root:root:root:root:has(.pvx-sh.on[aria-label="Buscar y filtrar"]) body:has(#vOff:not([hidden])) #vOff .bq .bq-fb svg.i path,html:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .pvx-tfl:active svg.i path,html:root:root:root:root:root:has(.pvx-sh.on[aria-label="Buscar y filtrar"]) body:has(#vOff:not([hidden])) #vOff .pvx-tfl svg.i path{fill:var(--dt-ico-open-fill);stroke-linejoin:round}
 /* Bandeja en móvil con filtros aplicados: mismo estado que .bq-fb.on (tokens --dt-fil-act-*) */
 html:root:root:root:root:root:root body:has(#vOff:not([hidden])) #vOff .pvx-tfl:has(.pvx-sd:not([hidden])){background:var(--dt-fil-act-bg)!important;color:var(--dt-fil-act-ink)!important;border-color:var(--dt-fil-act-bd)!important}
+
+/* Auditoría: lista plana de movimientos agrupada por día (ícono por tipo, fila completa pulsable, detalle que se expande) */
+#vOff .ox-tm:has(.au-i){display:block;padding-left:0;margin-top:0}
+#vOff .ox-tm:has(.au-i)::before{display:none}
+#vOff .ox-tm:has(.au-i) .ox-dy{text-transform:none;letter-spacing:0;font-weight:600;font-size:13.5px!important;margin:var(--s4) 0 2px}
+#vOff .ox-tm:has(.au-i) .ox-dy:first-child{margin-top:0}
+.au-i{border-bottom:1px solid var(--line)}
+.au-i:has(+.ox-dy),.au-i:last-child{border-bottom:0}
+.au-r{display:flex;align-items:center;gap:12px;width:100%;min-height:60px;padding:10px 4px;border:0;border-radius:var(--dt-ctl-r);background:transparent;color:var(--ink);font:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none;transition:transform var(--dt-dur-press) var(--dt-ease-out),background-color var(--dt-dur-field) ease}
+.au-r:active{transform:scale(var(--dt-press-row));background:color-mix(in srgb,var(--ink) var(--dt-press-wash),transparent)}
+@media(hover:hover){.au-r:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}}
+.au-r:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.au-c{flex:none;width:36px;height:36px;border-radius:50%;display:grid;place-items:center;color:var(--c);background:color-mix(in srgb,var(--c) 13%,var(--surface))}
+html[data-theme="dark"] .au-c{color:color-mix(in srgb,var(--c) 45%,#fff);background:color-mix(in srgb,var(--c) 34%,var(--surface))}
+.au-c svg.i,.au-c svg{width:18px;height:18px}
+.au-x{flex:1;min-width:0;display:grid;gap:2px}
+.au-t{font-size:14px;line-height:1.4;overflow-wrap:break-word}.au-t b{font-weight:600}.au-n{white-space:nowrap}
+.au-x small{font-size:13px;color:var(--muted)}.au-x em{font-style:normal;display:none}
+.au-h{flex:none;font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.au-v{flex:none;display:grid;color:var(--muted);transition:transform var(--dt-dur-enter) var(--dt-ease-out)}.au-v svg{width:18px;height:18px}
+.au-r[aria-expanded="true"] .au-v{transform:rotate(90deg)}
+.au-dt{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--dt-dur-enter) var(--dt-ease-out),opacity var(--dt-dur-field) ease}
+.au-r[aria-expanded="true"]+.au-dt{grid-template-rows:1fr;opacity:1}
+.au-dt>div{overflow:hidden;min-height:0}
+.au-dt p{margin:0;padding:0 34px 14px 52px;font-size:14px;line-height:1.45;color:var(--muted)}
+@media(max-width:640px){.au-h{display:none}.au-x em{display:inline}.au-t{font-size:15px}.au-dt p{font-size:15px}}
+@media(prefers-reduced-motion:reduce){.au-r,.au-v,.au-dt{transition:none}.au-r:active{transform:none}}
+
+/* ===== Usuarios y Perfiles y permisos ===== */
+#vOff .head:has(.us-add){display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px 24px}
+#vOff .head:has(.us-add)>:not(.us-add):not(script){flex:1 1 60%;min-width:0}
+#vOff .us-add{flex:none;margin-left:auto}
+#vOff .ox-ul.us-l{display:block;padding:0;max-height:none;overflow:visible}
+.us-av{color:var(--ink)!important;background:var(--surface2)!important;font-size:13px;font-weight:600}
+.us-m{display:none}.us-q{flex:none;display:grid;gap:2px;text-align:right;font-size:14px}.us-q small{font-size:13px;color:var(--muted)}
+.pf-l{margin-top:var(--s4)}
+.pf-g{display:grid;grid-template-columns:minmax(200px,1.6fr) repeat(4,minmax(90px,1fr)) 26px;align-items:center;gap:12px;width:100%;padding:0 4px;box-sizing:border-box}
+.pf-h{font-size:13px;color:var(--muted);padding-bottom:10px;border-bottom:1px solid var(--line)}
+.pf-h span:not(:first-child),.pf-p,.pf-k{text-align:center;justify-self:center}
+.pf-r{min-height:56px;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:14px;text-align:left;-webkit-user-select:none;user-select:none;-webkit-tap-highlight-color:transparent;transition:transform var(--dt-dur-press) var(--dt-ease-out),background-color var(--dt-dur-field) ease}
+button.pf-r{cursor:pointer}button.pf-r:active{transform:scale(var(--dt-press-row));background:color-mix(in srgb,var(--ink) var(--dt-press-wash),transparent)}
+@media(hover:hover){button.pf-r:hover{background:color-mix(in srgb,var(--ink) 3%,transparent)}}
+button.pf-r:focus-visible{outline:2px solid var(--brand);outline-offset:-2px}
+.pf-r:last-child{border-bottom:0}.pf-c b{font-weight:600}.pf-c small{display:none;font-size:13px;color:var(--muted);line-height:1.4}.pf-lk .pf-c small{display:block}
+.pf-y{display:grid;color:var(--good)}.pf-y svg{width:20px;height:20px}.pf-n{color:var(--muted)}
+.pf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+/* ventanas de acceso */
+.usmo .oxmb{padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.usmo .oxms{font-size:14px;color:var(--muted)}.usmo .oxms:empty{display:none}
+.us-lb{display:block;font-size:14px;font-weight:600;margin:16px 0 6px}.usmo .oxmb>.us-lb:first-child{margin-top:4px}
+.usmo .ox-in,.usmo .atm-sel{width:100%;box-sizing:border-box}
+.us-hp{margin:8px 0 0;font-size:14px;line-height:1.45;color:var(--muted)}
+.us-who{display:flex;align-items:center;gap:12px;padding:4px 0}
+.us-lk{border:0;background:none;padding:8px;font:inherit;font-size:14px;color:var(--brand);text-decoration:underline;text-underline-offset:4px;cursor:pointer}.us-lk:active{opacity:.6}
+.us-ch{display:flex;flex-wrap:wrap;gap:8px}
+.us-rs{margin-top:8px;min-height:120px}.us-rs .au-r{border-radius:0;border-bottom:1px solid var(--line)}.us-rs .au-r:last-child{border-bottom:0}.us-rs .au-r:disabled{opacity:var(--dt-dis-op);cursor:default;transform:none;background:none}
+.us-ft{display:grid;gap:10px;margin-top:22px;justify-items:center}.us-ft .btn{width:100%;min-height:48px;justify-content:center}
+.us-s{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);cursor:pointer;-webkit-user-select:none;user-select:none}.us-s:last-child{border-bottom:0}
+.us-s b{display:block;font-size:15px;font-weight:600}.us-s small{font-size:14px;color:var(--muted)}
+.us-tg{appearance:none;-webkit-appearance:none;flex:none;width:44px!important;height:26px!important;min-width:44px;margin:0;border:0;border-radius:99px;background:color-mix(in srgb,var(--ink) 26%,var(--surface));position:relative;cursor:pointer;transition:background-color var(--dt-dur-field) ease}
+.us-tg::after{content:"";position:absolute;top:3px;left:3px;width:20px;height:20px;border-radius:50%;background:#fff;box-shadow:var(--dt-search-shadow);transition:transform var(--dt-dur-field) var(--dt-ease-out)}
+.us-tg:checked{background:var(--brand)}.us-tg:checked::after{transform:translateX(18px)}.us-tg:focus-visible{outline:2px solid var(--brand);outline-offset:2px}
+@media(max-width:640px){#vOff .us-add{width:100%;min-height:48px;justify-content:center;margin:0}
+ .us-m{display:block}.us-q,.us-w{display:none}
+ .pf-r{display:flex;padding:12px 4px}.pf-g.pf-h,.pf-r .pf-p,.pf-r .pf-k{display:none}.pf-c{flex:1;min-width:0}.pf-c b{font-size:15px}.pf-c small{display:block}}
+@media(prefers-reduced-motion:reduce){.pf-r,.us-tg,.us-tg::after{transition:none}}
+/* Usuarios: lista plana sobre el fondo de la página, como Auditoría */
+#vOff .of-pn:has(>.us-l),#vOff .of-pn:has(.us-l){background:transparent!important;border:0!important;box-shadow:none!important;padding:0}
+/* Crear usuario y confirmación por correo */
+.us-pe{margin-left:4px;vertical-align:1px}
+.us-er{margin:6px 0 0;font-size:13px;color:var(--brand)}.us-er:empty{display:none}
+.usmo .ox-in.us-bad{border-color:var(--brand)!important}
+.us-s1{padding:10px 0;font-size:15px}
+.us-pn{margin-top:12px;padding:14px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.us-ls{display:flex;flex-wrap:wrap;gap:0 12px;margin:4px 0 0 -8px}
+.us-ml{display:grid;gap:4px;font-size:15px;line-height:1.5}.us-ml small{font-size:14px;color:var(--muted);overflow-wrap:anywhere}.us-ml p{margin:10px 0 0}
+.us-ct{text-align:center}
+/* ventanas de usuarios altas: el contenido se desplaza dentro de la ventana, sin apretarse */
+html body .usmo .oxmb{display:block;overflow-y:auto;overscroll-behavior:contain}
+html body .usmo .oxmb>*{flex:none;max-height:none;overflow:visible}
+.us-ls{padding-bottom:4px}
+/* otros módulos: al activar uno se abren su perfil y su ámbito */
+.us-hd{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}.us-h0{margin:0 0 4px}
+.us-mo{border-bottom:1px solid var(--line)}.us-mo:last-child{border-bottom:0}.us-mo .us-s{border:0}
+.us-mb{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows var(--dt-dur-enter) var(--dt-ease-out),opacity var(--dt-dur-field) ease}
+.us-mb.on{grid-template-rows:1fr;opacity:1}.us-mb>div{overflow:hidden;min-height:0;padding:0 2px}
+.us-mb .us-lb{margin-top:4px}.us-mb .us-lb~.us-lb{margin-top:14px}.us-mb.on>div{padding-bottom:16px}
+.us-mw:empty{display:none}
+@media(prefers-reduced-motion:reduce){.us-mb{transition:none}}
+html body .us-mb .nsx,html body .us-mb .nsx-b,html body .us-mb select{width:100%!important;max-width:none!important;min-width:0!important}
 </style>
