@@ -5339,7 +5339,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
  function campo(e){return e&&e.matches&&e.matches('textarea,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=date],[type=file])')&&e.closest('.pvx-sh,.oxmo .modal.oxmd')}
 /* La ventana conserva su tamaño y solo sube lo necesario: con el teclado medido (app instalada) se apoya sobre él; dentro de otra página no se conoce
     ni el alto ni el cierre del teclado, y allí solo se mueve si el campo quedaría tapado. El contenido no cambia de lugar dentro de la ventana. */
- var P=null,PN=0,an=null,tb2=0,sin=!(VK||(vv&&window.top===window));
+ var P=null,PN=0,an=null,tb2=0,tp=0,sin=!(VK||(vv&&window.top===window));
  /* dentro de otra página: alto estimado del teclado, o el real si el visor lo informa (geometrychange o cambio de tamaño del marco) */
  var med=0,alt0=innerHeight,red=false;function tecl(){return red?0:(med||innerHeight*.45)}
  if(sin){
@@ -5365,7 +5365,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
   if(sin){var y1=innerHeight-n+(t.getBoundingClientRect().bottom-top(p));l=y1+(p.matches('.oxmd')&&t.type==='search'?90:16)-(innerHeight-tecl());l=Math.max(0,Math.min(sobra,Math.round(l)))}
   else l=Math.min(sobra,k);
   P=p;PN=n;fija(p,['border-box',(n+l)+'px','none',(m.pb+l+(n-m.n))+'px',sin?'0px':Math.max(0,k-l)+'px']);mueve(p,y-top(p),0)}
- function baja(){var p=P;P=null;PN=0;if(!p||!p.isConnected)return;
+ function baja(){clearTimeout(tp);var p=P;P=null;PN=0;if(!p||!p.isConnected)return;
   if((p.matches('.pvx-sh')&&!p.classList.contains('on'))||p.closest('.oxmo.out'))return;
   var y=top(p);para();var y0=top(p),v=lee(p),r=rueda(p);fija(p);var y1=top(p);fija(p,v);r.forEach(function(x){x[0].scrollTop=x[1]});mueve(p,y-y0,y1-y0,function(){fija(p)})}
  function sube(p,t,k){clearTimeout(tb2);if(P&&P!==p&&!P.isConnected)PN=0;else if(P&&P!==p)baja();acomoda(p,t,k);aLaVista(t,k)}
@@ -5373,8 +5373,9 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
   var d=t.getBoundingClientRect().bottom+16-(innerHeight-(sin?tecl():k));if(d>0)s.scrollBy({top:d,behavior:'smooth'})},400)}
  document.addEventListener('focusin',function(e){var p=alta(e.target);if(!p)return;clearTimeout(tb2);if(sin)sube(p,e.target,0);else if(VK&&VK.overlaysContent&&alto){sube(p,e.target,alto);clearTimeout(ts);ts=setTimeout(function(){if(VK.boundingRect.height<=60)baja()},900)}});
  document.addEventListener('focusout',function(){clearTimeout(tb2);tb2=setTimeout(function(){if(P&&!alta(document.activeElement))baja()},120)});
- /* al escribir, el campo no salta: si hay menos resultados se mantiene el alto, si hay más crece con suavidad */
- document.addEventListener('input',function(e){var t=e.target;if(!P)return;requestAnimationFrame(function(){var a=document.activeElement,p=campo(a);if(!P||!p)return;if(p!==P){if(P.isConnected)return;sube(p,a,alto);return}var m=propio(P);if(m.n>PN||m.n<PN)acomoda(P,a,alto)})});
+ document.addEventListener('input',function(e){var t=e.target;if(!P)return;requestAnimationFrame(function(){var a=document.activeElement,p=campo(a);if(!P||!p)return;if(p!==P){if(P.isConnected)return;sube(p,a,alto);return}if(sin){if(propio(P).n>PN)acomoda(P,a,alto);return}
+  /* mientras se escribe no se mueve nada; en la pausa se ajusta una sola vez a los resultados, apoyada en el teclado */
+  clearTimeout(tp);tp=setTimeout(function(){var a=document.activeElement;if(!P||campo(a)!==P)return;var n=propio(P).n;if(Math.abs(n-PN)<2)return;PN=0;acomoda(P,a,alto)},450)})});
  /* tocar el campo otra vez (teclado cerrado, foco puesto) lo vuelve a acomodar; Enter en un buscador cierra el teclado; al arrastrar la lista también */
  document.addEventListener('click',function(e){var t=e.target;if(sin&&!P&&t===document.activeElement){var p=alta(t);if(p)sube(p,t,0)}});
  document.addEventListener('keydown',function(e){var t=e.target;if(e.key==='Enter'&&t.matches&&t.matches('input[type=search]')&&campo(t)&&movil())t.blur()});
