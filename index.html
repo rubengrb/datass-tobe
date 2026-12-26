@@ -5328,7 +5328,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
   if(W.vm){b.innerHTML=correo();return}
   if(W.cr){b.innerHTML=crear();cchk();return}
   if(W.pf){var n=num(offInit(),W.car);b.innerHTML='<div class="us-sw">'+PM.map(function(p){var on=W.pf.indexOf(p)>-1;return'<label class="us-s"><span><b>'+p+'</b><small>'+PD[p]+'</small></span><input type="checkbox" role="switch" class="us-tg" data-upm="'+offE(p)+'"'+(on?' checked':'')+'></label>'}).join('')+'</div><p class="us-hp">'+(W.pf.length?'El cambio se aplica a todas las personas con este perfil.':'Elige al menos un permiso.')+'</p>'+foot('pfok','Guardar cambios',!W.pf.length||snap()===W.ini);return}
-  if(!W.u){ttl('Dar acceso');b.innerHTML='<label class="us-lb" for="usQ">Buscar en DATASS por DNI o nombre</label><input type="search" class="ox-in" id="usQ" autocomplete="off" placeholder="Ejemplo: 42876510 o Silvia Paucar" value="'+offE(W.q||'')+'"><div class="us-rs" aria-live="polite"></div>';res();return}
+  if(!W.u){ttl('Dar acceso');b.innerHTML='<label class="us-lb" for="usQ">Buscar en DATASS por DNI o nombre</label><label class="pv-s us-sq">'+ic('search')+'<input type="search" id="usQ" autocomplete="off" placeholder="Ejemplo: 42876510 o Silvia Paucar" value="'+offE(W.q||'')+'"><button type="button" class="pv-x" data-usx aria-label="Borrar búsqueda"'+(W.q?'':' hidden')+'>'+ic('x')+'</button></label><div class="us-rs" aria-live="polite"></div>';res();return}
   if(!W.nw)ttl('Acceso de la persona');b.innerHTML=who(W.u)+(W.nw?'':(W.u.pend?pend():'<p class="us-hp">Sus datos personales se gestionan en el módulo principal de DATASS.</p>')+orig())+form()+mods()+(W.nw?foot('ok','Dar acceso',bad||mbad()):foot('sv','Guardar cambios',bad||mbad()||snap()===W.ini,W.u.pend?'Cancelar la solicitud':'Quitar acceso'))}
  function nrm(s){return String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase()}
  function res(){var h=W.ov.querySelector('.us-rs'),q=nrm(W.q||'').trim(),O=acc();if(!h)return;
@@ -5371,7 +5371,8 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
   else if(a==='pfok'){var c=W.car,np=W.pf.slice(),op=PF[c],n=num(O,c);window.__pvAsk('Cambiar permisos','Vas a cambiar los permisos del perfil '+c+'. Afecta a '+pers(n)+', que podrá'+(n===1?'':'n')+' '+low(np)+'.','Guardar cambios','okc',function(){PF[c]=np;apl();oxLog('usuarios','cambió los permisos del perfil '+c,'Antes: '+op.join(', ')+'. Ahora: '+np.join(', ')+'.');done('Permisos del perfil '+c+' actualizados.')})}
  },true);
  window.addEventListener('keydown',function(e){if(e.key!=='Escape'||!W||document.querySelector('.pvx-cf.on,.nsx-p:not(.out)'))return;if(dirty()){e.preventDefault();e.stopImmediatePropagation();leave()}},true);
- document.addEventListener('input',function(e){if(W&&e.target.id==='usQ'){W.q=e.target.value;res()}else if(W&&W.cr&&e.target.dataset&&e.target.dataset.uc){W.cr[e.target.dataset.uc]=e.target.value;cchk()}else if(W&&W.pw&&e.target.dataset&&e.target.dataset.up){W.pw[e.target.dataset.up]=e.target.value;pchk()}});
+ document.addEventListener('click',function(e){var x=e.target.closest&&e.target.closest('[data-usx]');if(!x||!W)return;e.preventDefault();var i=document.getElementById('usQ');if(i){i.value='';i.focus();i.dispatchEvent(new Event('input',{bubbles:true}))}});
+ document.addEventListener('input',function(e){if(W&&e.target.id==='usQ'){W.q=e.target.value;var ux=W.ov.querySelector('[data-usx]');if(ux)ux.hidden=!W.q;res()}else if(W&&W.cr&&e.target.dataset&&e.target.dataset.uc){W.cr[e.target.dataset.uc]=e.target.value;cchk()}else if(W&&W.pw&&e.target.dataset&&e.target.dataset.up){W.pw[e.target.dataset.up]=e.target.value;pchk()}});
  document.addEventListener('focusout',function(e){if(W&&W.cr&&e.target.dataset&&e.target.dataset.uc)setTimeout(function(){if(W&&W.cr)cchk()},0);else if(W&&W.pw&&e.target.dataset&&e.target.dataset.up)setTimeout(function(){if(W&&W.pw)pchk()},0)});
  document.addEventListener('change',function(e){var t=e.target;if(!W||!t.closest||!t.closest('.usmo'))return;
   if(t.id==='usCar'){var o=W.car;W.car=t.value;if(W.nw&&JSON.stringify(W.deps)===JSON.stringify(defD(o)))W.deps=defD(W.car);draw()}
@@ -10558,7 +10559,7 @@ body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .bq-adv{transition-duration:v
 
 /* Sincronización: la X de cerrar va arriba a la derecha (antes quedaba bajo el título porque una regla de área táctil la volvía relativa) */
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxmo .mhead{position:relative}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxmo .mhead .xbtn{position:absolute!important;top:8px;right:8px}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxmo .mhead .xbtn{position:absolute!important;top:14px;right:16px}
 html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxmo .mhead .oxmh{min-width:0;padding-right:52px}
 
 /* Paleta B en Tablero, Historial y Administración: la opción elegida va en pizarra, no en rojo de marca */
@@ -12659,4 +12660,12 @@ html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .of
 html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #offM .of-fa{gap:10px}
 html:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #offM :is(.of-mf,.od-f){padding-bottom:calc(16px + env(safe-area-inset-bottom,0px))}
 }
+
+/* Dar acceso (Usuarios): el mismo buscador de las páginas, con lupa y la x de la app */
+.oxmo .us-sq{height:var(--dt-touch);box-sizing:border-box}
+.oxmo .us-sq .pv-x{position:relative}
+.oxmo .us-sq .pv-x::after{content:"";position:absolute;inset:-9px}
+.oxmo .us-sq .pv-x[hidden]{display:none}
+/* La cabecera de estas ventanas no se encoge: el botón de cerrar siempre se ve completo */
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .oxmo .modal>.mhead{flex:none;min-height:62px;box-sizing:border-box}
 </style>
