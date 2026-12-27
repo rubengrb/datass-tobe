@@ -4764,7 +4764,7 @@ window.__sheetFx={
   if(c&&Math.abs(h-c.h)<1&&vw===s.vw&&vh===s.vh){if(c.fijo){p.style.setProperty('height',c.F+'px','important');p.style.setProperty('max-height','none','important')}return}
   if(!c&&Math.abs(h-s.h)<1){s.vw=vw;s.vh=vh;s.w=w;return}
   para(p,s);
-  var no=p.__kb||p.__mv||p.style.transform||vw!==s.vw||vh!==s.vh||Math.abs(w-s.w)>1||!s.h||!h||ocupada(p,true)||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  var no=p.__kb||document.documentElement.style.getPropertyValue('--kbh')||p.__mv||p.style.transform||vw!==s.vw||vh!==s.vh||Math.abs(w-s.w)>1||!s.h||!h||ocupada(p,true)||matchMedia('(prefers-reduced-motion:reduce)').matches;
   s.h=h;s.vw=vw;s.vh=vh;s.w=w;
   if(no||Math.abs(h-e0)<2)return;
   var sigue=ocupada(p,false);if(sigue&&h<e0)return; /* lo de adentro ya se mueve: al crecer la ventana lo acompaña con suavidad; al achicarse lo sigue tal cual */
@@ -5482,13 +5482,14 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
  function campo(e){return e&&e.matches&&e.matches('textarea,input:not([type=checkbox],[type=radio],[type=range],[type=color],[type=date],[type=file])')&&e.closest('.pvx-sh,.oxmo .modal.oxmd')}
 /* La ventana conserva su tamaño y solo sube lo necesario: con el teclado medido (app instalada) se apoya sobre él; dentro de otra página no se conoce
     ni el alto ni el cierre del teclado, y allí solo se mueve si el campo quedaría tapado. El contenido no cambia de lugar dentro de la ventana. */
- var P=null,PN=0,an=null,tb2=0,vm=null,sin=!(VK||(vv&&window.top===window));
+ /* dsh: cuánto cambió el alto de la pantalla con el teclado; la ventana parte de donde se veía, sin saltar */
+ var dsh=0,ih=innerHeight,UP=null,P=null,PN=0,an=null,tb2=0,vm=null,sin=!(VK||(vv&&window.top===window));
  /* dentro de otra página: alto estimado del teclado, o el real si el visor lo informa (geometrychange o cambio de tamaño del marco) */
  var med=0,alt0=innerHeight,red=false;function tecl(){return red?0:(med||innerHeight*.45)}
  if(sin){
   var nv=null;try{nv=navigator.virtualKeyboard}catch(_){}
   if(nv&&nv.addEventListener)nv.addEventListener('geometrychange',function(){var h=Math.round(nv.boundingRect.height),q=alta(document.activeElement);if(h>60){med=h;if(q)sube(q,document.activeElement,h)}else if(med){baja()}});
-  window.addEventListener('resize',function(){var h=innerHeight,q=alta(document.activeElement);if(q&&h<alt0-60){red=true;PN=0;sube(q,document.activeElement,0)}else if(red&&h>=alt0-60){red=false;alt0=h;baja()}else if(!red)alt0=h});
+  window.addEventListener('resize',function(){var h=innerHeight,q=alta(document.activeElement);dsh=ih-h;ih=h;if(q&&h<alt0-60){red=true;PN=0;sube(q,document.activeElement,0)}else if(red&&h>=alt0-60){red=false;alt0=h;if(P)baja();else sigueA()}else if(!red)alt0=h;else if(!P)sigueA();dsh=0});
  }
  function movil(){return matchMedia('(max-width:640px) and (pointer:coarse)').matches}
  function alta(e){var p=campo(e);return p&&movil()&&(sin||p===P||!p.matches('.pvx-cf')||(VK&&p.scrollHeight>innerHeight-(alto||innerHeight*.45)-16))?p:null}
@@ -5509,13 +5510,17 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
  function rueda(p){return [].filter.call(p.querySelectorAll('.pvx-sl,.pvx-bd2,.oxmb'),function(s){return s.scrollTop}).map(function(s){return [s,s.scrollTop]})}
  /* alto propio de la ventana, sin el ajuste */
  function propio(p){var v=lee(p),r=rueda(p);fija(p);var n=p.offsetHeight,pb=parseFloat(getComputedStyle(p).paddingBottom)||0;if(v[1])fija(p,v);r.forEach(function(x){x[0].scrollTop=x[1]});return {n:n,pb:pb}}
- function acomoda(p,t,k,s){var y=top(p),v=vel();para();p.__kb=1;if(p.__ha)p.__ha.cancel();var m=propio(p),n=P===p?Math.max(m.n,PN):m.n,sobra=Math.max(0,innerHeight-16-n),l;
+ function acomoda(p,t,k,s){var y=top(p)+dsh,v=vel();para();UP=p;p.__kb=1;if(p.__ha)p.__ha.cancel();var m=propio(p),n=P===p?Math.max(m.n,PN):m.n,sobra=Math.max(0,innerHeight-16-n),l;
   if(sin){var y1=innerHeight-n+(t.getBoundingClientRect().bottom-top(p));l=y1+(p.matches('.oxmd')&&t.type==='search'?90:16)-(innerHeight-tecl());l=Math.max(0,Math.min(sobra,Math.round(l)))}
   else l=Math.min(sobra,k);
   P=p;PN=n;fija(p,['border-box',(n+l)+'px','none',(m.pb+l+(n-m.n))+'px',sin?'0px':Math.max(0,k-l)+'px']);if(s)sigue(p,y-top(p),v);else mueve(p,y-top(p),0)}
+ /* la regla general de ventanas no debe tomar este ajuste como un cambio de alto: se le devuelve la ventana cuando ya registró el tamaño final */
+ function libre(p){requestAnimationFrame(function(){requestAnimationFrame(function(){if(P!==p)p.__kb=0})})}
  function baja(){var p=P;P=null;PN=0;if(!p||!p.isConnected)return;
   if((p.matches('.pvx-sh')&&!p.classList.contains('on'))||p.closest('.oxmo.out'))return;
-  var y=top(p);para();var y0=top(p),v=lee(p),r=rueda(p);fija(p);var y1=top(p);fija(p,v);r.forEach(function(x){x[0].scrollTop=x[1]});mueve(p,y-y0,y1-y0,function(){fija(p);if(P!==p)p.__kb=0})}
+  var y=top(p)+dsh;para();var y0=top(p),v=lee(p),r=rueda(p);fija(p);var y1=top(p);fija(p,v);r.forEach(function(x){x[0].scrollTop=x[1]});mueve(p,y-y0,y1-y0,function(){fija(p);libre(p)})}
+ /* el campo ya no está activo pero la pantalla sigue creciendo: la ventana acompaña */
+ function sigueA(){var p=UP;if(!p||!p.isConnected||!dsh||!movil()||(p.matches('.pvx-sh')&&!p.classList.contains('on'))||p.closest('.oxmo.out'))return;var y=top(p)+dsh;para();mueve(p,y-top(p),0)}
  function sube(p,t,k){clearTimeout(tb2);if(P&&P!==p&&!P.isConnected)PN=0;else if(P&&P!==p)baja();acomoda(p,t,k);aLaVista(t,k)}
  function aLaVista(t,k){setTimeout(function(){if(document.activeElement!==t||!P)return;var s=t.parentElement;while(s&&s!==P&&!/auto|scroll/.test(getComputedStyle(s).overflowY))s=s.parentElement;if(!s)return;
   var d=t.getBoundingClientRect().bottom+16-(innerHeight-(sin?tecl():k));if(d>0)s.scrollBy({top:d,behavior:'smooth'})},400)}
