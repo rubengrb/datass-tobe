@@ -4648,8 +4648,8 @@ window.__sheetFx={
  var V={
   perfil:function(){var p=OFFPR[OFFP],n=Object.keys(OFFPR).length;return{cls:'',h:head('Perfil'),b:'<div class="pfx-acc"><span class="pfx-av">'+ini(p.nom)+'</span><div><b>'+p.cargo+'</b><span>'+pmeta(p)+'</span></div></div>'+rw('perfiles','us','Cambiar de perfil',p.cargo+' · '+n+' perfiles')+rw('ajustes','sl','Ajustes','Apariencia y tarjetas')+rw('datos','rf','Datos','Restablecer registros y mapa')+rw('salir','lo','Cerrar sesión',p.nom)}},
   ajustes:function(){var th=lsg('datass.theme','auto'),bg=lsg('datass.ofbg2','paleta'),bc=lsg('datass.barc','rojo'),dg=dgCur();if(bg!=='azul'&&bg!=='neutro'&&bg!=='blanco')bg='paleta';
-   if(!phone()){var cw0=document.documentElement.dataset.width==='full'?'full':'centered',dp0=lsg('datass.dpan','moderno')==='clasico'?'clasico':'moderno',pm0=lsg('datass.pvm','cards')==='chips'?'chips':'cards';return{cls:'',h:head('Ajustes',1),b:'<p class="pfx-sc">Apariencia</p>'+ro('Tema','th',[['auto','Automático'],['light','Claro'],['dark','Oscuro']],th)+colRow()+ro('Fondo de página','bg',[['paleta','Paleta'],['blanco','Blanco suave'],['neutro','Gris neutro'],['azul','Gris azulado']],bg).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+(bg==='paleta'?ro('Intensidad','pgi',[['sutil','Sutil'],['suave','Suave'],['marcada','Marcada']],lsg('datass.pgi','sutil')):'')+ro('Ancho del contenido','cw',[['centered','Centrado'],['full','Completo']],cw0)+ro('Panel de detalle','dp',[['moderno','Moderno'],['clasico','Clásico']],dp0)+'<p class="pfx-sc">Letra</p>'+(Object.keys(FTL).forEach(ftLoad),'')+ftTiles(ftCur())+ro('Tamaño del texto','ts',[['s','Pequeño'],['n','Normal'],['l','Grande']],tsCur())+'<p class="pfx-sc">Bandeja</p>'+ro('Disposición','ly',[['d','Actual'],['a','Alcance primero'],['b','Búsqueda primero'],['c','Resumen en tarjetas'],['g','Resumen 2×2']],lsg('datass.oly','d')).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+ro('Búsqueda','bs',[['d','Buscador y filtros'],['c','Un solo botón']],lsg('datass.pvbs','d'))+ro('Campos de filtro','fl',[['i','Etiqueta dentro'],['b','Blanco con borde']],lsg('datass.pvfl','i')==='b'?'b':'i')+'<p class="pfx-sc">Plazos</p>'+ro('Estilo del resumen','br',[['d','Barra'],['c','Barra con números'],['a','Filtrar al tocar'],['b','Filtrar con detalle']],lsg('datass.pvbar','d'))+ro('Cómo ver los plazos','pm',[['cards','Tarjetas'],['chips','Etiquetas']],pm0)+ro('Posición','ov',[['b','Arriba'],['a','Bajo pestañas'],['c','Como base']],lsg('datass.ovw2','a'))+'<p class="pfx-sc">Registros</p>'+ro('Orden','sm',[['e','Enlaces'],['b','Botón']],smCur())+ro('Módulos','dm',[['t','Pestañas'],['c','Tarjetas']],dvMod())+ro('Tarjeta','pc',[['c','Compacta'],['k','Clásica'],['f','Con foto']],pcCur())+(pcCur()==='f'?ro('Tarjetas por fila','fc',[['2','2 por fila'],['1','1 por fila']],fcCur()):'')+'<p class="pfx-sc">Barra</p>'+ro('Barra superior','bc',[['combina','Combinar con el fondo'],['rojo','Color de la paleta']],bc)+'<div class="pfx-gap"></div>'+'<button type="button" class="pfx-rw" data-a="icono"><span class="pfx-ic">'+I(P.dr)+'</span><span class="pfx-tx"><b>Icono de Diagnóstico</b><span>'+DG.filter(function(o){return o[0]===dg})[0][1]+'</span></span>'+I(P.cr)+'</button>'+rw('tarjetas','cd','Tarjetas',cardSub())}}
-   return{cls:'',h:head('Ajustes',1),b:'<p class="pfx-sc">Apariencia</p>'+ro('Tema','th',[['auto','Automático'],['light','Claro'],['dark','Oscuro']],th)+colRow()+ro('Fondo de página','bg',[['paleta','Paleta'],['blanco','Blanco suave'],['neutro','Gris neutro'],['azul','Gris azulado']],bg).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+(bg==='paleta'?ro('Intensidad','pgi',[['sutil','Sutil'],['suave','Suave'],['marcada','Marcada']],lsg('datass.pgi','sutil')):'')+'<p class="pfx-sc">Letra</p>'+(Object.keys(FTL).forEach(ftLoad),'')+ftTiles(ftCur())+ro('Tamaño del texto','ts',[['s','Pequeño'],['n','Normal'],['l','Grande']],tsCur())+'<p class="pfx-sc">Bandeja</p>'+ro('Disposición','ly',[['d','Actual'],['a','Alcance primero'],['b','Búsqueda primero'],['c','Resumen en tarjetas'],['g','Resumen 2×2']],lsg('datass.oly','d')).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+ro('Búsqueda','bs',[['d','Buscador y filtros'],['c','Un solo botón']],lsg('datass.pvbs','d'))+ro('Campos de filtro','fl',[['i','Etiqueta dentro'],['b','Blanco con borde']],lsg('datass.pvfl','i')==='b'?'b':'i')+'<p class="pfx-sc">Plazos</p>'+ro('Estilo del resumen','br',[['d','Barra'],['c','Barra con números'],['a','Filtrar al tocar'],['b','Filtrar con detalle']],lsg('datass.pvbar','d'))+ro('Posición','ov',[['b','Arriba'],['a','Bajo pestañas'],['c','Como base']],lsg('datass.ovw2','a'))+'<p class="pfx-sc">Registros</p>'+ro('Orden','sm',[['e','Enlaces'],['b','Botón']],smCur())+ro('Módulos','dm',[['t','Pestañas'],['c','Tarjetas']],dvMod())+ro('Tarjeta','pc',[['c','Compacta'],['k','Clásica'],['f','Con foto']],pcCur())+(pcCur()==='f'?ro('Tarjetas por fila','fc',[['2','2 por fila'],['1','1 por fila']],fcCur()):'')+'<p class="pfx-sc">Barra</p>'+ro('Barra superior','bc',[['combina','Combinar con el fondo'],['rojo','Color de la paleta']],bc)+ro('Íconos de la barra','ni',[['a','Líneas'],['c','Sólidos']],niCur())+ro('Barra inferior','nb',[['a','Compacta'],['c','Mínima']],navCur())+'<div class="pfx-gap"></div>'+'<button type="button" class="pfx-rw" data-a="icono"><span class="pfx-ic">'+I(P.dr)+'</span><span class="pfx-tx"><b>Icono de Diagnóstico</b><span>'+DG.filter(function(o){return o[0]===dg})[0][1]+'</span></span>'+I(P.cr)+'</button>'+rw('tarjetas','cd','Tarjetas',cardSub())}},
+   if(!phone()){var cw0=document.documentElement.dataset.width==='full'?'full':'centered',dp0=lsg('datass.dpan','moderno')==='clasico'?'clasico':'moderno',pm0=lsg('datass.pvm','cards')==='chips'?'chips':'cards';return{cls:'',h:head('Ajustes',1),b:'<p class="pfx-sc">Apariencia</p>'+ro('Tema','th',[['auto','Automático'],['light','Claro'],['dark','Oscuro']],th)+colRow()+ro('Fondo de página','bg',[['paleta','Paleta'],['blanco','Blanco suave'],['neutro','Gris neutro'],['azul','Gris azulado']],bg).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+(bg==='paleta'?ro('Intensidad','pgi',[['sutil','Sutil'],['suave','Suave'],['marcada','Marcada']],lsg('datass.pgi','sutil')):'')+ro('Ancho del contenido','cw',[['centered','Centrado'],['full','Completo']],cw0)+ro('Panel de detalle','dp',[['moderno','Moderno'],['clasico','Clásico']],dp0)+ro('Ventanas','vwh',[['s','Con sombra'],['n','Sin sombra']],window.__vwh())+'<p class="pfx-sc">Letra</p>'+(Object.keys(FTL).forEach(ftLoad),'')+ftTiles(ftCur())+ro('Tamaño del texto','ts',[['s','Pequeño'],['n','Normal'],['l','Grande']],tsCur())+'<p class="pfx-sc">Bandeja</p>'+ro('Disposición','ly',[['d','Actual'],['a','Alcance primero'],['b','Búsqueda primero'],['c','Resumen en tarjetas'],['g','Resumen 2×2']],lsg('datass.oly','d')).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+ro('Búsqueda','bs',[['d','Buscador y filtros'],['c','Un solo botón']],lsg('datass.pvbs','d'))+ro('Campos de filtro','fl',[['i','Etiqueta dentro'],['b','Blanco con borde']],lsg('datass.pvfl','i')==='b'?'b':'i')+'<p class="pfx-sc">Plazos</p>'+ro('Estilo del resumen','br',[['d','Barra'],['c','Barra con números'],['a','Filtrar al tocar'],['b','Filtrar con detalle']],lsg('datass.pvbar','d'))+ro('Cómo ver los plazos','pm',[['cards','Tarjetas'],['chips','Etiquetas']],pm0)+ro('Posición','ov',[['b','Arriba'],['a','Bajo pestañas'],['c','Como base']],lsg('datass.ovw2','a'))+'<p class="pfx-sc">Registros</p>'+ro('Orden','sm',[['e','Enlaces'],['b','Botón']],smCur())+ro('Módulos','dm',[['t','Pestañas'],['c','Tarjetas']],dvMod())+ro('Tarjeta','pc',[['c','Compacta'],['k','Clásica'],['f','Con foto']],pcCur())+(pcCur()==='f'?ro('Tarjetas por fila','fc',[['2','2 por fila'],['1','1 por fila']],fcCur()):'')+'<p class="pfx-sc">Barra</p>'+ro('Barra superior','bc',[['combina','Combinar con el fondo'],['rojo','Color de la paleta']],bc)+'<div class="pfx-gap"></div>'+'<button type="button" class="pfx-rw" data-a="icono"><span class="pfx-ic">'+I(P.dr)+'</span><span class="pfx-tx"><b>Icono de Diagnóstico</b><span>'+DG.filter(function(o){return o[0]===dg})[0][1]+'</span></span>'+I(P.cr)+'</button>'+rw('tarjetas','cd','Tarjetas',cardSub())}}
+   return{cls:'',h:head('Ajustes',1),b:'<p class="pfx-sc">Apariencia</p>'+ro('Tema','th',[['auto','Automático'],['light','Claro'],['dark','Oscuro']],th)+colRow()+ro('Fondo de página','bg',[['paleta','Paleta'],['blanco','Blanco suave'],['neutro','Gris neutro'],['azul','Gris azulado']],bg).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+(bg==='paleta'?ro('Intensidad','pgi',[['sutil','Sutil'],['suave','Suave'],['marcada','Marcada']],lsg('datass.pgi','sutil')):'')+ro('Ventanas','vwh',[['s','Con sombra'],['n','Sin sombra']],window.__vwh())+'<p class="pfx-sc">Letra</p>'+(Object.keys(FTL).forEach(ftLoad),'')+ftTiles(ftCur())+ro('Tamaño del texto','ts',[['s','Pequeño'],['n','Normal'],['l','Grande']],tsCur())+'<p class="pfx-sc">Bandeja</p>'+ro('Disposición','ly',[['d','Actual'],['a','Alcance primero'],['b','Búsqueda primero'],['c','Resumen en tarjetas'],['g','Resumen 2×2']],lsg('datass.oly','d')).replace('pvx-sg pfx-c2','pvx-sg pfx-c2 ly-g')+ro('Búsqueda','bs',[['d','Buscador y filtros'],['c','Un solo botón']],lsg('datass.pvbs','d'))+ro('Campos de filtro','fl',[['i','Etiqueta dentro'],['b','Blanco con borde']],lsg('datass.pvfl','i')==='b'?'b':'i')+'<p class="pfx-sc">Plazos</p>'+ro('Estilo del resumen','br',[['d','Barra'],['c','Barra con números'],['a','Filtrar al tocar'],['b','Filtrar con detalle']],lsg('datass.pvbar','d'))+ro('Posición','ov',[['b','Arriba'],['a','Bajo pestañas'],['c','Como base']],lsg('datass.ovw2','a'))+'<p class="pfx-sc">Registros</p>'+ro('Orden','sm',[['e','Enlaces'],['b','Botón']],smCur())+ro('Módulos','dm',[['t','Pestañas'],['c','Tarjetas']],dvMod())+ro('Tarjeta','pc',[['c','Compacta'],['k','Clásica'],['f','Con foto']],pcCur())+(pcCur()==='f'?ro('Tarjetas por fila','fc',[['2','2 por fila'],['1','1 por fila']],fcCur()):'')+(OFFPR[OFFP].val?ro('Botones del detalle','dbt',[['f','Al final'],['s','Fijos abajo']],window.__detBtn()):'')+'<p class="pfx-sc">Barra</p>'+ro('Barra superior','bc',[['combina','Combinar con el fondo'],['rojo','Color de la paleta']],bc)+ro('Íconos de la barra','ni',[['a','Líneas'],['c','Sólidos']],niCur())+ro('Barra inferior','nb',[['a','Compacta'],['c','Mínima']],navCur())+'<div class="pfx-gap"></div>'+'<button type="button" class="pfx-rw" data-a="icono"><span class="pfx-ic">'+I(P.dr)+'</span><span class="pfx-tx"><b>Icono de Diagnóstico</b><span>'+DG.filter(function(o){return o[0]===dg})[0][1]+'</span></span>'+I(P.cr)+'</button>'+rw('tarjetas','cd','Tarjetas',cardSub())}},
   perfiles:function(){return{cls:'pvx-pk',h:head('Cambiar de perfil',1),b:'<div class="pvx-sl" role="listbox" aria-label="Perfil">'+Object.keys(OFFPR).map(function(k){var p=OFFPR[k];return'<button type="button" role="option" aria-selected="'+(k===OFFP)+'" class="pvx-it'+(k===OFFP?' on':'')+'" data-a="pf" data-v="'+k+'"><span class="c pfx-in">'+ini(p.nom)+'</span><span class="pfx-tt"><b>'+p.cargo+'</b><span>'+pmeta(p)+'</span></span></button>'}).join('')+'</div>'}},
   tucolor:function(){var sh=ccSh(),hx=sh[CC.i];return{cls:'pfx-cf',h:head('Tu color',1),b:'<div class="pvx-cc"><input type="range" class="pvx-hue" min="0" max="359" value="'+CC.h+'" aria-label="Tono del color"><div class="pvx-cs" role="group" aria-label="Variantes del color">'+sh.map(function(x,i){return'<button type="button" class="pvx-cb'+(i===CC.i?' on':'')+'" data-a="csi" data-v="'+i+'" aria-pressed="'+(i===CC.i)+'" aria-label="'+['Más oscuro','Normal','Más claro'][i]+'" style="background:'+x+'"></button>'}).join('')+'</div><div class="pfx-pv pvx-cpv" style="'+ccVars(hx)+'"><div class="pfx-pt"><span class="on">Todo</span><span>Monitoreo</span><span>Cloración</span></div><div class="pfx-pb pvx-cpb"><small>Registros atendidos</small><b class="pvx-cpn">18 de 24</b><div class="pfx-pr"><i style="flex:18;background:var(--brand)"></i><i style="flex:6;background:var(--surface)"></i></div></div></div></div>',f:'<button type="button" class="pvx-ok" data-a="csok">Usar este color</button><button type="button" class="pvx-cl" data-a="back">Cancelar</button>'}},
   paleta:function(){var c=palCur();return{cls:'',h:head('Color de la app',1),b:'<p class="pfx-fl" style="margin-top:0">Elige un color</p><div class="pfx-pal" role="group" aria-label="Color de la app">'+PAL.map(function(p){return'<button type="button" class="pfx-ps'+(p[0]===c?' on':'')+'" data-a="pal" data-v="'+p[0]+'" aria-pressed="'+(p[0]===c)+'" style="--pc:'+p[2]+'"><b>'+I('M5 12.500l4.500 4.500L19 7.500')+'</b><span>'+p[1].split(' ')[0]+'</span></button>'}).join('')+'</div><p class="pfx-fl">Así se ve la Bandeja</p><div class="pfx-pv"><div class="pfx-pt"><span class="on">Todo</span><span>Monitoreo</span><span>Cloración</span></div><div class="pfx-pc"><span class="pfx-pch">Estado: Vencidos '+I(P.x)+'</span><span class="pfx-plk">Limpiar todo</span></div><div class="pfx-pb"><small>Todo</small><div class="pfx-pr"><i style="flex:4;background:#B42318"></i><i style="flex:2;background:#B57A1F"></i><i style="flex:6;background:#1B7A4F"></i></div><div class="pfx-pl"><u style="--c:#B42318">4 vencidos</u><u style="--c:#B57A1F">2 por vencer</u><u style="--c:#1B7A4F">6 en plazo</u></div></div><div class="pfx-pa"><span class="pfx-p1">Revisar</span><span class="pfx-p2">Cancelar</span><span class="pfx-pg"></span></div></div><p class="pfx-nt">Vencido, por vencer y en plazo conservan siempre su color. Se guarda en este navegador.</p>'}},
@@ -4697,6 +4697,8 @@ window.__sheetFx={
   if(a==='dm'){lss('datass.dvmod',v);refresh(top);try{offRender()}catch(_){}return}
   if(a==='sm'){lss('datass.pvso',v);smApply(v);refresh(top);return}
   if(a==='pc'){lss('datass.pvcard',v);pcApply(v);refresh(top);try{offRender()}catch(_){}return}
+  if(a==='vwh'){lss('datass.vwh',v==='n'?'n':'s');window.__vwhApply();refresh(top);return}
+  if(a==='dbt'){lss('datass.detbtn',v==='s'?'s':'f');window.__detApply();refresh(top);return}
   if(a==='fc'){lss('datass.pvfc',v);fcApply(v);refresh(top);return}
   if(a==='nb'){lss('datass.nav',v);navApply(v);refresh(top);return}
   if(a==='pgi'){lss('datass.pgi',v);document.documentElement.setAttribute('data-pgi',v==='suave'||v==='marcada'?v:'sutil');refresh(top);return}
@@ -4738,30 +4740,58 @@ window.__sheetFx={
 /* Entrada de tarjetas: solo al abrir una pantalla del Offline (no al filtrar ni buscar) */
 ;(function(){var last=null,tm=0;try{var _r=offRender;offRender=function(){try{var k=typeof curItem!=='undefined'?curItem:'',v=document.getElementById('vOff');if(v&&k!==last){v.setAttribute('data-enter','1');clearTimeout(tm);tm=setTimeout(function(){v.removeAttribute('data-enter')},900)}last=k}catch(e){}return _r.apply(this,arguments)}}catch(e){}})();
 
-/* Ventanas flotantes: cuando el contenido cambia, la altura se anima (sube y baja suave) en vez de saltar */
+/* REGLA GENERAL — Ventanas: cada vez que una ventana cambia de alto (pestañas, listas, avisos, "Ver más", otra pantalla dentro de ella) se ajusta con movimiento, nunca de golpe.
+   Un solo responsable para todas. El contenido queda listo desde el primer cuadro y solo se desplaza la ventana (translate), así que no se recalcula nada en cada cuadro; los botones del pie se quedan en su sitio.
+   Si vuelve a cambiar a mitad de camino, sigue desde donde iba. No actúa al abrir, al arrastrar, al cerrar, al girar la pantalla ni mientras se escribe con el teclado abierto (eso lo lleva el módulo del teclado). */
 ;(function(){
- if(!window.MutationObserver||!document.body.animate)return;
- var H=new WeakMap(),pend=new Set(),raf=0;
- function tk(n,d){var v=getComputedStyle(document.body).getPropertyValue(n).trim();return v||d}
- function ms(){var v=tk('--dt-dur-expand','.4s');return v.slice(-2)==='ms'?parseFloat(v):parseFloat(v)*1000}
- function reduce(){return window.matchMedia&&matchMedia('(prefers-reduced-motion:reduce)').matches}
- function nat(s){return s.getBoundingClientRect().height}
- function run(){raf=0;pend.forEach(function(s){
-   if(!s.isConnected||!s.classList.contains('on')){H.delete(s);return}
-   if(s.__kb){H.delete(s);return} /* mientras se escribe, el alto lo lleva el módulo del teclado: un solo responsable */
-   var a=s.__ha,from=a?nat(s):H.get(s);
-   if(a){a.cancel();s.__ha=null;s.style.overflow=s.__ov||''}
-   var nh=nat(s);
-   if(from==null||reduce()||Math.abs(nh-from)<3||s.style.transform){H.set(s,nh);return}
-   s.__ov=s.style.overflow;s.style.overflow='hidden';
-   var an=s.animate([{height:from+'px'},{height:nh+'px'}],{duration:ms(),easing:tk('--dt-ease-out','cubic-bezier(.2,.8,.2,1)')});
-   s.__ha=an;H.set(s,nh);
-   var done=function(){if(s.__ha===an){s.__ha=null;s.style.overflow=s.__ov||''}};an.onfinish=done;an.oncancel=done});
-  pend.clear()}
- new MutationObserver(function(rs){rs.forEach(function(r){var t=r.target.nodeType===1?r.target:r.target.parentElement;var s=t&&t.closest?t.closest('.pvx-sh'):null;
-   if(!s&&r.type==='childList'){[].forEach.call(r.addedNodes,function(n){if(n.nodeType===1&&n.classList&&n.classList.contains('pvx-sh')){}})}
-   if(s){if(r.type==='attributes'&&r.target===s&&r.attributeName==='class'){if(s.classList.contains('on')){setTimeout(function(){H.set(s,nat(s))},420)}else H.delete(s);return}pend.add(s)}});
-  if(pend.size&&!raf)raf=requestAnimationFrame(run)}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['hidden','class']});
+ if(!window.ResizeObserver||!document.body.animate)return;
+ var SEL='.pvx-sh,.mscrim>.modal,.in-ask',PIE='.od-f,.of-fa,.pvx-ft,.us-ft,.sy-ft,.of-mf',ST=new WeakMap(),VIVA=new Set();
+ function css(n,d){return getComputedStyle(document.documentElement).getPropertyValue(n).trim()||d}
+ function fuera(p){return!p.isConnected||(p.matches('.pvx-sh')&&!p.classList.contains('on'))||!!p.closest('.out,.pvx-out')}
+ function para(p,s){var c=s.c;if(!c)return;s.c=null;VIVA.delete(p);p.__ha=null;c.an.forEach(function(a){a.onfinish=null;a.cancel()});if(c.fijo){p.style.removeProperty('height');p.style.removeProperty('max-height')}if(c.lam)c.lam.remove()}
+ /* alto que se está viendo en este instante */
+ function visto(s){var c=s.c;if(!c)return s.h;var g=c.an[0].effect.getComputedTiming().progress;if(g==null)g=1;return c.e0+(c.h-c.e0)*g}
+ /* propia: la ventana misma se está abriendo o moviendo. No propia: algo adentro se despliega con su propio movimiento (una sección del Panel) */
+ function ocupada(p,propia){return p.getAnimations({subtree:true}).some(function(a){var e=a.effect,t=e&&e.target;if(!t||a.__aj)return false;
+   if((t===p)!==propia)return false;
+   if(t===p)return!e.pseudoElement&&(a.transitionProperty?/^(transform|height|max-height|top|bottom|width)$/.test(a.transitionProperty):!!a.animationName);
+   return a.transitionProperty&&/height|grid-template-rows|padding|margin/.test(a.transitionProperty)})}
+ function mira(p){
+  var s=ST.get(p);if(!s)return;if(fuera(p)){para(p,s);ST.delete(p);RO.unobserve(p);return}
+  var e0=visto(s),c=s.c;
+  if(c&&c.fijo){p.style.removeProperty('height');p.style.removeProperty('max-height')}
+  var h=p.offsetHeight,vw=innerWidth,vh=innerHeight,w=p.offsetWidth;
+  if(c&&Math.abs(h-c.h)<1&&vw===s.vw&&vh===s.vh){if(c.fijo){p.style.setProperty('height',c.F+'px','important');p.style.setProperty('max-height','none','important')}return}
+  if(!c&&Math.abs(h-s.h)<1){s.vw=vw;s.vh=vh;s.w=w;return}
+  para(p,s);
+  var no=p.__kb||p.__mv||p.style.transform||vw!==s.vw||vh!==s.vh||Math.abs(w-s.w)>1||!s.h||!h||ocupada(p,true)||matchMedia('(prefers-reduced-motion:reduce)').matches;
+  s.h=h;s.vw=vw;s.vh=vh;s.w=w;
+  if(no||Math.abs(h-e0)<2)return;
+  var sigue=ocupada(p,false);if(sigue&&h<e0)return; /* lo de adentro ya se mueve: al crecer la ventana lo acompaña con suavidad; al achicarse lo sigue tal cual */
+  var r=p.getBoundingClientRect(),abajo=Math.abs(vh-r.bottom)<3,k=abajo?1:Math.abs(r.top-(vh-r.bottom))<6?.5:0;
+  var F=Math.max(e0,h),fijo=e0>h,u=p.lastElementChild,pie=null,g1;
+  while(u&&(!u.getClientRects().length||getComputedStyle(u).position==='absolute'))u=u.previousElementSibling;
+  if(u&&(u.matches(PIE)||getComputedStyle(u).position==='sticky')){g1=r.bottom-u.getBoundingClientRect().bottom;if(Math.abs(g1)<40)pie=u}
+  if(fijo){p.style.setProperty('height',F+'px','important');p.style.setProperty('max-height','none','important')}
+  var d0=0;if(pie&&fijo)d0=(p.getBoundingClientRect().bottom-pie.getBoundingClientRect().bottom)-g1;
+  var op={duration:(parseFloat(css('--dt-dur-kb'))||.36)*1000,easing:sigue?css('--dt-ease-out','cubic-bezier(.2,.8,.2,1)'):css('--dt-ease-kb','ease-out'),fill:'both'},an=[],lam=null,q=function(v){return'0 '+v.toFixed(2)+'px'};
+  function va(t,a,b){var x=t.animate([a,b],op);x.__aj=1;an.push(x)}
+  va(p,{translate:q(k*(F-e0))},{translate:q(k*(F-h))});
+  if(pie)va(pie,{translate:q(d0-(F-e0))},{translate:q(d0-(F-h))});
+  if(!abajo){var cs=getComputedStyle(p),R=' round '+cs.borderTopLeftRadius+')',b=p.getBoundingClientRect(),T=b.top-k*(F-e0);
+   lam=document.createElement('div');lam.className='od-lam';lam.setAttribute('aria-hidden','true');
+   lam.style.cssText='left:'+b.left+'px;width:'+b.width+'px;background:'+cs.backgroundColor+';border-radius:'+cs.borderTopLeftRadius+';box-shadow:'+cs.boxShadow+';z-index:'+cs.zIndex;
+   p.parentNode.insertBefore(lam,p);
+   va(lam,{top:(T+k*(F-e0))+'px',height:e0+'px'},{top:(T+k*(F-h))+'px',height:h+'px'});
+   va(p,{clipPath:'inset(0px 0px '+(F-e0).toFixed(2)+'px 0px'+R},{clipPath:'inset(0px 0px '+(F-h).toFixed(2)+'px 0px'+R})}
+  s.c={an:an,e0:e0,h:h,F:F,fijo:fijo,lam:lam};VIVA.add(p);p.__ha={cancel:function(){para(p,s)}};
+  an[0].onfinish=function(){para(p,s)}}
+ var RO=new ResizeObserver(function(L){L.forEach(function(x){mira(x.target)})});
+ function busca(){document.querySelectorAll(SEL).forEach(function(p){if(ST.has(p)||fuera(p)||!p.offsetHeight)return;ST.set(p,{h:p.offsetHeight,w:p.offsetWidth,vw:innerWidth,vh:innerHeight,c:null});RO.observe(p)})}
+ /* RO avisa del cambio antes de pintar; mientras la ventana conserva su alto anterior (al achicarse) el aviso llega por aquí */
+ new MutationObserver(function(rs){var b=false;rs.forEach(function(r){if(r.type==='childList'&&r.target===document.body||r.type==='attributes'&&r.target.matches&&r.target.matches('.pvx-sh'))b=true});if(b)busca();
+  if(VIVA.size)VIVA.forEach(function(p){if(rs.some(function(r){return r.target!==p&&p.contains(r.target)||r.target===p&&r.type==='childList'}))mira(p)})}).observe(document.body,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden','class']});
+ busca();
 })();
 
 
@@ -5018,28 +5048,80 @@ window.__sheetFx={
 /* ===== Disposición de la Bandeja: plantillas (Actual = sin atributo) ===== */
 ;(function(){try{var v=localStorage.getItem('datass.oly'),h=document.documentElement;if(v==='g'){h.setAttribute('data-oly','c');h.setAttribute('data-olyk','g')}else if(v==='a'||v==='b'||v==='c')h.setAttribute('data-oly',v)}catch(e){}})();
 
-/* Detalle del registro: al cambiar entre Resumen, Panel y Evidencia, el título, el selector, los botones y el fondo se quedan quietos; solo el contenido entra con suavidad (nunca desde vacío).
-   Si la nueva vista tiene otro tamaño, la ventana pasa de uno a otro sin deformar el texto. La clase vw-ya apaga las animaciones de apertura, que solo valen al abrir. */
+/* Detalle del registro en móvil — dónde van los botones (Ajustes > Registros > Botones del detalle):
+   - Al final (por defecto): Validar, Observar y el enlace Anular cierran la ventana, después de todo el contenido, igual en Resumen, Panel y Evidencia.
+   - Fijos abajo (validaciones masivas): los tres juntos y en vertical, igual que en «Al final» (Validar, Observar y el enlace Anular). Se ocultan al bajar por el contenido y vuelven al subir, al llegar al final o al cambiar de vista.
+   Las tres acciones son sobre el registro: nunca se separan.
+   En web los botones no cambian. */
+;(function(){
+ if(typeof offDetail!=='function')return;
+ var orig=offDetail,mq=matchMedia('(max-width:640px)');
+ window.__detBtn=function(){try{return localStorage.getItem('datass.detbtn')==='s'?'s':'f'}catch(_){return'f'}};
+ window.__detApply=function(){document.documentElement.setAttribute('data-detbtn',window.__detBtn())};window.__detApply();
+ offDetail=function(){var h=orig.apply(this,arguments);if(!mq.matches)return h;
+  var t=document.createElement('template');t.innerHTML=h;var R=t.content,dc=R.querySelector('.od-dc'),fa=dc&&dc.querySelector('.of-fa'),f;
+  if(fa){f=document.createElement('div');f.className='of-mf od-f';var u=dc.querySelector(':scope>.od-sub'),nw=dc.querySelector('.of-nw');if(u)u.remove();if(nw)f.appendChild(nw);f.appendChild(fa);R.appendChild(f)}
+  return t.innerHTML};
+ mq.addEventListener('change',function(){if(document.querySelector('#offM:not(.pvx-out) .modal.of-md'))offRedraw()});
+ /* fijos abajo: el gesto decide. Hace falta recorrer 14 px seguidos en un sentido para que cambie, así no titubea con el dedo quieto */
+ var M=null,y0=0,ac=0;
+ document.addEventListener('scroll',function(e){var m=e.target;if(!m.matches||!m.matches('#offM .modal.of-md')||!mq.matches||window.__detBtn()!=='s')return;
+  var f=m.querySelector(':scope>.od-f'),y=Math.max(0,m.scrollTop),d;if(!f)return;if(M!==m){M=m;y0=y;ac=0;return}
+  d=y-y0;y0=y;if(!d)return;ac=(ac>0)===(d>0)?ac+d:d;
+  /* la fila oculta alarga el recorrido lo que mide: se descuenta, y vuelve antes de llegar al final */
+  var oc=f.classList.contains('od-oc'),fin=m.scrollHeight-m.clientHeight-(oc?f.offsetHeight+24:0);if(y<8||fin-y<170)f.classList.remove('od-oc');else if(ac>14)f.classList.add('od-oc');else if(ac<-14)f.classList.remove('od-oc')},{capture:true,passive:true});
+ document.addEventListener('focusin',function(e){var f=e.target.closest&&e.target.closest('#offM .od-f.od-oc');if(f)f.classList.remove('od-oc')});
+})();
+
+/* Detalle del registro: al cambiar de vista (Resumen, Panel, Evidencia) o de pestaña (Resumen, Fotos, Historial…) el título, las etiquetas, los selectores y los botones son los mismos elementos y no se mueven; solo entra el contenido nuevo, en cascada corta, con los mismos tokens que las ventanas al abrirse (--dt-dur-kid, --dt-ease-pop, --dt-kid-rise).
+   El alto lo ajusta la regla general de ventanas. Aquí solo se resuelve el cambio de ancho en web: una lámina del color de la ventana pasa del tamaño anterior al nuevo y el contenido se descubre con ella. */
 ;(function(){
  if(typeof offRedraw!=='function')return;
- var orig=offRedraw,PS=['position','margin','left','top','width','height','max-width','max-height','box-sizing'],gen=0;
- function crece(md,a,b){var g=++gen,t0=0,D=260,S=md.style;function p(k,v){S.setProperty(k,v,'important')}
-  function fin(){PS.forEach(function(k){S.removeProperty(k)})}
-  function pon(e){var f=function(k){return (a[k]+(b[k]-a[k])*e)+'px'};p('left',f('left'));p('top',f('top'));p('width',f('width'));p('height',f('height'))}
-  p('position','fixed');p('margin','0');p('max-width','none');p('max-height','none');p('box-sizing','border-box');pon(0);
-  (function paso(){requestAnimationFrame(function(n){if(g!==gen||!md.isConnected)return;if(!t0)t0=n;var x=Math.min(1,(n-t0)/D);if(x>=1||md.closest('.pvx-out')){fin();return}pon(1-Math.pow(1-x,3));paso()})})()}
+ var orig=offRedraw,an=[],lam=null,mv=null;
+ function para(){var a=an;an=[];a.forEach(function(x){x.onfinish=null;x.cancel()});if(lam){lam.remove();lam=null}if(mv){mv.__mv=0;mv=null}}
+ function web(md,a,b){var g=getComputedStyle(document.documentElement),o={duration:(parseFloat(g.getPropertyValue('--dt-dur-kb'))||.36)*1000,easing:g.getPropertyValue('--dt-ease-kb').trim()||'ease-out',fill:'both'},c=getComputedStyle(md),p=function(r){return{left:r.left+'px',top:r.top+'px',width:r.width+'px',height:r.height+'px'}},m=function(x){return Math.max(0,x)+'px '};
+  lam=document.createElement('div');lam.className='od-lam';lam.setAttribute('aria-hidden','true');lam.style.cssText='background:'+c.backgroundColor+';border-radius:'+c.borderTopLeftRadius+';box-shadow:'+c.boxShadow;
+  md.parentNode.insertBefore(lam,md);an.push(lam.animate([p(a),p(b)],o));
+  var R=' round '+c.borderTopLeftRadius+')';
+  an.push(md.animate([{clipPath:'inset('+m(a.top-b.top)+m(b.right-a.right)+m(b.bottom-a.bottom)+m(a.left-b.left)+R},{clipPath:'inset(0px 0px 0px 0px'+R}],o));an[0].onfinish=para}
+ /* deja el elemento anterior en su lugar: si no cambió nada, tal cual; en los selectores solo cambia cuál está elegido */
+ var K=['class','aria-pressed','aria-selected','aria-current','tabindex'];
+ function copia(A,V){[].forEach.call(A,function(x,i){K.forEach(function(k,j){var v=V[i][j];v===null?x.removeAttribute(k):x.getAttribute(k)!==v&&x.setAttribute(k,v)})})}
+ function lee(A){return[].map.call(A,function(x){return K.map(function(k){return x.getAttribute(k)})})}
+ function deja(md,sel,viejo){var n=md.querySelector(':scope>'+sel);if(!viejo||!n||n===viejo)return;
+  if(viejo.outerHTML!==n.outerHTML){var A=viejo.querySelectorAll('button'),B=n.querySelectorAll('button');if(!A.length||A.length!==B.length)return;
+   var g=lee(A);copia(A,lee(B));if(viejo.outerHTML!==n.outerHTML){copia(A,g);return}}
+  var x=viejo.scrollLeft;n.replaceWith(viejo);if(x)viejo.scrollLeft=x}
+ function cual(md){var t=md.querySelector(':scope>.od-tabs button.on');return md.className+'|'+(t?t.dataset.odt:'')}
+ /* piezas del contenido que cambiaron, de arriba abajo; lo que quedó de antes y los botones no se animan */
+ var gh=null;
+ function piezas(md,antes){var o=[];(function baja(p){[].forEach.call(p.children,function(c){if(antes.indexOf(c)>-1||c.matches('.od-gh,.od-h,.od-hx,.xh,.od-f,.of-fa,.of-nw'))return;if(c.matches('.od-mb,.od-pane,.od-lay,.od-dc,.od-als')&&c.children.length)baja(c);else if(c.getClientRects().length)o.push(c)})})(md);return o}
+ /* el contenido anterior se queda un instante en su sitio y se va mientras entra el nuevo: nunca hay un cuadro vacío */
+ function sale(md,fue,antes,y,x){if(gh)gh.remove();gh=null;var L=fue.filter(function(e){return antes.indexOf(e)<0&&!e.isConnected});if(!L.length)return false;
+  var fin=0;[].forEach.call(md.children,function(c){if(antes.indexOf(c)<0&&!c.matches('.od-f'))fin=Math.max(fin,c.offsetTop+c.offsetHeight)});
+  var g=document.createElement('div');gh=g;g.className='od-gh';g.setAttribute('aria-hidden','true');g.inert=true;L.forEach(function(e){g.appendChild(e)});
+  g.querySelectorAll('[id]').forEach(function(e){e.removeAttribute('id')});g.style.top=y+'px';g.style.width=x+'px';g.style.height=Math.max(0,Math.max(fin,md.clientHeight)-y)+'px';md.appendChild(g);
+  g.animate([{opacity:1},{opacity:0}],{duration:150,easing:'ease-out',fill:'forwards'}).onfinish=function(){g.remove();if(gh===g)gh=null};return true}
+ function entra(md,antes,hay){var g=getComputedStyle(document.body),v=function(k,d){return g.getPropertyValue(k).trim()||d},d=(parseFloat(v('--dt-dur-kid'))||.32)*1000;
+  piezas(md,antes).filter(function(c){return c.getBoundingClientRect().top<innerHeight}).forEach(function(c,i){c.animate([{opacity:hay?0:.35,transform:'translateY('+v('--dt-kid-rise','12px')+')'},{opacity:1,transform:'none'}],{duration:d,delay:hay?Math.min(i,5)*20:0,easing:v('--dt-ease-pop','cubic-bezier(.16,1,.3,1)'),fill:'backwards'})})}
  offRedraw=function(){
-  var ov=document.getElementById('offM'),md=ov&&ov.querySelector('.modal'),r0=md?md.getBoundingClientRect():null,c0=md?md.className:'',p0=md&&md.querySelector('.od-tabs button.on'),t0=p0?p0.dataset.odt:'';
-  if(md){gen++;PS.forEach(function(k){md.style.removeProperty(k)});ov.classList.remove('pvx-cas');ov.classList.add('vw-ya')}
+  var ov=document.getElementById('offM'),md=ov&&ov.querySelector('.modal');
+  if(!md)return orig.apply(this,arguments);
+  if(gh){gh.remove();gh=null}
+  var era=cual(md),fue=[].filter.call(md.children,function(c){return !c.matches('.od-h,.od-hx,.xh,.od-f')}),pos=fue.map(function(c){return c.offsetTop}),an0=md.clientWidth;
+  var r0=(lam||md).getBoundingClientRect(),H=['.od-h','.od-hx','.od-ck','.od-tabs','.od-f'].map(function(k){return[k,md.querySelector(':scope>'+k)]});
+  para();ov.classList.remove('pvx-cas');ov.classList.add('vw-ya');md.querySelectorAll('.od-oc').forEach(function(e){e.classList.remove('od-oc')});
+  md.querySelectorAll('.od-an').forEach(function(e){e.classList.remove('od-an')});
   orig.apply(this,arguments);
   try{
-   if(!md||!md.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-   var E=function(c){c.animate([{opacity:.4},{opacity:1}],{duration:180,easing:'ease-out'})};
-   if(md.className===c0){var p1=md.querySelector('.od-tabs button.on'),pn=md.querySelector('.od-pane');if(pn&&p1&&p1.dataset.odt!==t0)E(pn);return}
-   [].forEach.call(md.children,function(c){if(c.matches('.od-lay'))[].forEach.call(c.children,function(k){if(!k.matches('.od-dc'))E(k)});else if(!c.matches('.od-h,.od-hx,.xh,.od-f'))E(c)});
-   var r1=md.getBoundingClientRect();if(!r1.width||!r1.height)return;
-   if(['left','top','width','height'].some(function(k){return Math.abs(r0[k]-r1[k])>1}))crece(md,r0,r1)
-  }catch(_){}
+   md.querySelectorAll('.od-an').forEach(function(e){e.classList.remove('od-an')});
+   H.forEach(function(x){deja(md,x[0],x[1])});
+   if(!md.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+   if(cual(md)!==era){var A=H.map(function(x){return x[1]}).filter(Boolean),k=0;while(k<fue.length&&fue[k].isConnected)k++;
+    entra(md,A,Math.abs(md.clientWidth-an0)<2&&sale(md,fue,A,pos[k]||0,an0))}
+   if(!matchMedia('(min-width:641px)').matches)return;
+   if(Math.abs(r0.width-md.offsetWidth)>1){if(md.__ha)md.__ha.cancel();md.__mv=1;mv=md;web(md,r0,md.getBoundingClientRect())}
+  }catch(_){para()}
  };
 })();
 
@@ -5467,6 +5549,43 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
 
 /* Cambio Lista/Tarjetas sin redibujar toda la página (ver __offVista). Va al final para envolver a los demás ajustes de offRender */
 ;(function(){try{var _r=offRender;offRender=function(){var t=this,a=arguments;if(window.__offVista&&window.__offVista(function(){return _r.apply(t,a)}))return;return _r.apply(t,a)}}catch(e){}})();
+
+/* REGLA GENERAL — Cabecera de las ventanas: sin línea en reposo. Al deslizar aparece una sombra suave bajo la cabecera (--dt-head-shadow) y se va al volver arriba.
+   Ajustes > Apariencia > Ventanas: «Con sombra» (por defecto) o «Sin sombra» (ni sombra ni línea). Vale para todas las ventanas, en móvil y web. */
+;(function(){
+ var H=document.documentElement,V='.pvx-sh,.mscrim>.modal,.in-ask',act=new Set(),mk=new Set();
+ window.__vwh=function(){try{return localStorage.getItem('datass.vwh')==='n'?'n':'s'}catch(_){return's'}};
+ window.__vwhApply=function(){H.setAttribute('data-vwh',window.__vwh())};window.__vwhApply();
+ function ve(e){return e.getClientRects().length&&e.offsetHeight>=3}
+ /* la cabecera es lo que queda quieto justo encima de lo que se desliza; si no ocupa todo el ancho (pestañas del detalle en web), la sombra se dibuja en el borde superior del contenido */
+ function cab(t,w){if(t===w){var f=w.firstElementChild;while(f&&!ve(f))f=f.nextElementSibling;return f&&getComputedStyle(f).position==='sticky'?f:null}
+  for(var n=t;n&&n!==w;n=n.parentElement){var p=n.previousElementSibling;while(p){if(ve(p)&&p.getBoundingClientRect().bottom<=t.getBoundingClientRect().top+2)return p.offsetWidth<n.offsetWidth-4?t:p;p=p.previousElementSibling}}return null}
+ function rev(){var hs=new Set();act.forEach(function(t){var w=t.isConnected&&t.closest(V),h;if(!w||t.scrollTop<=4){act.delete(t);return}h=cab(t,w);if(h)hs.add(h)});
+  hs.forEach(function(h){if(act.has(h)&&!h.classList.contains('vw-cab')){h.classList.add('vw-int')}else if(!h.classList.contains('vw-cab')){if(getComputedStyle(h).position==='static')h.classList.add('vw-rel');h.classList.add('vw-cab')}h.classList.add('vw-baja');mk.add(h)});
+  mk.forEach(function(h){if(!hs.has(h)){h.classList.remove('vw-baja');mk.delete(h)}})}
+ document.addEventListener('scroll',function(e){var t=e.target,w;if(!t.closest||t.tagName==='TEXTAREA'||!(w=t.closest(V)))return;
+  if(t.scrollTop>4){if(act.has(t))return;if(t!==w&&(t.scrollHeight<=t.clientHeight||t.clientHeight<90||t.closest('[role=listbox]')))return;act.add(t)}else if(!act.has(t))return;rev()},{capture:true,passive:true});
+ document.addEventListener('click',function(){if(act.size||mk.size){requestAnimationFrame(rev);setTimeout(rev,420)}},true);
+ /* al cambiar de vista la cabecera es el mismo elemento: la marca se retira mientras se compara y se devuelve igual */
+ if(typeof offRedraw==='function'){var o=offRedraw;offRedraw=function(){var g=[].slice.call(document.querySelectorAll('#offM .vw-cab')).map(function(h){var c=['vw-cab','vw-rel','vw-baja'].filter(function(k){return h.classList.contains(k)});h.classList.remove('vw-cab','vw-rel','vw-baja');return[h,c]});
+  try{return o.apply(this,arguments)}finally{g.forEach(function(x){if(x[0].isConnected)x[1].forEach(function(k){x[0].classList.add(k)})});if(g.length)rev()}}}
+})();
+
+/* REGLA GENERAL — Botones fijos del detalle: la sombra de arriba solo se ve mientras queda contenido por debajo; al llegar al final, o si todo cabe, se va.
+   El estado va en #offM (data-fin) para no tocar los botones, que se conservan al cambiar de vista. */
+;(function(){
+ var M=null,pd=0,ro=null,mo=new MutationObserver(mira);
+ function mide(){pd=0;if(!M)return;var m=M.querySelector('.modal.of-md'),f=m&&m.querySelector(':scope>.od-f');if(!f)return;
+  var t=/auto|scroll/.test(getComputedStyle(m).overflowY)?m:m.querySelector('.od-mb');if(!t)return;
+  var q=t.scrollHeight-t.clientHeight-t.scrollTop-(t===m&&f.classList.contains('od-oc')?f.offsetHeight+24:0),v=q<=6?'1':'0';
+  if(M.getAttribute('data-fin')!==v)M.setAttribute('data-fin',v)}
+ function pide(){if(!pd)pd=requestAnimationFrame(mide)}
+ function mira(){pide();if(!window.ResizeObserver)return;if(!ro)ro=new ResizeObserver(pide);ro.disconnect();var m=M.querySelector('.modal.of-md');if(!m)return;ro.observe(m);[].forEach.call(m.children,function(c){ro.observe(c)});var b=m.querySelector('.od-mb');if(b)[].forEach.call(b.children,function(c){ro.observe(c)})}
+ function busca(){var n=document.getElementById('offM');if(n===M)return;mo.disconnect();M=n;if(M){mo.observe(M,{childList:true,subtree:true});mira()}else if(ro)ro.disconnect()}
+ new MutationObserver(busca).observe(document.body,{childList:true});
+ document.addEventListener('scroll',function(e){if(M&&M.contains(e.target))pide()},{capture:true,passive:true});
+ busca();
+})();
 function oxTablero(v,O,R){if(oxTv()!=='D')oxImOff();var D=oxTabData(O),tv=oxTv(),X=O.ox,body='',tb=X.tb||'res';
  if(tv==='A')body=oxAtt(D)+'<div class="ox-g2">'+oxEstado(D)+oxAvance(D)+'</div>'+oxCloroCard(D)+oxRepCard(O);
  else if(tv==='D')body='<section class="panel of-pn ox-cd"><h3 class="ox-h">Mapa inmersivo abierto</h3><p class="ox-pp0">Se ve a pantalla completa. Usa «Salir» o la tecla Esc para volver al tablero.</p></section>';
@@ -10966,8 +11085,10 @@ html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::before,ht
 
 /* Títulos de la barra centrados con el escudo; campo de búsqueda siempre pegado a la parte visible */
 @media (max-width:640px){
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::before{top:-7px}
-html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::after{top:8px}
+/* centrados de verdad con el escudo y el avatar, también si el teléfono agranda o achica la letra (antes la altura fija los dejaba arriba) */
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname{display:flex!important;align-items:center}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::before{top:auto;bottom:calc(50% + 4px)}
+html body:has(#vOff:not([hidden])):not([data-oxcg="1"]) .top #modname::after{top:calc(50% - 3px);padding-bottom:4px}
 }
 
 /* Búsqueda abierta: la página nunca queda más corta que la pantalla (evita que el teclado desplace la vista y oculte la barra) */
@@ -12716,17 +12837,87 @@ html:root:root:root body .oxmo :is(.sy-lg,.sy-lg>div){overflow:visible!important
 /* Detalle del registro: las animaciones de apertura (fondo, ventana y tarjetas) valen solo al abrir; al cambiar de vista no se repiten */
 html:root:root:root body:has(#vOff:not([hidden])) #offM.vw-ya:not(.pvx-out),html:root:root:root body:has(#vOff:not([hidden])) #offM.vw-ya:not(.pvx-out)::before,html:root:root:root body:has(#vOff:not([hidden])) #offM.vw-ya:not(.pvx-out) .modal.of-md{animation:none!important}
 html:root:root:root body:has(#vOff:not([hidden])) #offM.vw-ya{transition:none!important}
-html:root:root:root body:has(#vOff:not([hidden])) #offM.vw-ya :is(.od-k,.od-ac,.od-pane){animation:none!important;opacity:1!important}
+html:root:root:root body:has(#vOff:not([hidden])) #offM.vw-ya :is(.od-k,.od-ac,.od-pane){animation:none!important}
 /* Panel en móvil: misma forma y mismo fondo oscuro que Resumen y Evidencia */
 @media (max-width:640px){html:root:root:root body:has(#vOff:not([hidden])) #offM.mscrim.od-dr .modal.of-md{border-bottom-left-radius:0!important;border-bottom-right-radius:0!important}html:root:root:root body:has(#vOff:not([hidden])) #offM.mscrim.od-dr:not(.pvx-out){background:var(--dt-modal-scrim)!important}}
 
 /* Textos que indican estado (plazo, verificación, avisos, poco espacio): los mismos tokens de las etiquetas, fijos con cualquier paleta */
 #vOff [style*="--pv-r"]{--pt:var(--etq-vencido)}#vOff [style*="--ox-a"]{--pt:var(--etq-atencion)}#vOff [style*="--pv-g"]{--pt:var(--etq-validado)}
 html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff :is(.pv-p,.pv-pz,.pvx-pl){color:var(--pt,var(--pc))!important}
-#offM :is(.od-ok,.od-v){--ct:var(--etq-validado)}#offM :is(.od-warn,.od-a){--ct:var(--etq-atencion)}#offM :is(.od-bad,.od-r){--ct:var(--etq-vencido)}
+#offM :is(.od-ok,.od-v){--ct:var(--etq-validado)}#offM :is(.od-warn,.od-a):not(.modal){--ct:var(--etq-atencion)}#offM :is(.od-bad,.od-r){--ct:var(--etq-vencido)}
 html:root:root:root body:has(#vOff:not([hidden])) #offM :is(.od-k>span>small,.od-ac>button>small,.od-vr>small,.od-cc>b,.od-ring b){color:var(--ct,var(--c))!important}
 html:root:root:root body:has(#vOff:not([hidden])) #offM span.od-bad{color:var(--ct)}
 html:root:root:root body:has(#vOff:not([hidden])) #offM .od-al:is(.od-a,.od-r) :is(b,svg.i){color:var(--ct)}
 html:root:root:root body:has(#vOff:not([hidden])) #offM .od-al.od-r{background:var(--etq-vencido-fondo)}html:root:root:root body:has(#vOff:not([hidden])) #offM .od-al.od-a{background:var(--etq-atencion-fondo)}
 html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) :is(#vOff,.oxmo) .sy-late{color:var(--etq-vencido)}
+
+/* Íconos, números y tarjetas de resumen que indican estado: los mismos tokens etq-* de las etiquetas, fijos con cualquier paleta.
+   La barra de plazos y Carga operativa quedan fuera. --kf/--ka: fondo y aro del ícono. */
+body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff :is(.pv-kt,.pv-tl,.ox-tls,.ox-pz,.ox-tl,.ox-bars,.ox-rpm,.ox-es,.kpis){--pv-r:var(--etq-vencido);--ox-a:var(--etq-atencion);--pv-g:var(--etq-validado);--dt-danger:var(--etq-vencido);--dt-warn:var(--etq-atencion);--dt-ok:var(--etq-validado)}
+html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff :is(.pv-tl.t0,.ox-tl:not(:has(b.w,b.ok,b.n)),.kpis .kpi:is([data-sya="bd"],[data-dpa="env"])){--kf:var(--etq-vencido-fondo);--ka:color-mix(in srgb,var(--etq-vencido) 12%,var(--etq-vencido-fondo))}
+html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff :is(.pv-tl.t1,.ox-tl:has(b.w),.kpis .kpi:is([data-sya="pend"],[data-dpa="bajo"])){--kf:var(--etq-atencion-fondo);--ka:color-mix(in srgb,var(--etq-atencion) 12%,var(--etq-atencion-fondo))}
+html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff :is(.pv-tl.t2,.ox-tl:has(b.ok),.kpis .kpi:is([data-sya="ok"],[data-dpa="dia"])){--kf:var(--etq-validado-fondo);--ka:color-mix(in srgb,var(--etq-validado) 12%,var(--etq-validado-fondo))}
+html[data-olyk="g"]:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-kt .pv-tl:is(.t0,.t1,.t2):not(.on),html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .kpis .kpi:is(.sy-kp,.kt):is([data-sya="ok"],[data-sya="bd"],[data-sya="pend"],[data-dpa]){background:var(--kf)!important}
+html[data-olyk="g"]:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-kt .pv-tl:is(.t0,.t1,.t2).on,html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .kpis .sy-kp:is([data-sya="ok"],[data-sya="bd"],[data-sya="pend"],[data-dpa]):hover:where(html.hv *){background:var(--ka)!important}
+html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff :is(.pv-tl:is(.t0,.t1,.t2) .pv-ti,.ox-tl:not(:has(b.n)) .ox-ti,.kpis .kpi:is([data-sya="ok"],[data-sya="bd"],[data-sya="pend"],[data-dpa]) .ic){background:var(--ka)!important}
+@media (min-width:641px){html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .pv-kt .pv-tl:is(.t0,.t1,.t2):not(.on),html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff :is(.ox-att:not(.ok) .ox-tls,.ox-pz) .ox-tl:not(:has(b.n)){background:var(--kf)!important}
+html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff :is(.ox-att:not(.ok) .ox-tls,.ox-pz) .ox-tl:not(:has(b.n)):hover:where(html.hv *){background:var(--ka)!important}}
+html:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"]) #vOff .sy-ntc{color:var(--etq-atencion);background:var(--etq-atencion-fondo)}
+/* Círculos de verificación del detalle: color fijo y símbolo siempre claro (oscuro en tema oscuro, por contraste) */
+html:root:root:root body:has(#vOff:not([hidden])) #offM :is(.od-k i,.od-vr i,.od-ic){color:#fff}
+html:root:root:root body:has(#vOff:not([hidden])) #offM :is(.od-ok,.od-warn,.od-bad) :is(i,.od-ic):is(.od-k i,.od-vr i,.od-ic),html:root:root:root body:has(#vOff:not([hidden])) #offM :is(.od-k:is(.od-ok,.od-warn,.od-bad)>i,.od-vr:is(.od-ok,.od-warn,.od-bad)>i){background:var(--ct)}
+:root[data-theme="dark"]:root:root body:has(#vOff:not([hidden])) #offM :is(.od-k i,.od-vr i,.od-ic){color:#14191F}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]):root:root body:has(#vOff:not([hidden])) #offM :is(.od-k i,.od-vr i,.od-ic){color:#14191F}}
+@media (min-width:641px){html:root:root:root body:has(#vOff:not([hidden])) #offM.od-dr .od-ac:is(.od-ok,.od-warn,.od-bad) .od-ic{color:var(--ct)!important}}
+
+/* Cambio de vista del detalle: lámina que acompaña el tamaño (web); en móvil, el Panel lleva la misma sombra y el mismo fondo oscuro que las otras vistas */
+html:root:root:root body .od-lam{position:fixed;pointer-events:none;margin:0;max-width:none;max-height:none;opacity:1!important;transition:none!important;animation:none!important}
+html:root:root:root body:has(#vOff:not([hidden])) #offM .od-vs button{transition:color .16s ease,background-color .16s ease,box-shadow .16s ease,transform var(--dt-dur-press) ease}
+@media (max-width:640px){html:root:root:root body:has(#vOff:not([hidden])) #offM.mscrim.od-dr .modal.of-md{box-shadow:var(--dt-modal-shadow-up)!important}}
+
+/* Detalle en móvil: botones al final de la ventana (por defecto) o siempre visibles (Ajustes > Botones del detalle) */
+@media (max-width:640px){
+html:not([data-detbtn="s"]):root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f{position:relative!important;bottom:auto;z-index:1;box-shadow:none!important;border-top:0!important;background:var(--dt-surface)!important;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px))!important}
+html[data-detbtn="s"]:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f{transition:transform var(--dt-dur-kb,.36s) var(--dt-ease-out,cubic-bezier(.2,.8,.2,1)),box-shadow .2s ease}
+html[data-detbtn="s"]:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f.od-oc{transform:translateY(calc(100% + 24px));pointer-events:none}
+html[data-detbtn="s"] #offM .modal.of-md{scroll-padding-bottom:195px}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){html[data-detbtn="s"]:root:root:root body #offM .modal.of-md>.od-f{transition:none}}
+
+/* Contenido anterior del detalle, mientras se va (cambio de vista o pestaña) */
+#offM .modal.of-md>.od-gh{position:absolute;left:0;overflow:hidden;pointer-events:none;margin:0;padding:0}
+
+/* Ventanas: la cabecera lleva las mismas esquinas que la ventana, así nunca asoma cuadrada aunque el teléfono deje de recortar un instante al deslizar.
+   El detalle no se estira al llegar al tope (ese estirón también deforma las esquinas) y usa el mismo radio en Resumen, Panel y Evidencia. */
+html:root:root:root body .mscrim>.modal>:is(.of-mh,.mhead,.od-h){border-top-left-radius:inherit;border-top-right-radius:inherit}
+@media (max-width:640px){
+html:root:root:root body:has(#vOff:not([hidden])) #offM.mscrim .modal.of-md{overscroll-behavior:none;border-top-left-radius:var(--dt-r-sheet)!important;border-top-right-radius:var(--dt-r-sheet)!important}
+}
+
+/* REGLA GENERAL — Cabecera de las ventanas: sin línea; sombra suave solo mientras hay contenido pasando por debajo (Ajustes > Ventanas) */
+:root{--dt-head-shadow:0 8px 20px rgba(0,0,0,.08);--dt-head-shadow-in:inset 0 14px 14px -14px rgba(0,0,0,.14)}
+html[data-theme="dark"]{--dt-head-shadow:0 8px 20px rgba(0,0,0,.45)}
+@media (prefers-color-scheme:dark){html:not([data-theme="light"]){--dt-head-shadow:0 8px 20px rgba(0,0,0,.45)}}
+html:root:root[data-vwh="n"]{--dt-head-shadow:0 0 0 transparent;--dt-head-shadow-in:inset 0 0 0 transparent}
+html:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-h{box-shadow:none}
+html:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.xh{border-bottom-color:transparent!important}
+html:root:root:root body .vw-cab.vw-rel{position:relative}
+html:root:root:root body .vw-cab:not(.od-h){z-index:5}
+html:root:root:root body .vw-cab{clip-path:inset(-24px -24px -32px -24px);transition:box-shadow .2s ease}
+html:root:root:root body .vw-cab.vw-baja:not(.pvx-th){box-shadow:var(--dt-head-shadow)!important}
+html:root:root:root body .vw-int{transition:box-shadow .2s ease}
+html:root:root:root body .vw-int.vw-baja{box-shadow:var(--dt-head-shadow-in)!important}
+/* hojas con margen propio: la sombra va de borde a borde de la ventana */
+html:root:root:root body .pvx-sh .pvx-th.vw-cab{clip-path:none;position:relative}
+/* empieza donde se corta el contenido (12 px bajo los botones atrás y cerrar), no pegada a ellos */
+.pvx-sh .pvx-th.vw-cab::after{content:"";position:absolute;inset:0 calc(var(--vw-mx,16px) * -1) -12px;pointer-events:none;box-shadow:var(--dt-head-shadow);clip-path:inset(100% 0 -32px 0);opacity:0;transition:opacity .2s ease}
+.pvx-sh .pvx-th.vw-cab.vw-baja::after{opacity:1}
+@starting-style{.pvx-sh .pvx-th.vw-cab.vw-baja::after{opacity:0}}
+@media (min-width:641px){.pvx-sh .pvx-th{--vw-mx:24px}}
+@media (prefers-reduced-motion:reduce){html:root:root:root body .vw-cab,.pvx-sh .pvx-th.vw-cab::after{transition:none}}
+
+/* Botones fijos del detalle: sin sombra al llegar al final o cuando todo cabe */
+html:root:root:root body:has(#vOff:not([hidden])) #offM[data-fin="1"] .modal.of-md>.od-f{box-shadow:none!important}
+html[data-vwh="n"]:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f{box-shadow:none!important}
+@media (min-width:641px){html:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f{transition:box-shadow .2s ease}}
 </style>
