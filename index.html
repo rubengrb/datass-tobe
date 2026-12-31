@@ -6135,6 +6135,8 @@ window.__sheetFx={
   var F=Math.max(e0,h),fijo=e0>h,u=p.lastElementChild,pie=null,g1;
   while(u&&(!u.getClientRects().length||getComputedStyle(u).position==='absolute'))u=u.previousElementSibling;
   if(u&&(u.matches(PIE)||getComputedStyle(u).position==='sticky')){g1=r.bottom-u.getBoundingClientRect().bottom;if(Math.abs(g1)<40)pie=u}
+  /* botones fijos dentro de la parte que se desliza (Ámbito territorial, Perfiles): también se quedan en su sitio */
+  if(!pie&&u&&u.matches('.oxmb')){var z=u.querySelector(':scope>.us-fj');if(z){pie=z;g1=r.bottom-z.getBoundingClientRect().bottom}}
   if(fijo){p.style.setProperty('height',F+'px','important');p.style.setProperty('max-height','none','important')}
   var d0=0;if(pie&&fijo)d0=(p.getBoundingClientRect().bottom-pie.getBoundingClientRect().bottom)-g1;
   var op={duration:(parseFloat(css('--dt-dur-kb'))||.36)*1000,easing:sigue?css('--dt-ease-out','cubic-bezier(.2,.8,.2,1)'):css('--dt-ease-kb','ease-out'),fill:'both'},an=[],lam=null,q=function(v){return'0 '+v.toFixed(2)+'px'};
@@ -6858,7 +6860,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
  var PV=null;
  function cab(ov,t,sub,bk,dir){var h=ov.querySelector('.oxmt'),m=ov.querySelector('.modal'),x=ov.querySelector('.oxms'),b=ov.querySelector('.us-bk'),mh=ov.querySelector('.mhead'),h0=m.offsetHeight;if(h)h.textContent=t;if(m)m.setAttribute('aria-label',t);if(x)x.innerHTML=sub||'';
   if(bk&&!b){b=document.createElement('button');b.type='button';b.className='xbtn us-bk';b.dataset.us='no';b.setAttribute('aria-label','Volver');b.innerHTML='<svg class="i" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 6l-6 6 6 6"/></svg>';mh.insertBefore(b,mh.firstChild)}else if(!bk&&b)b.remove();
-  mh.classList.toggle('con-bk',!!bk);m.classList.remove('us-ir','us-vo');void m.offsetWidth;m.classList.add(dir==='b'?'us-vo':'us-ir');
+  mh.classList.toggle('con-bk',!!bk);m.classList.remove('us-ir','us-vo');m.classList.toggle('us-mf',!!(W&&W.am)&&!!m.querySelector('.us-fj:not(.fj-o)'));void m.offsetWidth;m.classList.add(dir==='b'?'us-vo':'us-ir');
   /* en web la ventana ajusta su alto con suavidad (en celular ya lo hace la hoja) */
   if(m.animate&&matchMedia('(min-width:641px) and (prefers-reduced-motion:no-preference)').matches)Promise.resolve().then(function(){var h1=m.offsetHeight;if(h0&&h1&&h0!==h1)m.animate([{height:h0+'px',overflow:'hidden'},{height:h1+'px',overflow:'hidden'}],{duration:360,easing:'cubic-bezier(.3,0,.1,1)'})})}
  /* deja guardada la ventana actual para volver a ella */
@@ -14929,7 +14931,7 @@ html:root:root:root[data-pvcard="f"]:not([data-pvfc="1"]) #vOff .pvx-fz{display:
 .sk-er{padding:4px 12px}
 /* Botones fijos en celular que acompañan al dedo: primero se va el botón y después su fondo, para que el texto no se vea a través */
 @media (max-width:640px){
-html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden]))){--fj:0;translate:none!important;transform:none!important}
+html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden]))){--fj:0;translate:none;transform:none!important}
 html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj::before,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden])))::before{opacity:clamp(0,calc(1.8 - var(--fj)*1.8),1)!important;transition:opacity .1s linear!important}
 html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj>*,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden])))>*{opacity:clamp(0,calc(1 - var(--fj)*1.8),1)!important;translate:0 calc(var(--fj)*var(--dt-bar-shift))!important;transition:translate .1s linear,opacity .1s linear,transform .12s ease,background-color .2s ease!important}
 html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj.fj-s::before,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden]))).fj-s::before,html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj.fj-s>*,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden]))).fj-s>*{transition:translate var(--dt-dur-bar) var(--dt-ease-bar),opacity var(--dt-dur-bar) var(--dt-ease-bar),transform .12s ease,background-color .2s ease!important}
@@ -14953,6 +14955,8 @@ html:root:root:root:root:root:root:root body .usmo .us-fs.fb-s>.us-sq{transition
 html:root:root:root:root:root:root:root body .usmo .us-fs.fb-o>.us-sq{pointer-events:none}
 }
 @media (max-width:640px) and (prefers-reduced-motion:reduce){html:root:root:root:root:root:root:root body .usmo .us-fs,html:root:root:root:root:root:root:root body .usmo .us-fs>.us-sq{transition:none!important}}
+/* Al pasar de una ventana a otra que también tiene botones fijos, los botones no se repintan: solo cambia el contenido */
+.usmo .modal.us-mf .oxmb>.us-ft.us-fj{animation:none!important}
 </style>
 <script>
 /* REGLA GENERAL — Contador del botón Filtros: cuando cambia, el número crece un poco y vuelve a su tamaño. Vale para todas las páginas con ese botón, en celular y web.
