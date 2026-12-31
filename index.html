@@ -6944,7 +6944,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
   return o.go?'<div class="ub-r">'+b+'<button type="button" class="ub-go" data-ub="e" data-k="'+o.k+'" aria-label="Elegir '+(o.k.length===10?'sistemas':'centros poblados')+' de '+offE(o.t)+'">'+ic('chev')+'</button></div>':b}
  function ubSu(k){var l=ubL().filter(function(x){return x.length>k.length&&x.indexOf(k)===0});return!l.length?'':l.length<3&&!uMs(l)?lis(l.map(uN)):uC(l)}
  /* centro poblado: un toque lo elige con todos sus sistemas; la flecha, solo donde hay sistemas, permite elegir algunos */
- function ubC(k,n){var l=ubL(),on=l.indexOf(k)>-1,sy=SY[k],p=ubSu(k);return ubR({a:p?'e':'x',k:k,t:n||uN(k),on:on,pa:!!p,go:!!sy&&!p,s:'Ubigeo '+k+(p?', '+p:on&&sy?', todos los sistemas':'')})}
+ function ubC(k,n){var l=ubL(),on=l.indexOf(k)>-1,sy=SY[k],p=ubSu(k);return ubR({a:p?'e':'x',k:k,t:n||uN(k),on:on,pa:!!p,go:!!sy&&!p,s:k+(p?', '+p:on&&sy?', todos los sistemas':'')})}
  function ubZ(k){return ubR({a:'x',k:k,t:uN(k),on:ubL().indexOf(k)>-1,ic:k[10]==='A'?'pipe':'drop',s:uCd(k)})}
  function ubSy(k){var l=ubL(),g=function(t,c){var a=SY[k].filter(function(x){return x[10]===c&&uPu(x)});return a.length?'<span class="us-lb us-hd">'+t+'</span>'+a.map(ubZ).join(''):''};
   return(uPu(k)?ubR({a:'x',k:k,t:'Todos los sistemas',on:l.some(function(x){return x.length<13&&k.indexOf(x)===0}),ic:'map'}):'')+g('Sistemas de agua','S')+g('Sistemas de alcantarillado','A')}
@@ -6957,11 +6957,13 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
  function ubBu(q){var o=[],t=ubTi();Object.keys(IX).forEach(function(k){if(t.indexOf(k.length)<0||!uPu(k))return;var n=nrm(IX[k]),i=n.indexOf(q);if(i>-1)o.push([n===q?0:i===0?1:2,k.length,k])});o.sort(function(a,b){return a[0]-b[0]||a[1]-b[1]||(a[2]<b[2]?-1:1)});
   return o.length?o.slice(0,20).map(function(x){var k=x[2];return k.length===6?ubE(k,'Distrito, '+uP(k)):ubR({a:'x',k:k,on:ubL().indexOf(k)>-1,t:uN(k),s:uT(k)+(k.length>2?', '+uP(k):'')})}).join(''):'<p class="us-hp">No hay lugares con ese nombre.</p>'}
  function ubCp(k){var X=ubX(),D=UCP[k.slice(0,2)],l=ubL(),tod=l.some(function(x){return x.length<10&&k.indexOf(x)===0}),h=ubR({a:'x',k:k,t:'Todos los centros poblados',on:tod,ic:'map'});
-  if(!D){ubPi(k);return h+'<p class="us-hp" role="status">Cargando los centros poblados…</p>'}
-  if(D===1)return h;var q=nrm(X.q||'').trim(),R=(D[k]||[]).filter(function(c){return!q||nrm(c[1]).indexOf(q)>-1||(k+c[0]).indexOf(q)>-1});
+  if(!D){ubPi(k);return h+skFi(12,'Cargando los centros poblados')}
+  if(D===1)return h+'<div class="sk-er" role="alert"><p class="us-hp">No se pudieron cargar los centros poblados. Revisa tu conexión.</p><button type="button" class="us-lk" data-ub="r">Reintentar</button></div>';var q=nrm(X.q||'').trim(),R=(D[k]||[]).filter(function(c){return!q||nrm(c[1]).indexOf(q)>-1||(k+c[0]).indexOf(q)>-1});
   if(!q){var es=function(c){return l.some(function(x){return x.indexOf(k+c[0])===0})},el=R.filter(es);R=el.concat(R.filter(function(c){return!es(c)}))}
   return(q?'':h)+(R.length?R.slice(0,X.n).map(function(c){return ubC(k+c[0],c[1])}).join(''):'<p class="us-hp">No hay centros poblados con ese nombre.</p>')+(R.length>X.n?'<button type="button" class="us-lk" data-ub="m">Ver 20 más</button>':'')}
- function ubPi(k){var d=k.slice(0,2);if(UCP[d]===0)return;UCP[d]=0;fetch('cp/'+d+'.json').then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){UCP[d]=j},function(){UCP[d]=1}).then(function(){if(W&&W.am&&W.ax&&W.ov.isConnected)ubDr(1)})}
+ /* esqueleto de filas (mismo brillo que el de las páginas): ícono, nombre y segunda línea */
+ function skFi(n,t){var a='<div class="skl sk-fi" role="status"><span class="sr-only">'+t+'</span>';for(var i=0;i<n;i++)a+='<div class="sk-r" aria-hidden="true"><i class="sb"></i><span><i class="sb" style="width:'+[46,62,38,54,70,42,58,50][i%8]+'%"></i><i class="sb"></i></span></div>';return a+'</div>'}
+ function ubPi(k){var d=k.slice(0,2);if(UCP[d]===0)return;UCP[d]=0;var t0=performance.now();fetch('cp/'+d+'.json').then(function(x){if(!x.ok)throw 0;return x.json()}).then(function(j){var e=performance.now()-t0,w=e>200&&e<600?600-e:0;return new Promise(function(z){setTimeout(function(){UCP[d]=j;z()},w)})},function(){UCP[d]=1}).then(function(){if(W&&W.am&&W.ax&&W.ov.isConnected){/* solo se reemplaza la lista, con una entrada suave: la ventana no parpadea ni cambia de alto */var q0=!!W.ov.querySelector('#amQ'),sk=W.ov.querySelector('.sk-fi');if(sk&&q0===!!ubSr()){ubDr(0);W.ov.querySelector('.us-dl').classList.add('sk-ok')}else ubDr(1)}})}
  function ubLi(){var X=ubX(),p=X.pa,q=nrm(X.q||'').trim(),ra=ubRa(),ni=ubNi(),nv=X.nv;
   if(!p&&uBs()&&ra.length===1&&(ra[0].length<10||SY[ra[0]]))p=ra[0];
   if(p&&p.length===10)return ubSy(p);
@@ -6972,7 +6974,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
    var e=ubEl();return(ni||uBs()?'':ubR({a:'n',k:'',on:amL(W.am)===null,t:'Todo el país',ic:'map'}))+e+(e?'<span class="us-lb us-hd">'+(uBs()?'Lugares':'Departamentos')+'</span>':'')+ra.map(function(k){return ubE(k)}).join('')}
   var to=ni&&nv==='local'&&p.length===2?'':ubR({a:'x',k:p,on:ubL().indexOf(p)>-1,t:p.length===2?'Todo el departamento':'Toda la provincia',ic:'map'});
   return to+'<span class="us-lb us-hd'+(to?'':' us-h1')+'">'+(p.length===2?'Provincias':'Distritos')+'</span>'+ubHi(p).map(function(k){return ubE(k)}).join('')}
- function ubSr(){var X=ubX(),p=X.pa||(uBs()&&ubRa().length===1?ubRa()[0]:'');if(p.length>9||uBs()&&ubRa().every(function(k){return k.length>9}))return'';if(p.length===6)return(UCP[p.slice(0,2)]||{})[p]&&UCP[p.slice(0,2)][p].length>10?'Buscar centro poblado':'';if(p)return'';if(ubNi())return{local:'Buscar provincia o distrito',per:'Buscar departamento, provincia o distrito'}[X.nv]||'';return'Buscar departamento, provincia o distrito'}
+ function ubSr(){var X=ubX(),p=X.pa||(uBs()&&ubRa().length===1?ubRa()[0]:'');if(p.length>9||uBs()&&ubRa().every(function(k){return k.length>9}))return'';if(p.length===6&&!UCP[p.slice(0,2)])return'Buscar centro poblado';if(p.length===6)return(UCP[p.slice(0,2)]||{})[p]&&UCP[p.slice(0,2)][p].length>10?'Buscar centro poblado':'';if(p)return'';if(ubNi())return{local:'Buscar provincia o distrito',per:'Buscar departamento, provincia o distrito'}[X.nv]||'';return'Buscar departamento, provincia o distrito'}
  function amD(b){var X=ubX(),ph=ubSr();
   b.innerHTML=(ubNi()&&!X.pa?'<div class="ub-sg" role="group" aria-label="Nivel de gobierno">'+[['nac','Nacional'],['reg','Regional'],['local','Local'],['per','Personalizado']].map(function(x){return'<button type="button" data-ub="v" data-k="'+x[0]+'" aria-pressed="'+(X.nv===x[0])+'">'+x[1]+'</button>'}).join('')+'</div>':'')+
    (ph?'<div class="us-fs"><label class="pv-s us-sq">'+ic('search')+'<input type="search" id="amQ" autocomplete="off" placeholder="'+ph+'" value="'+offE(X.q||'')+'"></label></div>':'')+'<div class="us-dl">'+ubLi()+'</div><div class="us-ft us-fj"><button type="button" class="btn primary" data-us="no">Listo</button></div>';fjs(b)}
@@ -6993,7 +6995,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
   if(v&&W.ax&&W.ax.pa){e.preventDefault();e.stopImmediatePropagation();if(v.classList.contains('us-bk'))ubVo();else{W.ax.ca=[];ubIr('','b')}return}
   var b=t.closest('.usmo [data-ub]');if(!b)return;e.preventDefault();e.stopImmediatePropagation();var a=b.dataset.ub,k=b.dataset.k,X=ubX(),m=W.ov.querySelector('.oxmb');
   if(a==='e'){X.sc=X.sc||{};X.sc[X.pa]=m.scrollTop;(X.ca=X.ca||[]).push(X.pa);ubIr(k,'f');return}
-  if(a==='m'){X.n+=20;ubDr();return}
+  if(a==='r'){delete UCP[ubX().pa.slice(0,2)];ubDr(1);return}if(a==='m'){X.n+=20;ubDr();return}
   if(a==='v'){if(k===X.nv)return;X.mm[X.nv]=amL(W.am);X.nv=k;X.q='';var u=X.mm[k],l=X.mm[k]===undefined?Object.keys(X.mm).map(function(z){return X.mm[z]||[]}).sort(function(a,b){return b.length-a.length})[0]||[]:u;
    if(k==='nac')ubPut(null);else ubPut(u||l.filter(function(x){return k==='per'||(k==='reg')===(x.length===2)}));m.scrollTop=0;ubDr(1);return}
   if(a==='n'){ubPut(amL(W.am)===null?[]:null)}else ubTo(k);
@@ -14921,29 +14923,40 @@ html:root:root:root:root:root body:has(#vOff:not([hidden])):not([data-oxcg="1"])
 @media (max-width:699px){
 html:root:root:root[data-pvcard="f"]:not([data-pvfc="1"]) #vOff .pvx-fz{display:block;height:0;font-size:0;line-height:0;overflow:hidden}
 }
-/* TOKEN — Halo: aviso breve de que un número cambió. Se usa con dtHalo(elemento) */
-:root{--dt-halo-color:color-mix(in srgb,var(--brand) 45%,transparent);--dt-halo-gap:2px;--dt-halo-size:9px;--dt-dur-halo:.4s;--dt-ease-halo:ease-out}
+/* TOKEN — Pulso: aviso breve de que un número cambió. Se usa con dtPulso(elemento) */
+:root{--dt-pulso-scale:1.14;--dt-dur-pulso:.36s;--dt-ease-pulso:ease-in-out}
+/* Esqueleto de filas en ventanas. Aparece solo si la espera pasa de --dt-sk-delay, para que no parpadee cuando la carga es rápida */
+:root{--dt-sk-delay:.2s}
+@keyframes dt-sk-in{from{opacity:0}}
+.us-dl.sk-ok>*:not(:first-child){animation:dt-sk-in .24s ease both}
+.sk-fi{gap:0;animation:dt-sk-in .2s ease var(--dt-sk-delay) both}
+.sk-fi .sk-r{display:flex;align-items:center;gap:12px;padding:10px 12px;min-height:54px;box-sizing:border-box}
+.sk-fi .sk-r>.sb{flex:0 0 32px;height:32px;border-radius:50%}
+.sk-fi .sk-r>span{flex:1;display:grid;gap:7px}
+.sk-fi .sk-r>span .sb{height:12px;border-radius:6px}
+.sk-fi .sk-r>span .sb+.sb{height:10px;width:32%}
+.sk-er{padding:4px 12px}
 </style>
 <script>
-/* REGLA GENERAL — Contador del botón Filtros: cuando cambia, un halo se abre y se desvanece. Vale para todas las páginas con ese botón, en celular y web.
+/* REGLA GENERAL — Contador del botón Filtros: cuando cambia, el número crece un poco y vuelve a su tamaño. Vale para todas las páginas con ese botón, en celular y web.
    Al entrar a una página no se anima. En celular, si la ventana de filtros está abierta, espera a que se cierre para que se vea. */
 (function(){
  var v=document.getElementById('vOff');if(!v)return;var last={},key=null,raf=0,wait=0,t0=0,el0=null;
  var S='.bq-fb,.pvx-tfl';
  function btn(){return[].filter.call(v.querySelectorAll(S),function(b){return b.offsetParent})}
  function id(b,i){var q=b.closest('.bq');return(q?q.dataset.id:'pv')+'|'+i}
- /* dtHalo(elemento): todo sale de los tokens --dt-halo-* */
- function halo(f,at){if(!f||!f.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
-  var c=getComputedStyle(document.documentElement),g=function(n){return c.getPropertyValue(n).trim()},d=g('--dt-dur-halo'),ms=parseFloat(d)*(/ms$/.test(d)?1:1000),a0='0 0 0 var(--dt-halo-gap) var(--surface),0 0 0 ';
-  var a=f.animate([{boxShadow:a0+'var(--dt-halo-gap) var(--dt-halo-color)'},{boxShadow:a0+'var(--dt-halo-size) transparent'}],{duration:ms,easing:g('--dt-ease-halo')||'ease-out'});if(at)a.currentTime=at}
- window.dtHalo=halo;
+ /* dtPulso(elemento): el número crece un poco y vuelve a su tamaño. Todo sale de los tokens --dt-*-pulso */
+ function pulso(f,at){if(!f||!f.animate||matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  var c=getComputedStyle(document.documentElement),g=function(n){return c.getPropertyValue(n).trim()},d=g('--dt-dur-pulso'),ms=parseFloat(d)*(/ms$/.test(d)?1:1000);
+  var a=f.animate([{scale:'1'},{scale:g('--dt-pulso-scale')||'1.14',offset:.4},{scale:'1'}],{duration:ms,easing:g('--dt-ease-pulso')||'ease-in-out'});if(at)a.currentTime=at}
+ window.dtPulso=pulso;
  function run(){raf=0;var bs=btn();if(!bs.length)return;
   if(document.querySelector('.pvx-sh.on')){wait=1;return}
   var pk=bs.map(id).join();var nu=pk!==key;key=pk;
   bs.forEach(function(b,i){var f=b.querySelector('.fn'),n=f&&!f.hidden?f.textContent.trim():'',k=id(b,i);
    if(nu||last[k]===undefined){last[k]=n;return}
-   if(last[k]!==n){last[k]=n;if(n){t0=performance.now();el0=f;halo(f)}}
-   else if(n&&el0&&f!==el0&&performance.now()-t0<380){el0=f;halo(f,performance.now()-t0)}});}
+   if(last[k]!==n){last[k]=n;if(n){t0=performance.now();el0=f;pulso(f)}}
+   else if(n&&el0&&f!==el0&&performance.now()-t0<340){el0=f;pulso(f,performance.now()-t0)}});}
  function go(){if(!raf)raf=requestAnimationFrame(run)}
  new MutationObserver(go).observe(v,{childList:true,subtree:true,characterData:true,attributes:true,attributeFilter:['hidden']});
  /* al cerrarse la ventana de filtros */
