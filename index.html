@@ -6428,14 +6428,6 @@ window.__sheetFx={
   if(fa){f=document.createElement('div');f.className='of-mf od-f';var u=dc.querySelector(':scope>.od-sub'),nw=dc.querySelector('.of-nw');if(u)u.remove();if(nw)f.appendChild(nw);f.appendChild(fa);R.appendChild(f)}
   return t.innerHTML};
  mq.addEventListener('change',function(){if(document.querySelector('#offM:not(.pvx-out) .modal.of-md'))offRedraw()});
- /* fijos abajo: el gesto decide. Hace falta recorrer 14 px seguidos en un sentido para que cambie, así no titubea con el dedo quieto */
- var M=null,y0=0,ac=0;
- document.addEventListener('scroll',function(e){var m=e.target;if(!m.matches||!m.matches('#offM .modal.of-md')||!mq.matches||window.__detBtn()!=='s')return;
-  var f=m.querySelector(':scope>.od-f'),y=Math.max(0,m.scrollTop),d;if(!f)return;if(M!==m){M=m;y0=y;ac=0;return}
-  d=y-y0;y0=y;if(!d)return;ac=(ac>0)===(d>0)?ac+d:d;
-  /* la fila oculta alarga el recorrido lo que mide: se descuenta, y vuelve antes de llegar al final */
-  var oc=f.classList.contains('od-oc'),fin=m.scrollHeight-m.clientHeight-(oc?20:0);if(y<8||fin-y<170)f.classList.remove('od-oc');else if(ac>14)f.classList.add('od-oc');else if(ac<-14)f.classList.remove('od-oc')},{capture:true,passive:true});
- document.addEventListener('focusin',function(e){var f=e.target.closest&&e.target.closest('#offM .od-f.od-oc');if(f)f.classList.remove('od-oc')});
 })();
 
 /* REGLA GENERAL — Botones sin franja: en las ventanas donde los botones van aparte de lo que se desliza (Ajustes, Filtros, confirmaciones), el contenido pasa por detrás y se apaga.
@@ -6451,16 +6443,23 @@ window.__sheetFx={
  document.addEventListener('scroll',function(e){if(e.target.classList&&e.target.classList.contains('vw-pasa'))pide()},{capture:true,passive:true});
 })();
 
-/* Listas largas en ventana (Ámbito territorial): «Listo» fijo abajo, con la misma regla del detalle de la Bandeja. En celular se oculta al bajar y vuelve al subir o al llegar al final; en web se queda fijo. */
-function fjs(m){var f=m.querySelector('.us-fj');if(!f)return;requestAnimationFrame(function(){var oc=f.classList.contains('od-oc');f.classList.toggle('us-fn',m.scrollHeight-m.clientHeight-m.scrollTop-(oc?20:0)<=6)})}
-;(function(){var mq=matchMedia('(max-width:640px)'),F=null,y0=0,ac=0;
- document.addEventListener('scroll',function(e){var m=e.target,f=m.matches&&m.matches('.usmo .oxmb')&&m.querySelector('.us-fj');if(!f)return;
-  var y=Math.max(0,m.scrollTop),d;fjs(m);if(!mq.matches)return;if(F!==f){F=f;y0=y;ac=0;return}
-  d=y-y0;y0=y;if(!d)return;ac=(ac>0)===(d>0)?ac+d:d;
-  var oc=f.classList.contains('od-oc'),fin=m.scrollHeight-m.clientHeight-(oc?20:0);if(y<8||fin-y<170)f.classList.remove('od-oc');else if(ac>14)f.classList.add('od-oc');else if(ac<-14)f.classList.remove('od-oc')},{capture:true,passive:true});
- function ver(e){var f=e.target.closest&&e.target.closest('.us-fj.od-oc');if(f)f.classList.remove('od-oc')}
- document.addEventListener('focusin',ver);
- document.addEventListener('input',function(e){if(e.target.id!=='amQ')return;var m=e.target.closest('.oxmb'),f=m&&m.querySelector('.us-fj');if(f){f.classList.remove('od-oc');fjs(m)}});
+function fjs(m){var f=m.querySelector('.us-fj');if(!f)return;requestAnimationFrame(function(){var q=m.scrollHeight-m.clientHeight-m.scrollTop,on=f.classList.contains('us-fn');f.classList.toggle('us-fn',q<=(on?24:6))})}
+/* REGLA GENERAL — Botones fijos en celular: acompañan al dedo. Vale para Ámbito territorial, Perfiles y permisos y el detalle del registro («Fijos abajo»). En web quedan siempre fijos.
+   --fj va de 0 (a la vista) a 1 (ocultos) según lo que se desplaza la lista (--dt-bar-run). En el último tramo ya no se ocultan: vuelven con el propio recorrido. Al soltar a medio camino, terminan con suavidad.
+   Los botones se mueven dentro de su propio margen (--dt-bar-shift): nunca cambia el alto de lo que se desliza. */
+;(function(){var mq=matchMedia('(max-width:640px)'),F=null,y0=0,h=0,tm=0;
+ function de(m){if(!m||!m.matches)return null;if(m.matches('.usmo .oxmb'))return m.querySelector('.us-fj');return m.matches('#offM .modal.of-md')&&window.__detBtn()==='s'?m.querySelector(':scope>.od-f'):null}
+ function pon(f,v,fin){h=v;f.classList.toggle('fj-s',!!fin);f.style.setProperty('--fj',(v*v*(3-2*v)).toFixed(3));f.classList.toggle('fj-o',v>.6)}
+ function tope(m,f){var q=m.scrollHeight-m.clientHeight,r=q-m.scrollTop;return q<260||f.querySelector('.of-nw:not([hidden])')?0:Math.max(0,Math.min(1,(r-30)/120))}
+ function suelta(m,f){if(F===f&&f.isConnected&&h>0&&h<1)pon(f,tope(m,f)<1||h<.5?0:1,1)}
+ document.addEventListener('scroll',function(e){var m=e.target,f=de(m);if(!f)return;
+  if(f.matches('.us-fj'))fjs(m);if(!mq.matches)return;var y=Math.max(0,m.scrollTop),d,rn;if(F!==f){F=f;y0=y;h=0;return}
+  d=y-y0;y0=y;if(!d)return;if(d>0&&m.scrollHeight-m.clientHeight-y<260&&h<1)d=0;
+  rn=parseFloat(getComputedStyle(f).getPropertyValue('--dt-bar-run'))||110;pon(f,Math.max(0,Math.min(h+d/rn,tope(m,f),y/60,1)));
+  clearTimeout(tm);tm=setTimeout(function(){suelta(m,f)},130)},{capture:true,passive:true});
+ function ver(f){if(!f)return;if(F===f)F=null;pon(f,0,1)}window.dtFijo=ver;
+ document.addEventListener('focusin',function(e){var f=e.target.closest&&e.target.closest('.us-fj,#offM .od-f');if(f&&parseFloat(f.style.getPropertyValue('--fj'))>0)ver(f)});
+ document.addEventListener('input',function(e){if(e.target.id!=='amQ')return;var m=e.target.closest('.oxmb');if(m){ver(m.querySelector('.us-fj'));fjs(m)}});
 })();
 
 /* Detalle del registro: al cambiar de vista (Resumen, Panel, Evidencia) o de pestaña (Resumen, Fotos, Historial…) el título, las etiquetas, los selectores y los botones son los mismos elementos y no se mueven; solo entra el contenido nuevo, en cascada corta, con los mismos tokens que las ventanas al abrirse (--dt-dur-kid, --dt-ease-pop, --dt-kid-rise).
@@ -6500,7 +6499,7 @@ function fjs(m){var f=m.querySelector('.us-fj');if(!f)return;requestAnimationFra
   if(gh){gh.remove();gh=null}
   var era=cual(md),fue=[].filter.call(md.children,function(c){return !c.matches('.od-h,.od-hx,.xh,.od-f')}),pos=fue.map(function(c){return c.offsetTop}),an0=md.clientWidth;
   var r0=(lam||md).getBoundingClientRect(),H=['.od-h','.od-hx','.od-ck','.od-tabs','.od-f'].map(function(k){return[k,md.querySelector(':scope>'+k)]});
-  para();ov.classList.remove('pvx-cas');ov.classList.add('vw-ya');md.querySelectorAll('.od-oc').forEach(function(e){e.classList.remove('od-oc')});
+  para();ov.classList.remove('pvx-cas');ov.classList.add('vw-ya');window.dtFijo(md.querySelector(':scope>.od-f'));
   md.querySelectorAll('.od-an').forEach(function(e){e.classList.remove('od-an')});
   orig.apply(this,arguments);
   try{
@@ -7244,7 +7243,7 @@ setTimeout(function(){if(typeof OXA==='undefined')return;OXA.apg=function(){var 
  function mide(){pd=0;if(!M)return;var m=M.querySelector('.modal.of-md'),f=m&&m.querySelector(':scope>.od-f');if(!f)return;
   /* en celular se desliza la ventana entera, también mientras se abre (la animación le quita el desplazamiento un momento) */
   var t=matchMedia('(max-width:640px)').matches||/auto|scroll/.test(getComputedStyle(m).overflowY)?m:m.querySelector('.od-mb');if(!t)return;
-  var q=t.scrollHeight-t.clientHeight-t.scrollTop-(t===m&&f.classList.contains('od-oc')?20:0),v=q<=6?'1':'0';
+  var q=t.scrollHeight-t.clientHeight-t.scrollTop,v=q<=(M.getAttribute('data-fin')==='1'?24:6)?'1':'0';
   if(M.getAttribute('data-fin')!==v)M.setAttribute('data-fin',v)}
  function pide(){if(!pd)pd=requestAnimationFrame(mide)}
  function mira(){pide();if(!window.ResizeObserver)return;if(!ro)ro=new ResizeObserver(pide);ro.disconnect();var m=M.querySelector('.modal.of-md');if(!m)return;ro.observe(m);[].forEach.call(m.children,function(c){ro.observe(c)});var b=m.querySelector('.od-mb');if(b)[].forEach.call(b.children,function(c){ro.observe(c)})}
@@ -14579,7 +14578,6 @@ html:root:root:root body:has(#vOff:not([hidden])) #offM .od-vs button{transition
 @media (max-width:640px){
 html:not([data-detbtn="s"]):root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f{position:relative!important;bottom:auto;z-index:1;box-shadow:none!important;border-top:0!important;background:var(--dt-surface)!important;padding:8px 16px calc(16px + env(safe-area-inset-bottom,0px))!important}
 html[data-detbtn="s"]:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f{transition:transform var(--dt-dur-kb,.36s) var(--dt-ease-out,cubic-bezier(.2,.8,.2,1)),box-shadow .2s ease}
-html[data-detbtn="s"]:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f.od-oc{transform:translateY(calc(100% + 24px));pointer-events:none}
 html[data-detbtn="s"] #offM .modal.of-md{scroll-padding-bottom:195px}
 }
 @media (max-width:640px) and (prefers-reduced-motion:reduce){html[data-detbtn="s"]:root:root:root body #offM .modal.of-md>.od-f{transition:none}}
@@ -14816,7 +14814,6 @@ html[data-cts="n"] .us-tg::after{box-shadow:0 1px 3px rgba(20,30,45,.12)}
 /* «Listo» fijo abajo en listas largas: mismos valores que los botones fijos del detalle */
 html:root:root:root body .usmo .oxmb>.us-ft.us-fj{position:sticky;bottom:-16px;z-index:4;margin:12px -16px -16px;padding:10px 16px calc(16px + env(safe-area-inset-bottom,0px));background:var(--dt-surface,var(--surface));box-shadow:0 -8px 20px rgba(0,0,0,.08);transition:translate var(--dt-dur-kb,.36s) var(--dt-ease-out,cubic-bezier(.2,.8,.2,1)),box-shadow .2s ease}
 html:root:root:root body .usmo .oxmb>.us-ft.us-fj.us-fn{box-shadow:none}
-@media (max-width:640px){html:root:root:root body .usmo .oxmb>.us-ft.us-fj.od-oc{translate:0 calc(100% + 24px);pointer-events:none}}
 @media (prefers-reduced-motion:reduce){html:root:root:root body .usmo .oxmb>.us-ft.us-fj{transition:none}}
 /* respeta Ajustes: sin sombra de ventanas, tampoco la llevan */
 html[data-vwh="n"]:root:root:root body .usmo .oxmb>.us-ft.us-fj{box-shadow:none}
@@ -14825,7 +14822,7 @@ html[data-vwh="n"]:root:root:root body .usmo .oxmb>.us-ft.us-fj{box-shadow:none}
    Arriba: el contenido se funde en --dt-fade-h bajo la cabecera, solo mientras hay algo por encima.
    Abajo: los botones no llevan franja; el contenido pasa por detrás y se apaga antes de la mitad del primer botón, así nunca asoma entre dos. */
 :root{--dt-fade-h:20px}
-html[data-vwh="d"] body{--dt-fade-t:linear-gradient(to bottom,var(--dt-surface,var(--surface,#fff)) 0%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 91%,transparent) 16%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 74%,transparent) 32%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 50%,transparent) 50%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 26%,transparent) 68%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 9%,transparent) 84%,transparent 100%);--dt-fade-b:linear-gradient(to top,var(--dt-surface,var(--surface,#fff)) 0%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 91%,transparent) 16%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 74%,transparent) 32%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 50%,transparent) 50%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 26%,transparent) 68%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 9%,transparent) 84%,transparent 100%);--dt-fade-pie:linear-gradient(to top,var(--dt-surface,var(--surface,#fff)) calc(100% - 46px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 93%,transparent) calc(100% - 39.6px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 78%,transparent) calc(100% - 31.3px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 54%,transparent) calc(100% - 22.1px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 28%,transparent) calc(100% - 12.9px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 9%,transparent) calc(100% - 5.5px),transparent calc(100% - 0.0px));--dt-fade-cab:linear-gradient(to bottom,var(--dt-surface,var(--surface,#fff)) calc(100% - 34px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 93%,transparent) calc(100% - 29.2px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 78%,transparent) calc(100% - 23.1px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 54%,transparent) calc(100% - 16.3px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 28%,transparent) calc(100% - 9.5px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 9%,transparent) calc(100% - 4.1px),transparent calc(100% - 0.0px))}
+html[data-vwh="d"] body{--dt-fade-t:linear-gradient(to bottom,var(--dt-surface,var(--surface,#fff)) 0%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 91%,transparent) 16%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 74%,transparent) 32%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 50%,transparent) 50%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 26%,transparent) 68%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 9%,transparent) 84%,transparent 100%);--dt-fade-b:linear-gradient(to top,var(--dt-surface,var(--surface,#fff)) 0%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 91%,transparent) 16%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 74%,transparent) 32%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 50%,transparent) 50%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 26%,transparent) 68%,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 9%,transparent) 84%,transparent 100%);--dt-fade-pie:linear-gradient(to top,var(--dt-surface,var(--surface,#fff)) calc(100% - 46px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 93%,transparent) calc(100% - 39.6px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 78%,transparent) calc(100% - 31.3px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 54%,transparent) calc(100% - 22.1px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 28%,transparent) calc(100% - 12.9px),color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 9%,transparent) calc(100% - 5.5px),transparent calc(100% - 0.0px));--dt-fade-cab:linear-gradient(to top,transparent 0.0px,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 13%,transparent) 2.4px,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 29%,transparent) 5.3px,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 50%,transparent) 8.4px,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 65%,transparent) 11.0px,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 75%,transparent) 13.7px,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 82%,transparent) 16.3px,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 87%,transparent) 19.2px,color-mix(in srgb,var(--dt-surface,var(--surface,#fff)) 93%,transparent) 21.6px,var(--dt-surface,var(--surface,#fff)) 24.0px)}
 html:root:root[data-vwh="d"]{--dt-head-shadow:0 0 0 transparent;--dt-head-shadow-in:inset 0 0 0 transparent}
 html:root:root:root:root:root[data-vwh="d"] body .vw-cab::after{content:"";position:absolute;inset:100% 0 auto;height:var(--dt-fade-h);margin:0;pointer-events:none;background:var(--dt-fade-t);box-shadow:none;clip-path:none;opacity:0;transition:opacity .25s ease}
 html:root:root:root:root:root[data-vwh="d"] body .pvx-sh .pvx-th.vw-cab::after{top:calc(100% + 12px);left:calc(var(--vw-mx,16px)*-1);right:calc(var(--vw-mx,16px)*-1)}
@@ -14884,16 +14881,10 @@ html:root:root:root:root:root body:has(#vOff:not([hidden])) .us-fd:has(.ox-in:fo
 @media (max-width:640px){html:root:root:root:root:root body .usmo .oxmb:has(>.us-rs),html:root:root:root:root:root body .usmo .oxmb:has(.us-rs){padding-bottom:calc(24px + env(safe-area-inset-bottom,0px))}}
 
 /* Botones fijos en celular: entran y salen como un solo bloque, con un recorrido corto y apareciendo poco a poco */
-:root{--dt-bar-shift:20px;--dt-dur-bar:.32s;--dt-ease-bar:cubic-bezier(.3,.1,.2,1)}
+:root{--dt-bar-shift:16px;--dt-bar-run:110px;--dt-dur-bar:.32s;--dt-ease-bar:cubic-bezier(.3,.1,.2,1)}
 @media (max-width:640px){
-html[data-detbtn="s"]:root:root:root:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f{transition:transform var(--dt-dur-bar) var(--dt-ease-bar),opacity var(--dt-dur-bar) var(--dt-ease-bar),box-shadow .2s ease}
-html[data-detbtn="s"]:root:root:root:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f.od-oc{transform:translateY(var(--dt-bar-shift));opacity:0}
-html:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj{transition:translate var(--dt-dur-bar) var(--dt-ease-bar),opacity var(--dt-dur-bar) var(--dt-ease-bar),box-shadow .2s ease}
-html:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj.od-oc{translate:0 var(--dt-bar-shift);opacity:0!important}
 }
 /* ocultos no se pueden tocar: el toque llega al contenido de detrás */
-@media (max-width:640px){html:root:root:root:root:root:root body :is(.od-f,.us-fj).od-oc,html:root:root:root:root:root:root body :is(.od-f,.us-fj).od-oc *{pointer-events:none!important}}
-@media (max-width:640px) and (prefers-reduced-motion:reduce){html[data-detbtn="s"]:root:root:root:root:root:root body:has(#vOff:not([hidden])) #offM .modal.of-md>.od-f,html:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj{transition:none}}
 
 /* Ámbito territorial: niveles, lugares y centros poblados */
 .us-dp.ub{padding-top:6px;padding-bottom:6px;width:100%}.ub-t{flex:1;min-width:0;display:grid;gap:1px}.ub-t small{font-size:13px;font-weight:400;color:var(--muted);line-height:1.3}
@@ -14936,6 +14927,32 @@ html:root:root:root[data-pvcard="f"]:not([data-pvfc="1"]) #vOff .pvx-fz{display:
 .sk-fi .sk-r>span .sb{height:12px;border-radius:6px}
 .sk-fi .sk-r>span .sb+.sb{height:10px;width:32%}
 .sk-er{padding:4px 12px}
+/* Botones fijos en celular que acompañan al dedo: primero se va el botón y después su fondo, para que el texto no se vea a través */
+@media (max-width:640px){
+html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden]))){--fj:0;translate:none!important;transform:none!important}
+html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj::before,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden])))::before{opacity:clamp(0,calc(1.8 - var(--fj)*1.8),1)!important;transition:opacity .1s linear!important}
+html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj>*,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden])))>*{opacity:clamp(0,calc(1 - var(--fj)*1.8),1)!important;translate:0 calc(var(--fj)*var(--dt-bar-shift))!important;transition:translate .1s linear,opacity .1s linear,transform .12s ease,background-color .2s ease!important}
+html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj.fj-s::before,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden]))).fj-s::before,html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj.fj-s>*,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden]))).fj-s>*{transition:translate var(--dt-dur-bar) var(--dt-ease-bar),opacity var(--dt-dur-bar) var(--dt-ease-bar),transform .12s ease,background-color .2s ease!important}
+html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj.us-fn::before,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM[data-fin="1"] .modal.of-md>.od-f:not(:has(.of-nw:not([hidden])))::before{opacity:0!important;transition:opacity .25s ease!important}
+html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj.fj-o,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden]))).fj-o,html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj.fj-o *,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden]))).fj-o *{pointer-events:none!important}
+/* Con sombra y Sin sombra: el fondo va en la misma capa, para que también se retire */
+html:root:root:root:root:root:root:root:not([data-vwh="d"]) body .usmo .oxmb>.us-ft.us-fj,html:root:root:root:root:root:root:root[data-detbtn="s"]:not([data-vwh="d"]) body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden]))){background:none!important;box-shadow:none!important;border-top-color:transparent!important}
+html:root:root:root:root:root:root:root:not([data-vwh="d"]) body .usmo .oxmb>.us-ft.us-fj::before,html:root:root:root:root:root:root:root[data-detbtn="s"]:not([data-vwh="d"]) body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden])))::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--dt-surface,var(--surface))}
+html:root:root:root:root:root:root:root:not([data-vwh="d"]):not([data-vwh="n"]) body .usmo .oxmb>.us-ft.us-fj::before,html:root:root:root:root:root:root:root[data-detbtn="s"]:not([data-vwh="d"]):not([data-vwh="n"]) body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden])))::before{box-shadow:0 -8px 20px rgba(0,0,0,.08)}
+html:root:root:root:root:root:root:root:not([data-vwh="d"]) body .usmo .oxmb>.us-ft.us-fj>.btn.primary:disabled{border-color:transparent!important;background:color-mix(in srgb,var(--brand) 50%,var(--dt-surface,var(--surface,#fff)))!important}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj::before,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden])))::before,html:root:root:root:root:root:root:root body .usmo .oxmb>.us-ft.us-fj>*,html:root:root:root:root:root:root:root[data-detbtn="s"] body #offM .modal.of-md>.od-f:not(:has(.of-nw:not([hidden])))>*{transition:none!important}}
+/* Buscador fijo de una lista larga: el contenido se apaga antes de tocar la caja. En celular la caja acompaña al dedo: se va al bajar y vuelve al subir */
+html:root:root:root:root:root:root:root[data-vwh="d"] body .usmo .us-fs::after{inset:0 0 -16px!important}
+html:root:root:root:root:root:root:root[data-vwh="d"] body .usmo .modal .us-fs::after{opacity:var(--fv,0)!important;transition:none!important}
+@media (max-width:640px){
+html:root:root:root:root:root:root:root body .usmo .us-fs{--fb:0;translate:0 calc(var(--fb)*-100%)!important;transition:translate .1s linear}
+html:root:root:root:root:root:root:root body .usmo .us-fs>.us-sq{opacity:clamp(0,calc(1 - var(--fb)*1.5),1);transition:opacity .1s linear}
+html:root:root:root:root:root:root:root body .usmo .us-fs.fb-s{transition:translate var(--dt-dur-bar) var(--dt-ease-bar)!important}
+html:root:root:root:root:root:root:root body .usmo .us-fs.fb-s>.us-sq{transition:opacity var(--dt-dur-bar) var(--dt-ease-bar)}
+html:root:root:root:root:root:root:root body .usmo .us-fs.fb-o>.us-sq{pointer-events:none}
+}
+@media (max-width:640px) and (prefers-reduced-motion:reduce){html:root:root:root:root:root:root:root body .usmo .us-fs,html:root:root:root:root:root:root:root body .usmo .us-fs>.us-sq{transition:none!important}}
 </style>
 <script>
 /* REGLA GENERAL — Contador del botón Filtros: cuando cambia, el número crece un poco y vuelve a su tamaño. Vale para todas las páginas con ese botón, en celular y web.
@@ -14963,3 +14980,10 @@ html:root:root:root[data-pvcard="f"]:not([data-pvfc="1"]) #vOff .pvx-fz{display:
  new MutationObserver(function(){if(wait&&!document.querySelector('.pvx-sh.on')){wait=0;setTimeout(go,180)}}).observe(document.body,{childList:true,subtree:true,attributes:true,attributeFilter:['class']});
 })();
 </script>
+<script>(function(){var mq=matchMedia('(max-width:640px)'),F=null,y0=0,h=0,tm=0;
+function pon(f,v,s){h=v;f.classList.toggle('fb-s',!!s);f.style.setProperty('--fb',(v*v*(3-2*v)).toFixed(3));f.classList.toggle('fb-o',v>.5)}
+document.addEventListener('scroll',function(e){var m=e.target;if(!m.matches||!m.matches('.usmo .oxmb'))return;var f=m.querySelector('.us-fs');if(!f)return;var q=f.querySelector('input'),y=Math.max(0,m.scrollTop),l=m.querySelector('.us-dl'),p=y-(l.getBoundingClientRect().top-m.getBoundingClientRect().top+y-f.offsetHeight),d,M=m.scrollHeight-m.clientHeight;
+f.style.setProperty('--fv',Math.max(0,Math.min(p/24,1)).toFixed(3));if(!mq.matches)return;if(F!==f){F=f;y0=y;h=0;return}d=Math.min(y,M)-Math.min(y0,M);y0=y;if(!d)return;if(q.value||document.activeElement===q||M<260){if(h)pon(f,0,1);return}
+pon(f,Math.max(0,Math.min(h+d/(parseFloat(getComputedStyle(f).getPropertyValue('--dt-bar-run'))||110),p/60,1)));
+clearTimeout(tm);tm=setTimeout(function(){if(F===f&&h>0&&h<1)pon(f,h<.5?0:1,1)},130)},{capture:true,passive:true});
+document.addEventListener('focusin',function(e){if(e.target.id!=='amQ')return;var f=e.target.closest('.us-fs');if(f&&parseFloat(f.style.getPropertyValue('--fb'))>0){F=null;pon(f,0,1)}})})()</script>
